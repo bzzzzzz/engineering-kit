@@ -1,0 +1,11 @@
+{
+  "name": "eng",
+  "description": "An engineering knowledge base (principles, stack, languages, design, docs) and skills that apply it: design, plan, implement, review and split changes.",
+  "author": {
+    "name": "Eugene Jay",
+    "url": "https://github.com/bzzzzzz"
+  },
+  "homepage": "https://github.com/bzzzzzz/engineering-kit",
+  "repository": "https://github.com/bzzzzzz/engineering-kit",
+  "license": "MIT OR Apache-2.0"
+}

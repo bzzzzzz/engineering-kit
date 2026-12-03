@@ -1,0 +1,14 @@
+{
+  "name": "engineering-kit",
+  "description": "Eugene Jay's engineering knowledge base and the skills that apply it.",
+  "owner": {
+    "name": "Eugene Jay"
+  },
+  "plugins": [
+    {
+      "name": "eng",
+      "source": "./",
+      "description": "An engineering knowledge base (principles, stack, languages, design, docs) and skills that apply it: design, plan, implement, review and split changes."
+    }
+  ]
+}

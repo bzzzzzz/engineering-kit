@@ -1,0 +1,23 @@
+# Engineering knowledge base
+
+My engineering rules live in `{{PLUGIN_ROOT}}/engineering/`, indexed by its `README.md`: the principles every
+project follows, the preferred stack, how to write each language, how to design a product, a user interface, a
+command-line tool and an HTTP API, and how a repository keeps its docs. Where a skill of this plugin writes a
+path that starts with a literal `${CLAUDE_PLUGIN_ROOT}`, read it as `{{PLUGIN_ROOT}}`.
+
+Implementation, design and review work consults them first. Before writing or reviewing code, designing a
+feature, a screen, a command or an endpoint, choosing a technology, or setting up a repository's docs, read the
+index and the files that apply.
+
+- A repository's own principles doc comes first (`docs/dev/engineering-principles.md`, or what its CLAUDE.md
+  names). It is a slice of the base with the project's own rules and overrides, and in that repository it wins.
+  The base covers what the slice doesn't, and is the source when a repository has none yet.
+- A code review judges the change against these rules where they apply, and a finding that rests on one names it,
+  so the author can read the reason. A rule the change breaks on purpose is a finding too, unless the repository's
+  doc overrides it.
+- A repository keeps its docs where it already keeps them; the base's layout (`docs/user/`, `docs/operator/`,
+  `docs/dev/`) is the default for one that has none. What a reader needs and can't find is a finding all the
+  same: when reviewing code or writing docs, name what is missing for the user, the operator or the developer,
+  and propose adding it where that repository keeps such docs.
+- Where the repository's doc and the base disagree by accident, say so and fix whichever is wrong.
+- When a project teaches a rule worth keeping everywhere, propose adding it to the base.

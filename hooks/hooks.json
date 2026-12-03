@@ -1,0 +1,15 @@
+{
+  "description": "Adds the engineering rule to every session, with the path of the knowledge base this plugin ships.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/session-start.sh\""
+          }
+        ]
+      }
+    ]
+  }
+}
