@@ -7,9 +7,9 @@ description: >-
   stages", "continue the design". Applies the method from the engineering
   knowledge base (engineering/design/product.md): value, golden
   path, workflows, system behaviours, interface by frequency and necessity,
-  then stages, one level at a time, stopping for the owner's review after
+  parts and contracts, then stages, one level at a time, stopping for the owner's review after
   each step. A small design, one that can be said short without losing what
-  matters, takes a short path: all six steps in one draft, reviewed once.
+  matters, takes a short path: all seven steps in one draft, reviewed once.
   Writes the design into the repository as a draft pull request. Never
   writes product code.
 argument-hint: "<what to design> | continue"
@@ -20,7 +20,7 @@ user-invocable: true
 
 $ARGUMENTS
 
-The method lives in the base: `${CLAUDE_PLUGIN_ROOT}/engineering/design/product.md` holds the six steps, what each one
+The method lives in the base: `${CLAUDE_PLUGIN_ROOT}/engineering/design/product.md` holds the seven steps, what each one
 produces, the rules for staying at a step's level, the review rules, how it scales and where the results live.
 This skill is the procedure. Read product.md in full before anything else, every time; don't work from memory of
 it. Keep the user posted with one short line at each move: scale chosen, step N drafted, review found X, stopped
@@ -32,7 +32,7 @@ for your review.
   start the next step in the same turn, and never draft ahead "to save time". Answering a step's calls is not a
   go-ahead: apply the answers, commit, say what changed, and stop again, so the owner can read the result. Start
   the next step only when the owner says to go on ("next", "continue", "go on"). The one exception is a short
-  design, chosen at Start by product.md's conditions and said out loud: its six sections are one draft and one
+  design, chosen at Start by product.md's conditions and said out loud: its seven sections are one draft and one
   review.
 - **Stay at the level.** product.md's "Staying at the level" binds everything you write and say, in the doc and in
   the conversation. A thought from a lower level that doesn't change this step goes to Parked in one line, without
@@ -43,7 +43,7 @@ for your review.
   Ideas line, not a section.
 - **The permanent docs get the core only.** docs.md's bars for product.md and decisions.md decide what leaves the
   design doc. Most commitments and nearly every choice stay in it.
-- **No product code.** A spike for step 4 is throwaway, lives outside the repository's source (the scratchpad
+- **No product code.** A spike for step 6 is throwaway, lives outside the repository's source (the scratchpad
   directory), and only its answer goes into the doc.
 - **Never write to the default branch.** The design goes on its own branch and arrives as a draft pull request.
   With the owner in the session and a clean enough working copy, the branch is checked out in the current working
@@ -108,9 +108,11 @@ for your review.
    question, with your reading first.
 5. **Constraints.** Ask once, in one AskUserQuestion together with anything else the request leaves open about
    scope or placement: what is fixed before the design starts (who it's for, the stack, a deadline, what must not
-   change)?
-   Add what the repository shows: the stack in use, the product's existing commitments. That list is all the
-   constraints there are.
+   change)? What exists today that this replaces or must live beside, and who uses it? What does it wait on from
+   other teams?
+   Add what the repository shows: the stack in use, the product's existing commitments, its current docs, and any
+   system a doc above names as replaced or retired. That list is all the constraints there are. Assumptions and
+   dependencies go in their own lists, as product.md's "Staying at the level" says.
 6. **Branch.** `git fetch origin`, then pick where the branch `design-<name>` lives, and say which in one line:
    - **The current working copy,** when the owner is in the session and the working copy is clean enough: nothing
      staged, no uncommitted change to a file the design will write (the doc, the index, the tracker), and the
@@ -137,12 +139,22 @@ for your review.
 
 1. <Stated by the owner, or shown by the repository. Nothing else constrains the design.>
 
+**Today:** <What exists that this replaces or lives beside, who uses it, and what is kept, replaced or retired.
+"Nothing" when nothing does.>
+
+## Assumptions and dependencies
+
+A running list: each step adds what it meets.
+
+1. <An assumption, and how and when it is checked; or a dependency, who delivers it, and which piece waits for it.>
+
 ## 1. Value
 ## 2. Golden path
 ## 3. Workflows
 ## 4. Behaviours
 ## 5. Interface
-## 6. Stages
+## 6. Parts
+## 7. Stages
 
 ## Parked
 
@@ -161,9 +173,13 @@ Steps 1 and 2 are drafted together and reviewed together. Every other step is on
    base file for the kind of surface first (`design/ux.md`, `cli.md` or `api.md`), or the repository's slice of it.
 2. **Check your own draft** against "Staying at the level": delete or park every statement that answers a lower
    step's question, every use case built on an actor or pressure nobody stated, every addition that fails
-   the three tests of rule 6, and every limit on what an actor may do that nothing above asks for. Such a limit
-   becomes a line under Open for now (product.md, step 4), not a rule.
-3. **Review,** when the scale is a product and the step is 4 or 5, or when the user asks for one: the subagent
+   the three tests of rule 7, and every limit on what an actor may do that nothing above asks for. Such a limit
+   becomes a line under Open for now (product.md, step 4), not a rule. Then check the step is whole: every part
+   product.md gives for the step is there, or says "none, because" in a line. Expectations, the measures of how
+   we'll know it worked, the unproven mechanisms, Trust, and the coverage table of the stages are the ones most
+   often dropped. Check it against the docs of the levels above too, including any doc that defines the contracts
+   between subsystems: a statement that disagrees with one is fixed here or raised as a call.
+3. **Review,** when the scale is a product and the step is 4, 5 or 6, or when the user asks for one: the subagent
    below. Judge each finding yourself; fix what holds, and keep the rest for the hand-off as declined, with the
    reason.
 4. **Commit** the doc on the branch, staging it by path, with a one-line message ("Design: step 3, workflows").
@@ -179,21 +195,21 @@ Steps 1 and 2 are drafted together and reviewed together. Every other step is on
 
 ### The short design
 
-One pass of the same loop over all six sections, when Start chose it.
+One pass of the same loop over all seven sections, when Start chose it.
 
-1. **Draft the sections in order,** each at its level and taking the ones above it as given, each as long as it
-   has something to say: Value in a line against the pitch, the path, only the flows that change and the
-   expectations the change moves or adds, the rules with three to five scenarios walked by hand, only the screens
-   or commands touched, each with its wireframe or command lines, then the pieces with what done means. As short
-   as it can be without dropping a detail that matters, however many pull requests the pieces come to. A section
-   with nothing new says so in a line and cites the doc above.
+1. **Draft the sections in order,** each at its level and taking the ones above it as given, each as long as it has
+   something to say: Value in a line against the pitch, the path, only the flows that change and the expectations the
+   change moves or adds, the rules with three to five scenarios walked by hand, only the screens or commands touched,
+   each with its wireframe or command lines, Parts in a line naming the parts and contracts it touches, then the
+   pieces with what done means. As short as it can be without dropping a detail that matters, however many pull
+   requests the pieces come to. A section with nothing new says so in a line and cites the doc above.
 2. **Check your own draft** as in the loop, section by section. The level rules bind inside one draft as they do
    across turns: a rule doesn't appear in the path, a schema doesn't appear in a rule.
 3. **If it outgrows the conditions** while you write (it can no longer be read and decided in one go, or keeping
    it short means leaving out a rule, a state or a flow; a new actor; a choice costly to reverse; a call whose
    answer changes another section), stop at the section where it did. Keep the sections above it,
    hand those off for review, and go on step by step. Say that the path changed and why.
-4. **No reviewer** unless the user asks for one. Then it gets the whole doc and the levels of all six steps.
+4. **No reviewer** unless the user asks for one. Then it gets the whole doc and the levels of all seven steps.
 5. **Commit and hand off:** the whole doc in the reply, what you assumed, the limits left open, and every
    owner's call in one AskUserQuestion, your recommendation first, ordered from Value down so an answer high up
    is read before the ones it could change.
@@ -205,15 +221,18 @@ One pass of the same loop over all six sections, when Start chose it.
 ## 3. The reviewer
 
 A fresh general-purpose subagent with `model: "opus"`, read-only. It gets the step's section, the agreed sections
-above it, the Constraints list, and the rules. It does not get the conversation, your reasons, the Parked list or
+above it, the Constraints, Today, Assumptions and dependencies lists, the docs of the levels above with any doc that
+defines contracts between subsystems, and the rules. It does not get the conversation, your reasons, the Parked list or
 the code.
 
 ```
 Review step <N> (<name>) of the design in <path>, section "<heading>". Read only.
 
 ## What is given
-The Constraints list and sections <1..N-1> of the same doc are agreed. <For a feature or a surface: and
-<product.md, ux.md, architecture.md> as they stand.> Take them as given. Nothing else constrains this design:
+The Constraints list with Today, and sections <1..N-1> of the same doc, are agreed. <For a subproject, a feature
+or a surface: and <the product.md, ux.md and architecture.md of the levels above, and the doc that defines the
+contracts between subsystems, if any> as they stand.> Take them as given, and report a statement here that
+contradicts one of them. Nothing else constrains this design:
 no organisation, legacy system, migration, compliance regime, scale or process that isn't written there.
 
 ## The level
@@ -232,12 +251,12 @@ remembering, it becomes a Parked line.
 
 ## 4. Finish
 
-After the owner agrees step 6, or a short design as a whole:
+After the owner agrees step 7, or a short design as a whole:
 
 1. **Place what is permanent,** in the docs Start's table named, by product.md's "Where it lives" and docs.md's
    shapes and bars. Apply the bars yourself, and when in doubt leave it in the track's doc.
    - **A product:** the pitch, the core commitments and the core expectations into product.md, the flows and interface
-     principles into ux.md, the concepts and rules into architecture.md, and into decisions.md only the choices that
+     principles into ux.md, the concepts, rules, parts and contracts into architecture.md, and into decisions.md only the choices that
      pass its three tests. A repository with no docs layout yet gets it from docs.md's "Setting up a new repository" in
      the same change.
    - **A subproject:** the same four, in `docs/<sub>/dev/`, each created only if the subproject has something of
@@ -253,8 +272,8 @@ After the owner agrees step 6, or a short design as a whole:
    A design writes no user's or operator's page: those describe what ships and come with the change that builds
    it. Where the design creates the need for one, name the page in the pull request's description.
 2. **In a repository that tracks its work outside the repository,** this replaces the split below. The doc stays
-   one file, `work/<name>.md`: its header says the design is agreed, the core commitments are replaced by a pointer
-   to product.md, and the Ideas section is removed once its lines are in the tracker. The Stages section stays as
+   one file, `work/<name>.md`: its header says the design is agreed, each core commitment keeps its number and a one-line
+   title beside a pointer to product.md, and the Ideas section is removed once its lines are in the tracker. The Stages section stays as
    designed, pieces and what done means, with no item keys and no line saying the pieces are tracked. What goes
    to the tracker, following docs.md's "Work tracked outside the repository": an item for each piece of stage 1,
    with what done means and where the design is, blocked by the piece it waits for; one for stage 2; one for each
@@ -265,7 +284,8 @@ After the owner agrees step 6, or a short design as a whole:
    all the same and list every item in the pull request's description and the report, ready for the owner to
    add. Then go to step 4 of this list.
 3. **Otherwise split the doc in two,** in docs.md's shapes. Rename the design doc to `work/<track>-design.md` with
-   `git mv`: the design's sections as they are, with the core commitments replaced by a pointer to product.md,
+   `git mv`: the design's sections as they are, each core commitment kept as its number and a one-line title beside a
+   pointer to product.md,
    then Parked and Ideas; its header says the design is agreed and links to the track's doc. Then write
    `work/<track>.md` as the track's doc: a few lines on what it is and why, a Progress list with stage 1's pieces
    as unticked boxes, each with what done means, stage 2 as the lines under it, and one line linking to the
@@ -288,8 +308,10 @@ After the owner agrees step 6, or a short design as a whole:
    Commit the result, so the branch's last commit is clean.
 5. **Check:** the link check from docs.md, and the project's Markdown formatters.
 6. **Pull request:** `git fetch origin`, `git merge origin/<default>`, push, `gh pr create --draft`. The description:
-   what was designed, the value in two lines, the golden path, the choices made with their alternatives, the
-   expectations with their numbers, what is out, stage 1's pieces, and every point added to product.md or decisions.md,
+   what was designed, the value in two lines and how we'll know it worked, the golden path, the parts and the
+   contracts between them, the choices made with their alternatives, the
+   expectations with their numbers, what is out, stage 1's pieces and when stage 1 is done, and every point added
+   to product.md or decisions.md,
    named, so the owner can strike one. Follow the session's attribution rules, and `write-like-human` if available.
 7. **Report:** the PR link, the branch and where it is checked out (the current working copy or the worktree's
    path), and the first piece of stage 1 as the thing to hand to `/implement`. Don't start it.
