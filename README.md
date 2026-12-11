@@ -18,6 +18,7 @@ the skills that apply it, and a rule that tells every session to consult it.
   | `build-in-pieces` | Builds a change that is too big for one pull request, piece by piece |
   | `implement` | Runs one implementation loop: spec, build, review, pull request |
   | `review-pr` | Reviews or explains a GitHub pull request |
+  | `consilium` | Reviews anything with three reviewers on different models, ranks the findings by impact and cost to change later, and acts only on what you pick |
   | `split-pr` | Rebuilds a change that is too big to review as a set of small pull requests |
   | `docs-layout` | Sets up, audits or restructures a repository's docs |
   | `knowledge-graph` | Builds or reorganises a layered knowledge base over many sources, with a review of its structure first |
