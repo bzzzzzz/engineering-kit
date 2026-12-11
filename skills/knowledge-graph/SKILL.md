@@ -122,7 +122,8 @@ a missing alias, relation, layer or tree.
 In the working folder:
 
 - **`GRAPH.md`,** the draft, in the shape the base gives: the trees, layers, coverage, pillar, relations, document
-  kinds, parts in other repositories. The rules section is left for step 6.
+  kinds, source tags (one per kind of source the catalogs hold), parts in other repositories. The rules section
+  is left for step 6.
 - **`README.md`,** the draft root: the domain, the scope borders, the trees.
 - **`outline.md`:** every node, tree by tree, as an indented list with its one-line definition, its aliases, its
   relations, and the catalog entries and sources it takes. Then the graph's own documents, each with what goes into

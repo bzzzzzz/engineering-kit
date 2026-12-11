@@ -93,6 +93,7 @@ understands the graph without this document. It holds:
 - **The pillar:** which tree it is, and why.
 - **The relations** this graph uses, each with its inverse: depends on and serves, owns and owned by.
 - **The documents:** the kinds the graph keeps of its own, and where each kind sits.
+- **The source tags:** the fixed set of tags for what a source link opens, each with what it covers.
 - **The parts in other repositories,** if any ([Parts in other repositories](#parts-in-other-repositories)).
 - **The rules:** the [Rules](#rules) below, copied so a maintainer doesn't need this base, with the commit they
   were taken from, plus the rules only this graph has.
@@ -139,6 +140,9 @@ These are the rules a graph keeps. `GRAPH.md` copies them, with the commit of th
 11. **A move keeps its readers.** Moving or renaming a node updates every link to it and adds the old name to its
     aliases. Across repositories, the new place is published before the links are changed.
 12. **Links between repositories are full URLs,** in both directions.
+13. **A source says what it opens.** Each link out of the graph in a Sources table is followed by a tag for its kind,
+    such as `(GH)`, `(Jira)`, `(Doc)` or `(Dashboard)`, so a reader can tell sources apart without opening
+    them. Links of one kind in a row share a tag. The tags are a fixed set listed in `GRAPH.md`.
 
 ## Trees and layers
 
@@ -243,8 +247,8 @@ Up: [Media](../README.md).
 ## Sources
 | Source | What's there | Go there when |
 | --- | --- | --- |
-| [Repository docs](https://example.com/org/image-pipeline/docs) | Architecture, configuration, local setup | Changing or debugging it |
-| [Runbook](https://example.com/runbooks/ipp) | One entry per alert | Paged |
+| [Repository docs](https://example.com/org/image-pipeline/docs) (GH) | Architecture, configuration, local setup | Changing or debugging it |
+| [Runbook](https://example.com/runbooks/ipp) (Wiki) | One entry per alert | Paged |
 | `ipp status` | Queue depth, error rate, current version | Need the live state |
 
 ## Children
@@ -304,8 +308,8 @@ Up: [Teams](../README.md).
 ## Sources
 | Source | What's there | Go there when |
 | --- | --- | --- |
-| [Charter](https://example.com/teams/media) | What the team is for, its members, how to request work | Need something from the team |
-| [On-call](https://example.com/oncall/media) | Who is on call now, how to page | Something is broken now |
+| [Charter](https://example.com/teams/media) (Doc) | What the team is for, its members, how to request work | Need something from the team |
+| [On-call](https://example.com/oncall/media) (On-call) | Who is on call now, how to page | Something is broken now |
 ```
 
 ## Common trees
