@@ -88,7 +88,8 @@ for your review.
      are full, short or cited. A short design needs every condition of "Scaling it", point 5; when one is in
      doubt, take the full path and say which. If what it should do is already settled and only the building is
      open, there is nothing to design: say so, suggest `/implement` for one pull request or `/build-in-pieces`
-     for several, and stop.
+     for several, and stop. If the owner has already set what it's for and the scope and wants the whole doc at
+     once, and it fits "Scaling it", point 6, suggest `/design-one-shot` instead, and stop.
    - **At which level it lives:** the product as a whole, or one subproject. A subsystem is a subproject when it
      has readers of its own and the repository gives it, or should give it, its own docs folders; a component of
      one product is not, and lives at the product's level. Work that crosses subprojects lives at the root.
@@ -272,7 +273,7 @@ After the owner agrees step 7, or a short design as a whole:
    A design writes no user's or operator's page: those describe what ships and come with the change that builds
    it. Where the design creates the need for one, name the page in the pull request's description.
 2. **In a repository that tracks its work outside the repository,** this replaces the split below. The doc stays
-   one file, `work/<name>.md`: its header says the design is agreed, each core commitment keeps its number and a one-line
+   one file, `work/<name>.md`: its header line has no status, each core commitment keeps its number and a one-line
    title beside a pointer to product.md, and the Ideas section is removed once its lines are in the tracker. The Stages section stays as
    designed, pieces and what done means, with no item keys and no line saying the pieces are tracked. What goes
    to the tracker, following docs.md's "Work tracked outside the repository": an item for each piece of stage 1,
@@ -286,19 +287,23 @@ After the owner agrees step 7, or a short design as a whole:
 3. **Otherwise split the doc in two,** in docs.md's shapes. Rename the design doc to `work/<track>-design.md` with
    `git mv`: the design's sections as they are, each core commitment kept as its number and a one-line title beside a
    pointer to product.md,
-   then Parked and Ideas; its header says the design is agreed and links to the track's doc. Then write
+   then Parked and Ideas; its header links to the track's doc and has no status. Then write
    `work/<track>.md` as the track's doc: a few lines on what it is and why, a Progress list with stage 1's pieces
    as unticked boxes, each with what done means, stage 2 as the lines under it, and one line linking to the
    design. Give the design doc its own row in the index, and set the track's line in the tracker to "Stage 1,
    piece 1 next". A design under about three hundred lines stays in the track's doc, under its Progress.
-4. **Read it as a stranger.** Go through `git diff origin/<default>...HEAD` in full, every file the branch adds or
+4. **Write it up for its readers,** as `/design-finalize` does, by
+   `${CLAUDE_PLUGIN_ROOT}/engineering/design/write-up.md`: the sections before the golden path become one prose
+   opening, the Concepts move up to it, each Open for now line is restated as the default taken now with what would
+   reopen it, and the rest reads on its own, with no team named as doing or owning the work.
+5. **Read it as a stranger.** Go through `git diff origin/<default>...HEAD` in full, every file the branch adds or
    changes, as someone who knows only this repository. Remove or rewrite:
    - a mention of this skill or another one (`/design`, `/implement`), of the plugin they come from, "the base", "the knowledge
      base" or "the method", and any path outside the repository;
    - a citation of a rule or section the reader can't open ("by rule 6", "Staying at the level", "the three
      tests"): say what the rule says, or drop the sentence if the design stands without it;
    - the process's own bookkeeping: "step N" where it means a step of the method and not a section of this doc,
-     the "Agreed so far" line (the header now says the design is agreed), reviewer findings, and what was asked
+     the "Agreed so far" line and any other status line, reviewer findings, and what was asked
      and answered in the session;
    - a word the doc uses but never explains. A section that keeps its name, such as Parked, keeps the line under
      its heading that says what it holds.
@@ -306,12 +311,12 @@ After the owner agrees step 7, or a short design as a whole:
    `git diff origin/<default>...HEAD | grep -inE 'plugins/|~/|skill|knowledge base|the base|the method|/design|/implement'`
    catches the literal ones; the read catches the rest. The pull request's description passes the same read.
    Commit the result, so the branch's last commit is clean.
-5. **Check:** the link check from docs.md, and the project's Markdown formatters.
-6. **Pull request:** `git fetch origin`, `git merge origin/<default>`, push, `gh pr create --draft`. The description:
+6. **Check:** the link check from docs.md, and the project's Markdown formatters.
+7. **Pull request:** `git fetch origin`, `git merge origin/<default>`, push, `gh pr create --draft`. The description:
    what was designed, the value in two lines and how we'll know it worked, the golden path, the parts and the
    contracts between them, the choices made with their alternatives, the
    expectations with their numbers, what is out, stage 1's pieces and when stage 1 is done, and every point added
    to product.md or decisions.md,
    named, so the owner can strike one. Follow the session's attribution rules, and `write-like-human` if available.
-7. **Report:** the PR link, the branch and where it is checked out (the current working copy or the worktree's
+8. **Report:** the PR link, the branch and where it is checked out (the current working copy or the worktree's
    path), and the first piece of stage 1 as the thing to hand to `/implement`. Don't start it.

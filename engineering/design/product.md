@@ -2,8 +2,9 @@
 
 How to work out a product, a feature area or a new surface before building it: seven steps, each deciding one level,
 with a review by the owner between them. Read it when starting a product, designing a feature bigger than one pull
-request, or adding a client. Where the results live is in [docs.md](../docs.md), and how each kind of surface
-should behave is in [ux.md](ux.md), [cli.md](cli.md) and [api.md](api.md).
+request, or adding a client. Where the results live is in [docs.md](../docs.md), how the doc is written up for a
+reader who wasn't there is in [write-up.md](write-up.md), and how each kind of surface should behave is in
+[ux.md](ux.md), [cli.md](cli.md) and [api.md](api.md).
 
 ## Why in steps
 
@@ -27,7 +28,7 @@ Each step decides one level, takes the levels above as given, and leaves the lev
 | 3. Workflows | Who does what, in what order, how often, and what they can expect of it | Rules, data, layout, how a target is met |
 | 4. Behaviours | Concepts, states, rules, invariants | Parts, schema, endpoints, libraries, performance |
 | 5. Interface | Content, priority and states per screen or command | Look, final copy, components |
-| 6. Parts | The parts and who runs each, which part owns each fact, what crosses between them, who each acts as, what happens when a neighbour fails | Schema, endpoints, libraries, code layout |
+| 6. Parts | The parts and the job of each, which part owns each fact, what crosses between them, who each acts as, what happens when a neighbour fails | Schema, endpoints, libraries, code layout |
 | 7. Stages | The order of the work, what done means, and the way back | Tasks inside a piece |
 
 The owner reviews after each step. Steps 1 and 2 share one review, since together they are about a page.
@@ -178,9 +179,10 @@ with no service and no store of its own says so in a few lines and stops.
 1. **Context:** the product as one box, the people and systems around it, and what crosses the boundary each way:
    what it reads, what it writes, what it is told and what it tells. Every surface of step 5 is a crossing. A
    diagram, then a line per crossing.
-2. **Parts,** each with its one job, who runs it, and where it runs only where a constraint fixes that. A table:
-   part, job, owner. Every rule of step 4 belongs to one part; a rule two parts both enforce has one owner and a
-   reader.
+2. **Parts,** each with its one job, and where it runs only where a constraint fixes that. A table: part, job. The
+   design says what each part does, not which team builds or runs it: that is the tracker's and the conversation's,
+   and a part that exists today may name who runs it only as a fact the reader needs. Every rule of step 4 belongs to
+   one part; a rule two parts both enforce has one part that holds it and a reader.
 3. **Who owns each fact:** for each concept of step 4 that is stored, the one part that writes it, the parts that
    read it, and how fresh their copy is. A fact two parts write is a contradiction, not a detail.
 4. **Contracts:** what crosses between two parts, or between a part and a neighbour, named by what it carries
@@ -230,9 +232,10 @@ the piece that builds the part.
 6. **Switch-over,** when the Constraints name what exists today: while both run, which one does what and how they
    don't step on each other; how existing users and their data move over; and when the old one retires. Each is a
    piece or a stage-2 line, never left to the end.
-7. **Waits on other teams:** a piece built in another subsystem, or one that waits for another team's work, names
-   that work and its owner in the doc, not only in a tracker. Where a plan above this design orders the
-   subsystems, the stage says which of its stages it serves and that it gives what that stage expects of it.
+7. **Waits on other work:** a piece built in another subsystem, or one that waits for work outside this design,
+   names that work and what the piece needs from it in the doc, not only in a tracker. Who does it isn't the doc's.
+   Where a plan above this design orders the subsystems, the stage says which of its stages it serves and that it
+   gives what that stage expects of it.
 8. **Stage 2** is the rest of the first set: areas in order, a line or two each, no pieces.
 9. **Ideas** is the list of what's left, one line each, in no order. Nothing here is a commitment.
 
@@ -254,7 +257,7 @@ For whoever writes a step and whoever reviews it, human or agent. A reviewer's b
    redesigned has its current docs here, and where the design departs from them it says so.
 5. **Assumptions and dependencies are listed apart from constraints,** in one list beside them that every step
    adds to as it meets one: most are found in Parts and Stages, not at the start. An assumption could be wrong: it
-   says how and when it will be checked. A dependency is work someone else delivers: it says who, and which piece
+   says how and when it will be checked. A dependency is work outside this design: it says what, and which piece
    waits for it. Neither is a constraint, and neither is left in the hand-off only.
 6. **Use cases come from the doc.** A scenario uses only actors and concepts already written down. An edge case
    counts only if it is a recovery flow or breaks an invariant.
@@ -315,18 +318,24 @@ Three thoughts at the Behaviours level, for a ranked list with loose due dates:
    pieces. Expectations are given only where the
    change moves one or adds one. If the draft outgrows the conditions, stop at the section where it did, have the
    sections above it reviewed, and go on step by step from there.
-6. **Nothing to design,** when what it should do is settled and only how to build it is open: no design.
+6. **A scoped project,** when the owner has already said what it's for and what's in and out, and wants the whole
+   design at once: a project, or a slice of a larger design whose docs are written down, with a stage 1 of about ten
+   pieces or fewer. It may add parts, contracts and actors. It is drafted in one pass in the shape of
+   [write-up.md](write-up.md), with the owner's few shaping calls asked first, then shaped by the owner's remarks. If
+   what it's for turns out to be open, or stage 1 outgrows about ten pieces, stop and go step by step.
+7. **Nothing to design,** when what it should do is settled and only how to build it is open: no design.
 
-A design is one of four documents written before code, and which one fits depends on what is still open:
+A design is one of five documents written before code, and which one fits depends on what is still open:
 
 | What is open | Size | What is written | Reviewed |
 | --- | --- | --- | --- |
 | What it should be | Each level needs its own review | A design: the seven steps | Step by step |
 | What it should be | Short without losing what matters | A short design: the seven steps in one doc | Once |
+| What it should be, within a scope the owner set | A project, stage 1 of about ten pieces | A scoped design: the whole doc in one pass | Once, then by the owner's remarks |
 | How to build it | Several pull requests | A spec of the change and its pieces: a small technical design, then the order | Once |
 | How to build it | One pull request | An implementation spec: the behaviour, the edge cases, the tests | Only its open calls |
 
-The first two decide what the product does, and live in `work/` until built. The last two take that as given:
+The first three decide what the product does, and live in `work/` until built. The last two take that as given:
 they decide how the code changes. A spec of pieces is kept where the work is tracked until the last piece is in,
 and an implementation spec isn't kept at all.
 

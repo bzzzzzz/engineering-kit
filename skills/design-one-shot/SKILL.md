@@ -1,0 +1,110 @@
+---
+name: design-one-shot
+description: >-
+  Use when the user runs /design-one-shot, or asks for a design of a small,
+  well-bounded project drafted in one go: "write a design for this, one
+  shot", "draft the whole design doc and I'll review it", "design doc for
+  the first slice of X". The owner gives the goals and the scope up front;
+  this researches what exists today, asks the few calls that change the
+  shape, drafts the whole doc in the one-read shape
+  (engineering/design/write-up.md), then iterates on the owner's remarks one
+  commit at a time. Not for a product or a subproject in full, or anything
+  whose value is still open: that is /design, step by step.
+argument-hint: "<what to design, and the goals>"
+user-invocable: true
+---
+
+# Design, one shot
+
+$ARGUMENTS
+
+Some designs are small enough to draft whole: a project with one team behind it, a stage 1 of up to about ten pieces,
+an owner in the session who knows what they want and why. Going step by step costs them a review per level for
+answers they already have. This skill drafts the whole doc at once and lets the owner shape it by remarks.
+
+Read `${CLAUDE_PLUGIN_ROOT}/engineering/design/product.md` and `${CLAUDE_PLUGIN_ROOT}/engineering/design/write-up.md`
+in full before anything else, every time. product.md holds the steps and their levels, which still bind every
+section; write-up.md holds the shape the doc is written in. Keep the user posted with one short line at each move.
+
+## Rules
+
+- **The owner's words are the goals and the scope.** Write them down as said, in the session's files or a scratch
+  file outside the repository, before anything else. A cause, a number or a goal that the owner didn't state and no
+  source shows is asked for, not written, as write-up.md's rules for the text say.
+- **Calls go to the owner, in the conversation.** Ask in plain text, numbered, each with your recommendation first.
+  Never put a question in a tracker or the doc. When a form is used, the whole question goes in the form's message:
+  text written before it may not be shown.
+- **Findings go to the owner before they go in the doc.** A reviewer's finding, or one of your own about a section
+  the owner has shaped, is brought up first and applied only once the owner says so.
+- **One remark, one commit.** Apply each remark of the owner's, commit the doc by path, and say in a few lines what
+  changed. Never push, open a pull request or create tracker items until the owner asks.
+- **Stay at each section's level,** as product.md's "Staying at the level" says, within the one draft.
+- **No product code.** A spike is throwaway and lives outside the repository.
+
+## 1. Is it this size
+
+It fits when it is a scoped project, as product.md's "Scaling it", point 6, says: the owner has said what it's for
+and what's in and out, it is a project or a slice of a larger design whose docs are written down, and its stage 1
+comes to about ten pieces or fewer. Otherwise say which skill fits, and stop: `/design` for a product, a subproject in
+full or anything whose value is open; `/build-in-pieces` or `/implement` when only how to build it is open. If, while
+collecting or drafting, what it's for turns out to be open or stage 1 outgrows about ten pieces, stop, say so, and
+suggest `/design`.
+
+## 2. Collect
+
+1. Save the owner's goals and scope, as said: the long-term goal, and the short-term one when they give it, since it
+   often decides what's in stage 1. Ask for the short-term goal when the scope can't be cut without it, and for the
+   wider goals, programmes or priority docs the work serves, with their links, when the owner hasn't named them.
+2. Read the repository's instructions, its docs index and any design the request slices or builds on.
+3. Find out what exists today, as facts: the code, the workflows or services it replaces, who and what uses them, how
+   often, and what they send or call. Look, don't guess: read the files, list the runs, read the shared definitions.
+   Delegate independent threads to explore subagents; check the facts the shape depends on yourself.
+4. When the design replaces something, list what that thing does without anyone calling it out: every trigger,
+   branch and mode it handles, every tool or resource it provisions, and every system that reads or requires its
+   outputs, such as required checks, compliance or health systems, events, tags and comments. These are found, not
+   imagined. Mark each as kept, changed or retired, with the stage that does it and what happens in the meantime.
+5. Note what the design will need from outside the repository and whether it exists yet.
+
+## 3. Ask the shaping calls
+
+From what you found, pick the calls whose answers change the doc's shape, about three to six: a departure from a
+larger design, what stays the same for users, what's in stage 1 or 2, where something lives. Say what you found in a
+few lines, then ask them as in the rules, and wait. Placement is one of them when the repository's docs don't settle
+it: the doc goes in the `work/` folder of the level it belongs to, with a row in that level's index.
+
+## 4. Draft
+
+1. **Branch.** `git fetch origin`, then `git switch -c design-<name> origin/<default>` in the current working copy
+   when it has no staged change and nothing uncommitted in the files the design writes; a worktree otherwise, or when
+   the owner asks. Commits stage the design's files by path.
+2. **Write the whole doc** in write-up.md's shape, every section at its level, with what the owner answered applied.
+   Make the calls the owner didn't, and list them.
+3. **Read it as a stranger,** as write-up.md says, fix what doesn't stand alone, and check the links and the width.
+4. **Commit** ("Design: <name>") and hand off: the path, a few lines on how each answer was applied, the calls you
+   made with a number each so the owner can answer by number, and whether they want a review or to read it first.
+
+## 5. Iterate
+
+Each remark of the owner's is one pass: apply it, commit, say what changed. When a remark is a question ("does it
+connect to X?", "where should Y go?"), answer it with your recommendation and the text you'd write, and apply it only
+when the owner says yes. When a remark changes a term, a number or a section's place, carry it through the whole doc:
+references, the concepts, the stages and their dependency line.
+
+## 6. Review, when asked
+
+Run `/consilium` on the doc, with its level as a design, and give the reviewers, besides the doc and the designs and
+docs it builds on: the repository's rules for its docs, "Staying at the level" from product.md whole, and
+write-up.md. Ask for the four kinds of finding of product.md's "Reviewing a step", and a fifth: a sentence that
+doesn't read on its own. Bring the merged list to the owner, numbered, with your view on each, and apply only what
+the owner picks.
+
+## 7. Hand over, when asked
+
+- **Before the pull request,** read it once more as write-up.md's "The read before it's done" says: remarks move
+  sections and terms, and the doc has to read on its own again.
+- **Pull request:** merge the default branch, push, and open a draft pull request with the repository's template,
+  every section filled. The description says what was designed, why, the main choices and the stages.
+- **Tracking the work:** however the repository tracks its work, in its own files or outside, as `/design`'s Finish
+  describes. Propose what you would add first, in plain text, one line per item, and add only what the owner
+  confirms. Each item reads on its own and points at the design as it will be once merged; leave out who owns or does
+  the work unless the owner names it.
