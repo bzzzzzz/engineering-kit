@@ -10,7 +10,8 @@ description: >-
   now, what it gives, how it's built and the concepts, in the shape of
   engineering/design/write-up.md. Then edits the rest so the doc reads on its
   own, names no team as owning the work, and keeps its numbers true. Loses
-  nothing, and leaves the commit to the owner unless told otherwise.
+  nothing, and leaves the commit to the owner unless told otherwise. To
+  write a new opening in this shape from the start: /design-brief.
 argument-hint: "<path to the design doc>"
 user-invocable: true
 ---

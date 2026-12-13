@@ -9,7 +9,8 @@ description: >-
   shape, drafts the whole doc in the one-read shape
   (engineering/design/write-up.md), then iterates on the owner's remarks one
   commit at a time. Not for a product or a subproject in full, or anything
-  whose value is still open: that is /design, step by step.
+  whose value is still open: that is /design, step by step. An agreed
+  brief from /design-brief is taken as the doc's opening.
 argument-hint: "<what to design, and the goals>"
 user-invocable: true
 ---
