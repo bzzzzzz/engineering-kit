@@ -8,9 +8,10 @@ description: >-
   solution, and impact, and verifies the code: completeness, whether it's the
   right place for the fix, root cause vs symptom, bugs, new problems, test
   coverage, consumer migration, and code quality and reuse. Treats the code
-  as the source of truth. Read-only: never posts comments or reviews unless
-  explicitly asked.
-argument-hint: "<PR URL | owner/repo#number>"
+  as the source of truth. On request ("in detail", "walk me through it",
+  "help me understand it"), explains in depth how the change works. Read-only:
+  never posts comments or reviews unless explicitly asked.
+argument-hint: "<PR URL | owner/repo#number> [detailed]"
 user-invocable: true
 ---
 
@@ -196,6 +197,11 @@ failing checks, one short overview paragraph, one size line, the status of
 the user's earlier comments (if any), then concise critique bullets. Go over only to keep a substantive blocker. The analysis
 steps above are internal, not a step-by-step report.
 
+**Detailed overview,** only when the user asks for it: the argument
+`detailed`, or a request to understand the change, explain it in detail or
+walk through it. Then the Overview grows into a full explanation (see below),
+as long as the change needs. The rest of the output stays as it is.
+
 1. **Problem and solution**: one sentence each: what was wrong or missing,
    and what the PR does about it.
 2. **Verdict**: one short, easy-to-parse sentence on whether it's good to
@@ -213,6 +219,32 @@ steps above are internal, not a step-by-step report.
    consumers (delivery, compatibility, and whether migration is justified),
    and the stack, if any. End with one line on the size, for example "Size:
    4 commits, 7 files, +412/−18 (production +120, tests +290, docs +2)".
+
+   **Detailed:** explain the change precisely enough that the user could
+   review it line by line without getting lost. Pick what this change needs
+   to be understood, and leave out what it doesn't. For example:
+   - **Behaviour before and after,** on one concrete example: an input, a
+     request or a user action, and what happens to it now and after.
+   - **The path through the code:** from the entry point through the changed
+     pieces to the result, in the order to read them, with `path:line`.
+   - **A map of the change:** what each changed part does, which parts carry
+     the logic and which are mechanical (renames, wiring, generated files),
+     and where to start reading.
+   - **New or changed types, interfaces and data:** their shape, who
+     produces and who consumes them, what is stored and in what form.
+   - **The key decisions:** why this approach, the obvious alternative, and
+     the trade-off between them.
+   - **Background:** the concepts and existing mechanisms of that part of the
+     codebase the change builds on, as far as they're needed to follow it.
+   - **Scope:** what the PR deliberately leaves out, and what a follow-up or
+     another PR in the stack brings.
+
+   Write it to be scanned, not read through: short sentences, nested
+   bullets, and headings when there are several parts. Use a Mermaid
+   diagram where a picture is clearer than words: a sequence diagram for a
+   flow across components, a flowchart for branching logic, a state diagram
+   for a lifecycle. Show an important path as short code or pseudocode with
+   the irrelevant parts cut (`...`), rather than describing it in prose.
 5. **Your earlier comments**: only if the user left comments on the PR before.
    One short bullet per comment (or group of related comments): what it asked
    and whether it was addressed, partly addressed, answered without a change,
