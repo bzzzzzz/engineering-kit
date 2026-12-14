@@ -46,7 +46,7 @@ first kind.
   itself when it deserves it. Don't invent an objection you think is wrong to fill a persona: if a persona's view
   is weak, say so in a line or drop it.
 - **The split is the point.** Critical: it would steer the solution at the subject's current layer and is costly to
-  retrofit once built on. Can wait: it is additive and has a natural slot. When unsure, ask whether the answer
+  retrofit once built on (hard or medium on the cost scale in `${CLAUDE_PLUGIN_ROOT}/engineering/review.md`). Can wait: it is additive and has a natural slot. When unsure, ask whether the answer
   would change a statement at this layer; if not, it waits.
 - **Questions, not constraints.** A persona's need goes to the owner as a question. It becomes part of the subject
   only when the owner takes it, as `product.md`'s "Only stated constraints exist" requires.
@@ -61,8 +61,9 @@ first kind.
    discussion that led to it.
 2. **Start one fresh general-purpose subagent,** read-only, with a brief that holds: the subject and the docs it
    builds on or takes as given; for a design, `${CLAUDE_PLUGIN_ROOT}/engineering/design/product.md` and
-   `write-up.md` as the vocabulary (value, golden path, scope, levels); the Rules above; step 2 below as the shape
-   to return. Nothing about what the owner thinks of it.
+   `write-up.md` as the vocabulary (value, golden path, scope, levels); items 3 and 4 of "What to look at" for a
+   design in `${CLAUDE_PLUGIN_ROOT}/engineering/review.md` (the framing, and problem first or solution first); the
+   Rules above; step 2 below as the shape to return. Nothing about what the owner thinks of it.
 3. **The subagent reads** the subject in full and the docs it builds on, names its layer in one phrase ("the model
    of a knowledge format", "a migration plan"), which decides what counts as critical, and notes where the
    owner's examples, test cases and measures come from, which part was designed first, and what the problem
@@ -83,7 +84,8 @@ In this shape, and nothing else:
 2. **Where the framing pushed.** How the starting point steered the result, each with the evidence in the subject:
    a form designed first that leaks its limits into a model meant to be independent of it; examples and measures
    all drawn from the owner's own similar cases, so they test only those; an assumption in the problem statement
-   taken as given. Two to four items.
+   taken as given; a design worked out from a solution someone had in mind rather than from the problem, and what
+   of the problem it leaves out. Two to four items.
 3. **Step back.** One to three items, numbered with the critical ones so the owner answers by number:
    - **The general problem.** What this is an instance of, and what the known answers to it bring or rule out.
      Name the existing form, standard or product worth borrowing from, and what the design would gain or lose.

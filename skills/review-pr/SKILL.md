@@ -162,105 +162,33 @@ Answer three questions, using the code and the description together:
 - **Impact:** what changes for users or consumers once this ships: who is
   affected, what they will notice, and whether the default path changes. Start
   from the impact the description states, or what follows plainly from the
-  code; step 6 checks it.
+  code; step 5 checks it.
 
 ## 5. Verify the change
 
-Now judge the code against the problem from step 4. Back each finding with the
-code (`path:line`), and say how confident you are when you couldn't confirm it.
+Judge the code against the problem from step 4, following
+`${CLAUDE_PLUGIN_ROOT}/engineering/review.md`: its Rules, "What to look at" for a code
+change, and its Rating. Back each finding with the code (`path:line`), and say
+how confident you are when you couldn't confirm it. For a pull request, also:
 
-- **Completeness:** does the change solve the whole problem, or at least as
-  much as the PR claims to? Look for cases it misses: other code paths, other
-  entry points, configurations, or versions where the problem still happens.
-- **Root cause or symptom:** does the change fix the cause of the problem, or
-  only hide its symptoms (a retry, a catch-all, a special case for one input,
-  a pinned version)? A symptom fix can be fine as a stopgap, but say so, and
-  name the root cause if you can see it.
-- **Right place and direction:** is this the right layer for the fix? If the PR
-  works around a problem in an internal library or service that another team
-  owns, the fix or feature probably belongs there. Also check that the fix
-  points the right way: for example, a change that patches consumers when the
-  producer is the one that's wrong, or that adapts callers to a broken API
-  instead of fixing the API. Name the owning repo or component when you can
-  find it, and weigh the cost of fixing it at the source against the cost of a
-  workaround living here.
-- **Mistakes and logic bugs:** off-by-one errors, wrong conditions or
-  defaults, missed null or empty cases, ordering and concurrency issues, errors
-  that are swallowed, resources that aren't cleaned up, and code that disagrees
-  with its own comments or names.
-- **New problems:** what can this change break? Consider callers and
-  consumers, compatibility, performance, security, and failure modes that used
-  to be loud and are now silent (or the reverse). Compare the size of any new
-  problem with the problem being solved, and say plainly if the trade isn't
-  worth it.
-- **Testing:** first check whether the repo's default automated testing (the
-  test suites and CI checks that run on every PR) would catch the main ways
-  this change can fail. Look at which suites CI actually runs and whether they
-  exercise the changed code paths, configurations, and versions. Then compare
-  the evidence in the PR (tests in the diff, test runs or links in the
-  description) with what a change of this risk and reach needs. Point out
-  important cases that no test covers, and tests that pass without actually
-  exercising the change. If the default automated testing isn't enough, say
-  what additional testing is required, such as new automated tests or manual
-  runs on real consumers, and what each should check. Suggest rollout steps
-  (canary, staged rollout) only where you've confirmed the project has them.
+- **The owner of the right place.** When the PR works around a problem in an
+  internal library or service that another team owns, name the owning
+  repository or component, and weigh the cost of fixing it there against the
+  cost of the workaround living here.
+- **The impact from step 4.** Check what the description says consumers will
+  notice against what the code does.
+- **Tests.** Check which suites CI actually runs on this PR and whether they
+  exercise the changed paths. Compare the evidence in the PR (tests in the
+  diff, runs or links in the description) with what a change of this risk and
+  reach needs.
+- **Reuse across repositories.** Find likely dependencies and sibling
+  repositories from the imports, the ownership and the organisation, and
+  search them too.
 
 Prefer reading code and CI results over running anything locally. Build the
 project or run tests in the checkout only when it's the only way to settle a
 specific question, and never run anything that deploys, publishes, or changes
 shared state.
-
-## 6. Verify the impact on consumers
-
-Work out what consumers (callers, dependent repos, users of the tool or
-service) experience when they pick up this change, starting from the impact in
-step 4:
-
-- **Delivery:** how do consumers receive the update: an automatic deploy, an
-  explicit version bump, or a transitive dependency update? Note who must act.
-- **Compatibility:** does the update preserve behavior and APIs, or must
-  consumers migrate to keep their builds, workflows, or runtime behavior
-  working? Note whether a break is loud (a clear error) or silent (different
-  behavior with no signal).
-- **Who and how many:** which consumers are affected, and how many, if the PR
-  or a quick search can tell you. Don't run a large investigation for this.
-- **Migration:** what an affected consumer has to do, whether it's documented,
-  and whether the PR provides a way to opt out or roll back.
-- **Justified or avoidable:** a breaking change is fine when it's the point of
-  the PR (for example, enforcing a rule that was meant to apply) and the
-  migration is reasonable. If the behavior change isn't the goal and there is a
-  way to avoid it, such as keeping the old default, gating the new behavior
-  behind a flag, adding a compatibility shim, or a gradual rollout the project
-  already supports, suggest that change concretely.
-
-## 7. Review code quality
-
-Compare the new code with the code around it and with the rest of the repo:
-
-- **Reuse:** this matters most. Look for anything the PR reinvents or rebuilds
-  that already exists: a helper, a rule, an extension point, a config entry, a
-  library, or a pattern that does the same job. Search locally first, then
-  likely dependencies or sibling repos identified by imports, ownership, or
-  org context. Cross-repo reuse matters as much as reuse within the repo.
-  If the PR adds a new class, plugin,
-  option, or abstraction where an existing mechanism could do the job with a
-  small entry or call, say so, name the existing code with a link or
-  `path:line`, and show roughly what using it would look like. Also flag code
-  that copies an existing implementation with small changes instead of
-  extending or sharing it.
-- **Conventions:** check deviations in module boundaries, error handling,
-  logging, and configuration that have functional consequences. Explain the
-  consequence and point to an existing example. Judge against the repository's
-  engineering principles doc where it has one, and against the files of
-  `${CLAUDE_PLUGIN_ROOT}/engineering/` that apply where it doesn't; name the rule a
-  finding rests on.
-- **Clarity:** watch for large functions or classes and deep nesting that
-  obscure behavior, duplicated logic, and dead code.
-- **Side effects:** global or shared state changed as a side effect, work done
-  at import, load, or configuration time that should be lazy, hidden I/O or
-  network calls, and public API or behavior widened more than the change needs.
-
-Keep quality findings brief, and put them after correctness and impact findings.
 
 ## Output
 
@@ -295,16 +223,15 @@ steps above are internal, not a step-by-step report.
    or still open, checked against the current code. Skip this section if the
    user left no comments.
 6. **Critique**: only what's worth acting on, grouped as:
-   - **Must fix**: demonstrated correctness, compatibility, or material design
-     problems, plus merge-blocking testing gaps. Missing reuse belongs here
-     only when duplication creates a concrete correctness or maintenance risk.
-     Include a `path:line` reference and the suggested fix.
-   - **Nice to have**: worthwhile improvements that shouldn't block the merge,
-     including reuse opportunities without those concrete risks.
+   - **Must fix**: the P0 and P1 findings. Include a `path:line` reference
+     and the suggested fix.
+   - **Nice to have**: the P2 and P3 findings worth the author's time.
    - **Needs testing**: what the default automated testing won't catch and
      how to check it, beyond the merge-blocking gaps already in Must fix.
 
-   Note when another reviewer already raised a point ("also raised by @name")
+   Start each finding with its priority (`P1 (high, hard)`) and number the
+   findings across the groups, so the user can answer by number. Leave out
+   nits. Note when another reviewer already raised a point ("also raised by @name")
    and whether the current code addresses it. Leave out empty groups, and the
    whole section if there's nothing to say. Only suggest processes, tools, or
    rollout mechanisms that you've confirmed exist; don't invent them.

@@ -334,35 +334,13 @@ deliberately left for later and what was left out on purpose; constraints
 from the project or the user>
 
 ## How to review
+- Read ${CLAUDE_PLUGIN_ROOT}/engineering/review.md and follow it: its Rules,
+  "What to look at" for a code change, Rating and "Giving the feedback".
 - Read <project instructions and principles docs> first. Judge the change
   against them, and against <the files of ${CLAUDE_PLUGIN_ROOT}/engineering/ that
-  apply> where they're silent. A finding that rests on a rule names it.
-- Read the changed code in the context of the whole codebase: callers,
-  wiring, tests, migrations and config. Never review from the diff alone.
-- Look for: correctness and logic bugs; missed cases and other paths where the
-  problem still happens; whether this is the right design and the right layer;
-  concurrency, transactions and data integrity; security and access control;
-  API and schema compatibility and migrations; performance; error handling;
-  tests that would catch the main ways this can fail; code that duplicates
-  something that exists; docs that are now wrong.
-- Look as hard for what should come out as for what is missing: a guard for
-  a state the types or an earlier check already rule out, a fallback that
-  hides a failure, an option or setting nothing sets, an abstraction with
-  one use, a compatibility path for data or callers that don't exist, a
-  test of something the change doesn't touch. Ask whether a smaller change
-  would do the same job.
-- A finding that asks for more code (a guard, a fallback, a case, a test)
-  must name the real caller or data that reaches the scenario. If nothing
-  reaches it today, it isn't a finding.
-- A finding that asks to restrict what the user or the feature can do must
-  name the harm and who it reaches. "It could be misused" is not a finding
-  when the one who could misuse it is the owner running their own tool.
-  Equally, a limit the change adds that the context doesn't ask for is a
-  finding.
+  apply> where they're silent.
 - These checks passed on this commit: <list>. Don't rerun them. Run a check
   only to reproduce a bug you suspect.
-- Verify each finding in the code before you report it. Don't report style
-  preferences the project's linters and conventions don't ask for.
 - Read only. Don't edit files, commit or push.
 <for round 2 and later, sent to the same reviewer: "Since your review,
 these commits landed: <commits>. Read them in the context of the code they touch and check that
@@ -371,34 +349,16 @@ branch only where a fix could interact with it. Already considered and
 declined: <finding: reason>. Don't raise these again unless you think the
 reason is wrong; then say why.">
 
-## Severity
-Rate each finding on this scale, and never above it:
-- blocker: must not merge. Data loss or corruption, a security hole, a broken
-  main path, a failing required check.
-- high: the change doesn't do what it sets out to do, a bug users will hit in
-  normal use, or a design in the wrong place that costs more to move later.
-- medium: a bug on a less common but reachable path. Code the change adds and
-  doesn't need, when taking it out would make the change clearly smaller or
-  easier to follow: a mechanism, a layer, a set of cases. A missing test is
-  medium only when a regression would be serious and nothing else would catch
-  it, such as the test for a bug this change fixes, or a security or
-  data-integrity path.
-- low: docs that are now wrong (docs are never higher than low), dead code,
-  duplication, a small unneeded guard or option, other missing tests, and
-  rough edges a user can work around.
-- nit: taste. Report it only if it's cheap to fix.
-
 ## Report
-Findings first, most severe first. For each: severity, `path:line`, what is
-wrong, a concrete scenario where it fails, a suggested fix, and how confident
-you are. Then one line per area you checked and found sound, no more. If you
-find nothing worth changing, say so plainly. Don't pad the list.
+In the shape of review.md's "Giving the feedback": the verdict, then the
+findings, highest priority first, each as "One finding" says with `path:line`,
+then one line per area you checked and found sound, no more.
 ```
 
 ## 8. Fix and repeat
 
 Judge every finding yourself against the code. The reviewer can be wrong, and
-it can rate too high; re-rate on the scale above if it did.
+it can rate too high; re-rate on review.md's Rating if it did.
 
 - Fix each finding you agree is important or worth the time. Do small fixes
   yourself. Send larger ones to the implementer from step 6 (SendMessage):
@@ -419,12 +379,12 @@ it can rate too high; re-rate on the scale above if it did.
 Then decide whether to run another round:
 
 - **Stop** when a review finds nothing worth changing.
-- **Stop** when every finding in the round was low or nit, whether you fixed
+- **Stop** when every finding in the round was P3 or a nit, whether you fixed
   them or not. Don't start another review for those.
 - **Otherwise** send the reviewer back (step 7) for a delta round: the
   commits since its last review, and the declined list.
-- **Short path:** no second round, unless the review found a blocker or a
-  high; then one delta round on the fix, and stop.
+- **Short path:** no second round, unless the review found a P0 or a
+  P1; then one delta round on the fix, and stop.
 - After 5 rounds, stop and tell the user what keeps coming up instead of
   looping further.
 

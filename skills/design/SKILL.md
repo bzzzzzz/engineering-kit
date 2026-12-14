@@ -241,10 +241,14 @@ This step decides: <the row's "Decides">. It does not decide: <the row's "Not he
 
 <"Staying at the level" from product.md, verbatim, with "Reviewing a step">
 
+## How to review
+Read ${CLAUDE_PLUGIN_ROOT}/engineering/review.md and follow its Rules, "What to look at" for a design, and its
+Rating, within this step's level. The kinds of finding and the caps are the ones above.
+
 ## Report
-At most seven findings, ranked, each with: the statement quoted, the kind (contradiction, gap, ambiguity,
-unneeded), what is wrong in one or two sentences, and the smallest change to this section that fixes it. Then at
-most three parked lines. If you find nothing, say so; don't pad the list.
+At most seven findings, highest priority first, each with: the priority, the statement quoted, the kind
+(contradiction, gap, ambiguity, unneeded), what is wrong in one or two sentences, and the smallest change to this
+section that fixes it. Then at most three parked lines. If you find nothing, say so; don't pad the list.
 ```
 
 Drop a finding that fails the test (its fix belongs to a lower level) even if it is true; if it's worth
