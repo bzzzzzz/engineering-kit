@@ -68,7 +68,8 @@ the level it decides. Roughly in order of how much they matter:
    fix in the consumers when the producer is the one that's wrong, or a tool around a process that should change.
    Name what this is an instance of, and the existing form, standard or product worth borrowing from. When the
    right place is a component someone else owns, name it, and weigh fixing it there against the workaround living
-   here.
+   here. Check the direction too: a part that reaches for an input nobody passed it, calls back to its driver to
+   ask how to behave, or invokes a sibling breaks [Parts and flow](principles.md#parts-and-flow).
 4. **Interfaces and contracts.** In code: a new public API, a type or function other modules or packages call, a
    plugin or hook mechanism, a configuration format, or an extension point others will build on. In a design: the
    contracts between its parts and with the systems around it. Once others build on one, it is hard to change, so

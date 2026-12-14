@@ -6,6 +6,14 @@ and the design files ([ux.md](design/ux.md), [cli.md](design/cli.md), [api.md](d
 kind of surface. A repository copies the sections that apply into its `docs/dev/engineering-principles.md`
 ([docs.md](docs.md#engineering-principlesmd)).
 
+**Departures are written down.** These rules are the default. A change that can't meet one yet, such as a rollout
+that needs stages or a build that still leans on the machine it runs on, goes ahead with a note kept next to its
+design: why the rule can't be met, who owns and reviews the exception, how to recover if it goes wrong, and when the
+old way goes away. Without that end date, a temporary exception quietly becomes permanent. A departure is narrow: a
+staged rollout still keeps every change compatible, and a transition period doesn't make an undeclared input
+declared. If the note can't answer these questions, narrow the change or fix the tooling instead. A project that
+departs for good says so in its own principles doc, as an override.
+
 ## General
 
 1. **Simple first.** Write the most direct code that meets the requirement. Add an abstraction when there is a
@@ -22,8 +30,10 @@ kind of surface. A repository copies the sections that apply into its `docs/dev/
    which the [Security](#security) rules cover: they protect one person from another, not a person from the tool
    they run themselves.
 4. **One source of truth.** Each fact lives in one place: a rule in the core, a type in the API contract, the schema
-   in the migrations, a command in the README. Everything else is derived or generated from it, and generated files
-   are checked in and checked for drift.
+   in the migrations, a command in the README, a tool's version in the lockfile, an artifact's identity in the
+   output of the part that made it. Everything else receives it as an input or derives or generates it, and never
+   keeps its own copy in a script, a workflow or a machine image. Generated files are checked in and checked for
+   drift.
 5. **Make invalid states unrepresentable.** Use types to rule out bad data rather than checking for it later. An
    order that shipped has a `shipped_at`; an order that hasn't can't have one.
 6. **Fail loudly and early.** Validate at the boundary and reject bad input with a clear, stable error. Never
@@ -37,6 +47,38 @@ kind of surface. A repository copies the sections that apply into its `docs/dev/
 10. **Delete dead code.** Version control remembers it. Don't comment it out, and don't leave a flag on that nobody
    turns off.
 
+## Parts and flow
+
+These rules hold at every level. A part is anything that does one job: a function, a module, a service, a job, a
+step of a pipeline. Its driver is whatever runs it: the calling function, the program's entry point, the pipeline.
+[Boundaries](#boundaries) says how the rules apply inside a program's code.
+
+1. **A part does one job, at one level.** Everything a part does serves the job its name says, and its only effects
+   are the ones that job is: a ranking function doesn't write, a build doesn't publish, a deploy doesn't bump
+   versions. An effect anyone else can see, such as a write, a publish or a message sent, is a declared output,
+   never something done on the way. A part works at one level of abstraction: it says what happens in terms of the
+   parts one level below and leaves the how to them, so a release runs "build", "publish" and "deploy" rather than
+   their commands inline, and a request handler calls the core rather than building SQL.
+2. **A part's environment is an input too.** Everything a part uses reaches it as an input: values and clients, the
+   clock and the random source, and also the runtime, the tools and their versions, the operating system, the
+   locale and timezone, the certificates and the machine. Each is declared and pinned, never picked up from
+   whatever is installed where the part happens to run. Machines are disposable, so a part that works on only one
+   of them has an input nobody declared.
+3. **Ask for the narrowest input.** Name exactly what the part uses: a clock rather than the application context, a
+   token store rather than the database, a tool at a version for an architecture rather than "a standard Linux VM".
+   A narrow input can be met in more ways and faked in a test, and when it changes, the change shows.
+4. **A part's inputs and outputs are its interface.** A part runs on its own, from explicit inputs to explicit
+   outputs, so it can be run, tested and rerun alone, and a rerun is safe: it gives the same outputs or finds them
+   already made. A producer reports the identity of what it made, and
+   a consumer takes that identity as an input instead of guessing which one to use, which is why merging,
+   publishing, releasing and deploying are separate parts. A new need is a change of interface, made compatibly, so
+   one rollout ships it. A change that only works after every client adopts it, or after weeks of soak, isn't ready
+   to merge.
+5. **Flow goes one way, and one part drives it.** The driver holds the decisions: the triggers, the gates, the
+   order and the policy. It tells the parts what to do through their inputs, and a part never calls back to ask
+   how to behave. Sibling parts never invoke each other, and there are no cycles. A part that needs a rerun says so
+   in its output, and the driver decides whether to feed the flow again.
+
 ## Boundaries
 
 1. **Dependencies point inward.** The core holds the rules and depends on nothing else in the project; storage,
@@ -48,8 +90,8 @@ kind of surface. A repository copies the sections that apply into its `docs/dev/
    its caller.
 4. **Gather the environment early.** The entry point reads configuration once, builds the connections and the
    clock, and passes them down. Operations never decide where they connect.
-5. **Be explicit about needs.** A required input that's missing is an error. Don't guess a default or carry on with
-   partial input.
+5. **Be explicit about needs.** A required input that's missing is an error, caught before any work starts. Don't
+   guess a default or carry on with partial input.
 6. **Nothing to do is success.** Repeating a write that is already applied succeeds and says so. Fail only when the
    work is needed and can't be done.
 7. **Inputs and outputs stay separate.** Request types, core types, storage entities and response types are
@@ -57,8 +99,8 @@ kind of surface. A repository copies the sections that apply into its `docs/dev/
    layer boundaries.
 8. **Behaviour lives with its data,** at that data's layer. A core type gets methods for the rules, never for IO or
    HTTP concerns.
-9. **Functions do what they say and nothing else.** A ranking function doesn't write, a getter doesn't mutate, a
-   validator doesn't log an audit entry. A side effect shows in the name or the signature.
+9. **Functions do what they say and nothing else** ([Parts and flow](#parts-and-flow) 1). A getter doesn't mutate,
+   a validator doesn't log an audit entry. A side effect shows in the name or the signature.
 
 ## Data
 
@@ -100,6 +142,10 @@ kind of surface. A repository copies the sections that apply into its `docs/dev/
 5. **A warning is not an error.** Something non-fatal to report goes in the result. Only errors fail a request.
 6. **Log a failure once,** where it is detected, at a level matching its severity. Callers that propagate it don't
    log it again.
+7. **Recover completely or stop.** A part that hits a problem either recovers to the result it would have reached
+   without it, or stops and reports the problem with its cause. Nothing in between: no swallowed error, no retry
+   that hides a fault, no fallback that quietly produces something different, no partial output presented as
+   complete. Retrying a dependency that is briefly unavailable is recovery when the retry reaches the same result.
 
 ## Security
 

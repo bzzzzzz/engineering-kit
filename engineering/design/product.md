@@ -191,7 +191,10 @@ with no service and no store of its own says so in a few lines and stops.
 4. **Contracts:** what crosses between two parts, or between a part and a neighbour, named by what it carries
    (an event, a file, a call, a check result), which side is upstream, and how it changes without breaking the
    other side: its version and what a reader does with one it doesn't know. A contract the levels above already
-   define is cited, not redrawn. A contract is never Parked: it is what lets the parts be built apart.
+   define is cited, not redrawn. A contract is never Parked: it is what lets the parts be built apart. The
+   contracts follow [Parts and flow](../principles.md#parts-and-flow): what a part needs, its environment included,
+   arrives as an input; what it makes leaves as an output; and the flow between parts goes one way, from one
+   driver.
 5. **Where state lives between steps** of the golden path and of each loop flow that spans parts or takes longer
    than one request: which part holds it, and what is lost if that part restarts.
 6. **Trust:** the identity each part acts as, what it may write and where, and the credentials it holds. Two
