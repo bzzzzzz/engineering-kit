@@ -16,7 +16,7 @@ file says how to apply them to someone else's work.
    or a cost that grows with use. Raise it once, in the change's own terms. A design or a plan is judged on its
    parts, contracts, data, failure modes, order and cost. Go into implementation only when a detail decides whether
    the design can work at all. A thought from below the level that changes nothing at this level gets one Parked
-   line and no more.
+   line if it's worth remembering, and is dropped if it isn't.
 3. **Read in context, never from the diff alone.** For code, read the callers, the wiring, the tests, the
    migrations and the config. For a design, read the docs it builds on and takes as given.
 4. **Verify each finding before you report it.** Cite `path:line`, or quote the statement you're challenging. When
@@ -35,8 +35,15 @@ file says how to apply them to someone else's work.
 8. **Review with fresh eyes when the author's framing could steer you.** A reviewer who saw how the subject came about
    inherits the author's view. Give the reviewer the subject and the docs it builds on, not the conversation that
    produced it.
-9. **Don't pad the list.** "Nothing worth changing" is a valid report. Leave out style preferences that the
-   project's linters and conventions don't ask for.
+9. **Report only what is worth the reader's time.** The reviewer has little focus time to spend, and every
+   finding costs the author attention to read, weigh and answer; a list full of small things annoys them and hides
+   the ones that matter. Don't report a finding that:
+   - changes nothing at the subject's level of abstraction;
+   - is a small edge case, isolated, that a real user is unlikely to hit and that does no lasting harm when they do;
+   - is a problem only in theory, with no real caller, data or actor that reaches it (rule 5);
+   - is a style preference the project's linters and conventions don't ask for.
+
+   When in doubt, leave it out. "Nothing worth changing" is a valid report; a short list is a good one.
 
 ## What to look at
 
@@ -182,7 +189,10 @@ Rules for rating:
 3. **A missing test is medium only when a regression would be serious and nothing else would catch it.** Examples are
    the test for the bug this change fixes, or a test for a security or data-integrity path. Other missing tests are
    low.
-4. **A nit is taste.** It sits outside P0 to P3. Report it only if it's cheap to fix.
+4. **A nit is taste.** It sits outside P0 to P3. Leave it out.
+5. **The bottom of P3 is a sign to drop it.** Rating is there to spend the reader's attention on what matters. A
+   finding that only just makes P3, a low impact that is easy to change, usually fails rule 9: drop it rather than
+   report it.
 
 ## Giving the feedback
 
