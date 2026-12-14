@@ -16,6 +16,7 @@ the skills that apply it, and a rule that tells every session to consult it.
   | `design` | Works out a product or a feature area before building it, one step at a time |
   | `design-one-shot` | Drafts the whole design of a small project in one go, from the owner's goals, then shapes it by their remarks |
   | `design-brief` | Writes a short pre-design to agree on before designing: the why, the what, the scope and the approach |
+  | `collaborator` | Looks at a design with a fresh view through the eyes of the people it touches (users, operators, managers, stakeholders), shows where the owner's framing steered it, steps back to a simpler shape, and splits what steers the solution now from what can wait |
   | `design-finalize` | Rewrites a design's opening as prose and makes the whole doc read on its own, without changing what it decides |
   | `plan-solution` | Plans a migration, an adoption or a rollout that takes several steps |
   | `build-in-pieces` | Builds a change that is too big for one pull request, piece by piece |
