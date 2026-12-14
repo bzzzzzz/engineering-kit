@@ -242,7 +242,8 @@ This step decides: <the row's "Decides">. It does not decide: <the row's "Not he
 <"Staying at the level" from product.md, verbatim, with "Reviewing a step">
 
 ## How to review
-Read ${CLAUDE_PLUGIN_ROOT}/engineering/review.md and follow its Rules, "What to look at" for a design, and its
+Read ${CLAUDE_PLUGIN_ROOT}/engineering/review.md and follow its Rules, "What to look at" for a design ("The design
+of the solution", then "A design"), and its
 Rating, within this step's level. The kinds of finding and the caps are the ones above.
 
 ## Report

@@ -61,8 +61,9 @@ first kind.
    discussion that led to it.
 2. **Start one fresh general-purpose subagent,** read-only, with a brief that holds: the subject and the docs it
    builds on or takes as given; for a design, `${CLAUDE_PLUGIN_ROOT}/engineering/design/product.md` and
-   `write-up.md` as the vocabulary (value, golden path, scope, levels); items 3 and 4 of "What to look at" for a
-   design in `${CLAUDE_PLUGIN_ROOT}/engineering/review.md` (the framing, and problem first or solution first); the
+   `write-up.md` as the vocabulary (value, golden path, scope, levels); from `${CLAUDE_PLUGIN_ROOT}/engineering/review.md`,
+   "Problem first or solution first" and "The right place and direction" in "The design of the solution", and "The
+   framing" for a design; the
    Rules above; step 2 below as the shape to return. Nothing about what the owner thinks of it.
 3. **The subagent reads** the subject in full and the docs it builds on, names its layer in one phrase ("the model
    of a knowledge format", "a migration plan"), which decides what counts as critical, and notes where the

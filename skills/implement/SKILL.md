@@ -335,7 +335,8 @@ from the project or the user>
 
 ## How to review
 - Read ${CLAUDE_PLUGIN_ROOT}/engineering/review.md and follow it: its Rules,
-  "What to look at" for a code change, Rating and "Giving the feedback".
+  "What to look at" for a code change ("The design of
+  the solution", then "A code change"), Rating and "Giving the feedback".
 - Read <project instructions and principles docs> first. Judge the change
   against them, and against <the files of ${CLAUDE_PLUGIN_ROOT}/engineering/ that
   apply> where they're silent.

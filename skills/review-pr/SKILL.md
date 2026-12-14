@@ -168,22 +168,18 @@ Answer three questions, using the code and the description together:
 
 Judge the code against the problem from step 4, following
 `${CLAUDE_PLUGIN_ROOT}/engineering/review.md`: its Rules, "What to look at" for a code
-change, and its Rating. Back each finding with the code (`path:line`), and say
+change ("The design of the solution", then "A code change"), and its Rating. Back each finding with the code (`path:line`), and say
 how confident you are when you couldn't confirm it. For a pull request, also:
 
-- **The owner of the right place.** When the PR works around a problem in an
-  internal library or service that another team owns, name the owning
-  repository or component, and weigh the cost of fixing it there against the
-  cost of the workaround living here.
 - **The impact from step 4.** Check what the description says consumers will
   notice against what the code does.
 - **Tests.** Check which suites CI actually runs on this PR and whether they
   exercise the changed paths. Compare the evidence in the PR (tests in the
   diff, runs or links in the description) with what a change of this risk and
   reach needs.
-- **Reuse across repositories.** Find likely dependencies and sibling
-  repositories from the imports, the ownership and the organisation, and
-  search them too.
+- **Other repositories.** For the right place and for reuse, find the likely
+  owners, dependencies and sibling repositories from the imports, the
+  ownership and the organisation.
 
 Prefer reading code and CI results over running anything locally. Build the
 project or run tests in the checkout only when it's the only way to settle a

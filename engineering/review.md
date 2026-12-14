@@ -40,24 +40,37 @@ file says how to apply them to someone else's work.
 
 ## What to look at
 
-### A code change
+### The design of the solution
 
-Roughly in order of how much it matters:
+A code change makes design decisions as much as a design doc does, so these checks apply to both. Take them at the
+subject's level: a code change is judged on its own design, not on the system around it (rule 2), and a design on
+the level it decides. Roughly in order of how much they matter:
 
-1. **The problem.** Is the problem real? Does the change solve all of it, or at least as much as it claims to? Look
-   for other paths, entry points, configurations or versions where the problem still happens. Does the change fix
-   the root cause, or only hide the symptom with a retry, a catch-all, a special case or a pinned version? A
-   symptom fix can be fine as a stopgap, but say that it is one.
-2. **The right place and direction.** Is this the right layer for the fix? Watch for a change that patches the
-   consumers when the producer is the one that's wrong. When the fix belongs in a component someone else owns, name
-   that component.
-3. **A new interface or extension point.** This covers a public API, a type or function other modules or packages
-   call, a plugin or hook mechanism, a configuration format, or an internal extension point other teams will build
-   on. Once callers build on it, it is hard to change, so it gets a closer look than the code behind it:
+1. **The problem.** Is the problem real? Is all of it solved, or at least as much as the subject claims? For code,
+   look for other paths, entry points, configurations or versions where it still happens; for a design, for actors
+   and use cases it leaves out. Does it fix the root cause, or only hide the symptom with a retry, a catch-all, a
+   special case or a pinned version? A symptom fix can be fine as a stopgap, but say that it is one.
+2. **Problem first or solution first.** Check whether the solution was worked out from the problem or from a
+   solution someone already had in mind. One that started from a solution covers what that solution handles and
+   misses the rest of the problem. Signs of it: the problem is stated as the solution ("we need a queue") instead of
+   what goes wrong and for whom; the goals and the cases are ones the chosen mechanism serves well; no other
+   approach is named, or the others are set up to lose; the mechanism is detailed before the problem is settled.
+   When you see it, restate the problem without the solution, list what it needs that the subject doesn't cover,
+   and report each one as a gap.
+3. **The right place and direction.** Is the problem solved where it arises, at the layer that owns it? Watch for a
+   fix in the consumers when the producer is the one that's wrong, or a tool around a process that should change.
+   Name what this is an instance of, and the existing form, standard or product worth borrowing from. When the
+   right place is a component someone else owns, name it, and weigh fixing it there against the workaround living
+   here.
+4. **Interfaces and contracts.** In code: a new public API, a type or function other modules or packages call, a
+   plugin or hook mechanism, a configuration format, or an extension point others will build on. In a design: the
+   contracts between its parts and with the systems around it. Once others build on one, it is hard to change, so
+   it gets a closer look than what sits behind it:
    - **The right level and the right abstraction.** Does it sit at the layer that owns the concept, or does it
      expose one caller's need, or the current implementation, as the general contract? Does it name the concept
-     the callers think in? Would a plausible next use fit by adding to it, rather than by changing its shape? That is a test of the
-     shape, not a reason to build for that use now ([principles.md](principles.md#general), "Simple first").
+     the callers think in? Would a plausible next use fit by adding to it, rather than by changing its shape? That
+     is a test of the shape, not a reason to build for that use now ([principles.md](principles.md#general),
+     "Simple first").
    - **Long-term maintenance.** Ask what it costs the people who keep it alive: how many concepts, modes and
      options a reader must hold to use it or change it, and whether they interact. Ask what it costs to evolve:
      whether a field, a case or a parameter can be added later without breaking callers, whether the binary,
@@ -68,13 +81,27 @@ Roughly in order of how much it matters:
      can't reach internals, change shared state, or break the host's invariants beyond what the contract allows,
      and what it may do is stated. The smallest surface that serves the real callers wins, because adding to an
      interface later is cheap and taking away is not.
+5. **The other decisions that are hard to change** once something is built on them: the shape of the data and its
+   stored form, identity, where history and provenance live, whose needs win in a conflict, and who runs the thing
+   and answers for it.
+6. **A simpler shape, and what already exists.** Look as hard for what should come out as for what is missing
+   (rule 7): a concept that merges into another, a special case a general rule already covers, a part, mode or
+   option nothing needs. Look for what already does the job: a helper, a rule, an extension point, a config entry,
+   a library, a pattern or a system. Search the repository first, then its dependencies and sibling repositories.
+   When a new class, option or part could be a small entry in an existing mechanism, name it and show roughly how
+   using it would look. Flag code copied from elsewhere with small changes instead of shared.
 
-   A finding here is usually hard to change, which raises its priority (see [Rating](#rating)).
-4. **Correctness.** Check the logic and the conditions: wrong defaults, off-by-one errors, and missed null or empty
+A finding under 4 or 5 is usually hard to change, which raises its priority (see [Rating](#rating)).
+
+### A code change
+
+After the design of the solution:
+
+1. **Correctness.** Check the logic and the conditions: wrong defaults, off-by-one errors, and missed null or empty
    cases. Check concurrency, transactions and data integrity. Look for errors that are swallowed, resources that
    aren't released, and code that disagrees with its own names or comments.
-5. **Security and access control** ([principles.md](principles.md#security)).
-6. **What it breaks for others.** Compare the size of any new problem with the problem being solved, and say
+2. **Security and access control** ([principles.md](principles.md#security)).
+3. **What it breaks for others.** Compare the size of any new problem with the problem being solved, and say
    plainly when the trade isn't worth it. For the callers, dependent repositories and users who pick it up:
    - **Delivery:** how they get it (an automatic deploy, a version bump, a transitive update) and who has to act.
    - **Compatibility:** of APIs, schemas and stored formats, and whether a break is loud (a clear error) or silent
@@ -85,42 +112,29 @@ Roughly in order of how much it matters:
    - **Justified or avoidable:** a break is fine when it's the point of the change and the migration is
      reasonable. When it isn't the point and there's a way around it, such as keeping the old default, a flag, a
      shim, or a gradual rollout the project already has, suggest it concretely.
-7. **Tests.** Would the checks that run on every change catch the main ways this one can fail? Look at which suites
+4. **Tests.** Would the checks that run on every change catch the main ways this one can fail? Look at which suites
    actually run and whether they exercise the changed paths, configurations and versions. Watch for tests that pass
    without exercising the change. When that isn't enough, say what more is needed (a new test, a manual run on a
    real consumer) and what it should check. Suggest rollout steps only where the project has them.
-8. **What should come out** (rule 7), and **what already exists.** Missing reuse matters most of the quality
-   findings. Look for a helper, a rule, an extension point, a config entry, a library or a pattern that does the
-   same job: search the repository first, then its dependencies and sibling repositories. When a new class, option
-   or abstraction could be a small entry in an existing mechanism, name the existing code and show roughly how
-   using it would look. Flag code copied from elsewhere with small changes instead of shared.
-9. **Quality,** kept brief and after the findings above. Departures from the conventions (module boundaries, error
+5. **Quality,** kept brief and after the findings above. Departures from the conventions (module boundaries, error
    handling, logging, configuration) that have functional consequences, with an existing example to follow. Large
    functions and deep nesting that hide behaviour, and dead code. Side effects: shared state changed on the side,
    work done at import or load time that should be lazy, hidden I/O or network calls, and public behaviour widened
    more than the change needs. Performance.
-10. **Docs.** Look for what is now wrong, and for what a user, an operator or a developer needs and can't find
+6. **Docs.** Look for what is now wrong, and for what a user, an operator or a developer needs and can't find
    ([docs.md](docs.md)).
 
 ### A design
 
+After the design of the solution:
+
 1. **The four kinds of finding** in [product.md](design/product.md#reviewing-a-step): contradiction, gap, ambiguity
    and unneeded. Each finding quotes the statement it challenges. The test is whether fixing it would change a
    statement at this level.
-2. **The decisions that are hard to change once something is built on them:** the shape of the data, identity, the
-   contracts between parts, where history and provenance live, whose needs win in a conflict, and who runs the
-   thing and answers for it.
-3. **The framing.** Who else the design touches beyond its owner. Where the starting point steered the result. What
-   general problem this is an instance of. Whether it is solved at the right level, and whether a simpler shape
-   would do.
-4. **Problem first or solution first.** Check whether the design was worked out from the problem or from a solution
-   someone already had in mind. A design that started from a solution covers what that solution handles and misses
-   the rest of the problem. Signs of it: the problem statement describes the solution ("we need a queue") instead of
-   what goes wrong and for whom; the goals and the use cases are ones the chosen mechanism serves well; no other
-   approach is named, or the others are set up to lose; the parts are detailed before the value and the golden path
-   are settled. When you see it, restate the problem without the solution, list what it needs that the design
-   doesn't cover, and report each one as a gap.
-5. **The surfaces it touches,** judged against [ux.md](design/ux.md), [cli.md](design/cli.md) and
+2. **The framing.** Who else the design touches beyond its owner: users, operators, the people who pay for it,
+   fund it or answer for it, the team next door. Where the starting point steered the result: a part designed first
+   that leaks its limits into the rest, examples and measures all drawn from the owner's own cases.
+3. **The surfaces it touches,** judged against [ux.md](design/ux.md), [cli.md](design/cli.md) and
    [api.md](design/api.md).
 
 ### A plan
