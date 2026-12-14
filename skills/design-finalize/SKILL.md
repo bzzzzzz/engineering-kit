@@ -56,8 +56,10 @@ bookkeeping line, and each place that sends the reader to another design to unde
 
 Write sections 1 to 8 of write-up.md's shape in prose, in its order: the intro with its links to the larger designs
 and to the goal it serves, Background, The problem, The goal and the scope, Why now, What it gives with its measures,
-How it's built with each departure and dependency, and Concepts just before the golden path. Explain each term at its
-first use in the opening, in a few words. Remove the old sections once their content has landed.
+How it's built with each departure and dependency, and Concepts just before the golden path. The risks the doc
+accepts, wherever they sit, go to The goal and the scope as its numbered accepted risks; a gap left to a later stage
+is a scope line, not a risk. Explain each term at its first use in the opening, in a few words. Remove the old
+sections once their content has landed.
 
 ## 4. Edit the rest
 

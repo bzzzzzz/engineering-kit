@@ -41,6 +41,9 @@ for your review.
   asking.
 - **The owner's words are the scope.** What they asked to design is what gets designed. A neighbouring idea is an
   Ideas line, not a section.
+- **Risks are the owner's to accept.** Value lists the dangers the approach takes on purpose, as product.md says.
+  One you see goes to the owner as a call, with your reading of why it's worth taking; it's written in only once
+  they accept it.
 - **The permanent docs get the core only.** docs.md's bars for product.md and decisions.md decide what leaves the
   design doc. Most commitments and nearly every choice stay in it.
 - **No product code.** A spike for step 6 is throwaway, lives outside the repository's source (the scratchpad
@@ -199,11 +202,12 @@ Steps 1 and 2 are drafted together and reviewed together. Every other step is on
 One pass of the same loop over all seven sections, when Start chose it.
 
 1. **Draft the sections in order,** each at its level and taking the ones above it as given, each as long as it has
-   something to say: Value in a line against the pitch, the path, only the flows that change and the expectations the
-   change moves or adds, the rules with three to five scenarios walked by hand, only the screens or commands touched,
-   each with its wireframe or command lines, Parts in a line naming the parts and contracts it touches, then the
-   pieces with what done means. As short as it can be without dropping a detail that matters, however many pull
-   requests the pieces come to. A section with nothing new says so in a line and cites the doc above.
+   something to say: Value in a line against the pitch with its accepted risks, the path, only the flows that
+   change and the expectations the change moves or adds, the rules with three to five scenarios walked by hand,
+   only the screens or commands touched, each with its wireframe or command lines, Parts in a line naming the parts
+   and contracts it touches, then the pieces with what done means. As short as it can be without dropping a detail
+   that matters, however many pull requests the pieces come to. A section with nothing new says so in a line and
+   cites the doc above.
 2. **Check your own draft** as in the loop, section by section. The level rules bind inside one draft as they do
    across turns: a rule doesn't appear in the path, a schema doesn't appear in a rule.
 3. **If it outgrows the conditions** while you write (it can no longer be read and decided in one go, or keeping

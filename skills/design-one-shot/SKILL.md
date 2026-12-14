@@ -70,8 +70,10 @@ suggest `/design`.
 
 From what you found, pick the calls whose answers change the doc's shape, about three to six: a departure from a
 larger design, what stays the same for users, what's in stage 1 or 2, where something lives. Say what you found in a
-few lines, then ask them as in the rules, and wait. Placement is one of them when the repository's docs don't settle
-it: the doc goes in the `work/` folder of the level it belongs to, with a row in that level's index.
+few lines, then ask them as in the rules, and wait. The accepted risks are always among them: the dangers the
+approach takes on purpose, each with your reading of why it's worth taking, for the owner to accept or reject, as
+write-up.md's The goal and the scope says. Placement is one of them when the repository's docs don't settle it:
+the doc goes in the `work/` folder of the level it belongs to, with a row in that level's index.
 
 ## 4. Draft
 

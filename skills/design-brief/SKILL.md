@@ -76,6 +76,8 @@ Always settle, unless the request or the repository already does:
    continues it; a separate file only when the brief goes to partners who won't read the design.
 2. **The extra sections, if any:** each with why it needs agreement now.
 3. The scope's edges: what's in, what waits for a later stage, what's never in.
+4. **The accepted risks:** the dangers the approach takes on purpose, each with your reading of why it's worth
+   taking, for the owner to accept or reject. They go in The goal and the scope, as write-up.md says.
 
 ## 3. Write
 

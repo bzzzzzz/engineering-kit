@@ -28,7 +28,10 @@ In this order. An opening section (1 to 8) with nothing to say is left out. From
 4. **The goal and the scope.** The long-term goal, then what this project does towards it, and the short-term goal
    when there is one, such as unblocking a team this month or proving an approach, since it often decides what's in
    stage 1 and what waits. Then three short lists: in scope, out of scope for now (with the stage that brings each),
-   and out of scope for the project. Risks the owner accepts are said here, with why.
+   and out of scope for the project. Then the accepted risks, numbered: each a danger the chosen approach takes
+   knowingly, what could go wrong, why it's worth taking, and what limits it or would make us change course. A gap
+   left to a later stage or out of scope is not a risk; the lists above already say it. Only the owner accepts a
+   risk: one you see is proposed to them, not written in.
 5. **Why now.** The wider goals that depend on this, with their numbers and links, and what this unblocks: which
    stage of what larger work it is.
 6. **What it gives.** A line per kind of user, in their terms. What it isn't, in a sentence. How we'll know it worked:
@@ -59,6 +62,7 @@ What each section of the step-by-step design becomes:
 | Value: who and the problem | Intro, Background and The problem |
 | Value: what it gives, what it isn't, measures | What it gives |
 | Value: the shape of the offering | The goal and the scope, and How it's built |
+| Value: accepted risks | The goal and the scope, as its accepted risks |
 | Out (golden path) | The goal and the scope |
 | Ideas | Stages, under Later |
 

@@ -49,6 +49,9 @@ Half a page, in this order:
 5. **How we'll know it worked:** one to three measures of the value arriving, not of the service running: how many
    use it, the failure or toil it removes, the time it saves. Each with today's number, or "baseline in stage 1"
    when nobody knows it yet, and the number that would say it worked. They are what stage 1's exit looks at.
+6. **Accepted risks:** the dangers the chosen approach takes on purpose, numbered, each with what could go wrong,
+   why it's worth taking, and what limits it or would make us change course. A gap left to a later stage or out of
+   scope is not a risk. Only the owner accepts one; a risk you see is proposed, not written in.
 
 ### 2. Golden path
 
