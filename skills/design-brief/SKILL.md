@@ -47,8 +47,10 @@ Say which in one line. If it is another skill's, name it and stop.
   what no one has worked out yet.
 - **An extra section earns its place by needing agreement now.** A workflow the partners depend on, an idea that
   changes what the thing is, an implementation choice that changes the scope, the cost or what a partner must
-  build, a risk someone must accept. Each opens with why it must be agreed at this stage, and stays at the level of
-  the brief: what and why, not how in detail. Anything that can wait for the design waits.
+  build, a risk someone must accept. Each opens with why the partners need it settled, stated as a fact about the
+  thing, such as "partners build on these", never as the state of the review ("this needs agreement now"), which
+  goes stale once the brief is agreed. Each stays at the level of the brief: what and why, not how in detail.
+  Anything that can wait for the design waits.
 - **Short.** About one to three pages. A section that grows past what a partner needs to agree is cut back, and the
   rest goes to the design.
 - **write-up.md's rules bind from the first line.** It reads on its own; no status, no open questions, no team named
