@@ -9,8 +9,9 @@ description: >-
   view, finds or invents the people it touches beyond the owner (users,
   operators, managers, stakeholders), shows where the owner's starting point
   pushed the solution, steps back to the general problem, the right level
-  and place to solve it, and a simpler shape, and splits the feedback into
-  what steers the solution at this layer and what can wait. Short, numbered, read-only until the owner answers; then a
+  and place to solve it, and a simpler shape, and puts what those angles find
+  into one ranked list, split into what steers the solution at this layer and
+  what can wait. Short, numbered, read-only until the owner answers; then a
   dialogue. Not a review for defects (/consilium) and not a code review
   (/review-pr).
 argument-hint: "[the design to look at; defaults to the subject of the conversation]"
@@ -70,11 +71,21 @@ first kind.
    owner's examples, test cases and measures come from, which part was designed first, and what the problem
    statement assumes.
 4. **Check what comes back** against the Rules before posting it: cut praise, summary and invented objections,
-   keep it to a screen or two. Don't soften it toward the conversation's framing.
+   keep it to a screen or two. Every angle line points to a finding or says why it changes nothing; every finding
+   names its angle; no argument for a change is left only in an angle. Don't soften it toward the conversation's
+   framing.
 
 ## 2. The feedback
 
-In this shape, and nothing else:
+In this shape, and nothing else. It has two parts. **The angles** show what the collaborator looked from, so the
+owner sees what was tried. **The findings** are the one place where consequences go. An angle that changes a
+statement at this layer becomes a finding, and the finding names the angle it came from. An angle that changes
+nothing says so in its line and stops there. The argument for a change is made in its finding, never only in an
+angle.
+
+### The angles
+
+Their items are bullets, not numbers: the numbers belong to the findings.
 
 1. **Who else.** Four to six concrete people who would use, run, pay for, depend on or decide about the thing,
    and who differ from the owner in agenda, problems, tasks or priorities. Not only users: an operator who keeps
@@ -86,24 +97,31 @@ In this shape, and nothing else:
    a form designed first that leaks its limits into a model meant to be independent of it; examples and measures
    all drawn from the owner's own similar cases, so they test only those; an assumption in the problem statement
    taken as given; a design worked out from a solution someone had in mind rather than from the problem, and what
-   of the problem it leaves out. Two to four items.
-3. **Step back.** One to three items, numbered with the critical ones so the owner answers by number:
-   - **The general problem.** What this is an instance of, and what the known answers to it bring or rule out.
-     Name the existing form, standard or product worth borrowing from, and what the design would gain or lose.
-   - **The right level and the right place.** Is the problem solved where it arises? A fix in a consumer for what
-     its source should own, a tool around a process that should change, a feature for a gap one layer up or down
-     would close for everyone. Say where it would sit instead and what moving it gives and costs.
+   of the problem it leaves out. Two to four items, a line each, ending with the finding it leads to ("→ 3").
+3. **Step back.** All three tried, one line each, ending with the finding it leads to, or "nothing at this layer"
+   and why in a few words:
+   - **The general problem.** What this is an instance of, and the existing form, standard or product worth
+     borrowing from.
+   - **The right level and the right place.** Whether the problem is solved where it arises, or would sit better
+     elsewhere: in the source rather than a consumer, in the process rather than a tool around it, a layer up or
+     down where it closes the gap for everyone.
    - **A simpler shape.** A concept that merges into another, a special case a general rule already covers, a
-     part, mode or option the value doesn't need. Say what it removes and what it costs.
-   Leave out a step back that changes nothing at this layer.
-4. **Critical: steers the solution at this layer.** Numbered, continuing from step back. Each is a decision hard
-   to change once built on: the data shape, identity, what the atom is, how many of a relation there can be,
-   where provenance and history live, whose needs win in a conflict, who runs and answers for it, the edges of
-   sharing. Each: the question, why it bites, which persona it comes from, and a suggested fix when there is a
-   good one: the answer you would pick, in a line, in the subject's own terms. The fix is a proposal for the owner
-   to take or leave, not part of the subject. Usually three to six.
-5. **Can wait: easy to add later.** Short bullets, each with why it's cheap later, such as the slot the structure
-   already has for it.
+     part, mode or option the value doesn't need.
+
+### The findings
+
+4. **Critical: steers the solution at this layer.** Numbered from 1, highest priority first, each rated as in
+   "Rating" in `${CLAUDE_PLUGIN_ROOT}/engineering/review.md`: `P1 (high, hard)`. Each is a decision hard to change
+   once built on: the data shape, identity, what the atom is, how many of a relation there can be, where provenance
+   and history live, whose needs win in a conflict, who runs and answers for it, the edges of sharing. A step back
+   that would reshape the design, such as borrowing a standard, moving the solution a layer or dropping a part, is
+   one of these too. Each: the priority; the angle it came from, in brackets: the persona, `[framing]`,
+   `[general problem]`, `[level and place]` or `[simpler shape]`; the question; why it bites, with the statement
+   it would change; and a suggested fix when there is a good one: the answer you would pick, in a line, in the
+   subject's own terms, with what it gives and what it costs. The fix is a proposal for the owner to take or leave,
+   not part of the subject. Usually three to six.
+5. **Can wait: easy to add later.** Short bullets, continuing the numbers, each with the angle it came from and
+   why it's cheap later, such as the slot the structure already has for it.
 6. **A check,** optionally: one measure or test case, from outside the owner's own cases, that would show whether
    the critical items are handled.
 
