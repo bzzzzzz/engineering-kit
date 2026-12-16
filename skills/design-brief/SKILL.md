@@ -32,10 +32,11 @@ posted with one short line at each move.
 
 ## Which skill
 
-- **This one** when the owner wants the why, the what and the scope agreed, with partners or with themselves, before
-  the design.
-- **`/design`** or **`/design-one-shot`** for the design itself, from the golden path on. Each takes an agreed
-  brief as its opening and its Value.
+- **This one** when the owner wants only the brief, agreed with partners or with themselves, before deciding whether
+  and how to design.
+- **`/design`** when the owner wants the design: it writes the brief itself as its first step, in the design doc, and
+  goes on to the golden path once it is agreed. **`/design-one-shot`** for a scoped design in one go. Each takes an
+  agreed brief from this skill as its opening and its Value.
 - **`/design-finalize`** when a design exists and its opening only needs rewriting.
 
 Say which in one line. If it is another skill's, name it and stop.

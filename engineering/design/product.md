@@ -255,16 +255,17 @@ For whoever writes a step and whoever reviews it, human or agent. A reviewer's b
    in this level's terms. Otherwise it gets one line in the Parked list and no discussion.
 3. **Agreed levels are given.** Reopening one needs a contradiction shown from the text, raised once as a question
    for the owner. No redesign in passing.
-4. **Only stated constraints exist.** The design opens with a Constraints list, from the owner and from what the
-   repository shows. Nothing else is a constraint: no imagined organisation, legacy system, migration, compliance
-   regime, scale, process, or misuse by the owner or the tools they run. What is real is stated, though: when the
-   owner, the repository or a doc above names a system this one replaces, its users, or a size, it goes in the
-   list, under **Today**: what exists, who uses it, and what is kept, replaced or retired. A product being
-   redesigned has its current docs here, and where the design departs from them it says so.
-5. **Assumptions and dependencies are listed apart from constraints,** in one list beside them that every step
-   adds to as it meets one: most are found in Parts and Stages, not at the start. An assumption could be wrong: it
-   says how and when it will be checked. A dependency is work outside this design: it says what, and which piece
-   waits for it. Neither is a constraint, and neither is left in the hand-off only.
+4. **Only stated constraints exist.** The design opens by stating its constraints, from the owner and from what the
+   repository shows: as facts in a prose opening in the shape of [write-up.md](write-up.md), or as a Constraints list.
+   Nothing else is a constraint: no imagined organisation, legacy system, migration, compliance regime, scale, process,
+   or misuse by the owner or the tools they run. What is real is stated, though: when the owner, the repository or a doc
+   above names a system this one replaces, its users, or a size, it is stated, in the opening's Background or under the
+   list's **Today**: what exists, who uses it, and what is kept, replaced or retired. A product being redesigned has its
+   current docs here, and where the design departs from them it says so.
+5. **Assumptions and dependencies are listed apart from constraints,** in one list beside them, or in the opening's How
+   it's built, that every step adds to as it meets one: most are found in Parts and Stages, not at the start. An
+   assumption could be wrong: it says how and when it will be checked. A dependency is work outside this design: it says
+   what, and which piece waits for it. Neither is a constraint, and neither is left in the hand-off only.
 6. **Use cases come from the doc.** A scenario uses only actors and concepts already written down. An edge case
    counts only if it is a recovery flow or breaks an invariant.
 7. **One step ahead, only where it pays.** Three tests, all required: it changes a decision at this step, it is
@@ -347,9 +348,9 @@ and an implementation spec isn't kept at all.
 
 ## Where it lives
 
-1. **While the design is in progress,** one doc in `docs/dev/work/`, the track's doc, with a line in the tracker:
-   the Constraints, which step was last agreed, a section per step, and the Parked list. A fresh session reads it
-   and continues at the next step.
+1. **While the design is in progress,** one doc in `docs/dev/work/`, the track's doc, with a line in the tracker: its
+   opening with the constraints, which step was last agreed, a section per step, and the Parked list. A fresh session
+   reads it and continues at the next step.
 2. **Once the stages are agreed,** what is permanent moves by [docs.md](../docs.md)'s layout, and only what passes its
    bars: the pitch, the core commitments and the core expectations to product.md, the core flows and the interface's
    principles to ux.md, the concepts and rules and the parts with their contracts to architecture.md, the few

@@ -5,11 +5,16 @@ description: >-
   product, a feature area or a new surface before building it: "let's design
   X", "work out the product", "what should the first version be", "plan the
   stages", "continue the design". Applies the method from the engineering
-  knowledge base (engineering/design/product.md): value, golden
-  path, workflows, system behaviours, interface by frequency and necessity,
-  parts and contracts, then stages, one level at a time, stopping for the owner's review after
-  each step. A small design, one that can be said short without losing what
-  matters, takes a short path: all seven steps in one draft, reviewed once.
+  knowledge base (engineering/design/product.md), one level at a time,
+  stopping for the owner's review after each step. It starts with a brief,
+  as /design-brief writes one: the why, the what, the scope and the approach
+  in the doc's final one-read shape, asking what the context leaves open,
+  agreed with the owner before anything else; unless the owner says to skip
+  it or an agreed brief exists. Then the golden path, workflows, system
+  behaviours, interface by frequency and necessity, parts and contracts, then
+  stages. A small design, one that can be said short without losing what
+  matters, takes a short path after the brief: the remaining six steps in one
+  draft, reviewed once.
   Writes the design into the repository as a draft pull request. Never
   writes product code.
 argument-hint: "<what to design> | continue"
@@ -23,8 +28,10 @@ $ARGUMENTS
 The method lives in the base: `${CLAUDE_PLUGIN_ROOT}/engineering/design/product.md` holds the seven steps, what each one
 produces, the rules for staying at a step's level, the review rules, how it scales and where the results live.
 This skill is the procedure. Read product.md in full before anything else, every time; don't work from memory of
-it. Keep the user posted with one short line at each move: scale chosen, step N drafted, review found X, stopped
-for your review.
+it. Read `${CLAUDE_PLUGIN_ROOT}/engineering/design/write-up.md` and `${CLAUDE_PLUGIN_ROOT}/skills/design-brief/SKILL.md`
+too: the design opens with a brief in write-up.md's shape, and step 1 is written the way `/design-brief` writes one.
+Keep the user posted with one short line at each move: scale chosen, brief drafted, step N drafted, review found X,
+stopped for your review.
 
 ## Rules
 
@@ -32,16 +39,21 @@ for your review.
   start the next step in the same turn, and never draft ahead "to save time". Answering a step's calls is not a
   go-ahead: apply the answers, commit, say what changed, and stop again, so the owner can read the result. Start
   the next step only when the owner says to go on ("next", "continue", "go on"). The one exception is a short
-  design, chosen at Start by product.md's conditions and said out loud: its seven sections are one draft and one
-  review.
+  design, chosen at Start by product.md's conditions and said out loud: after its brief is agreed, its six
+  remaining sections are one draft and one review.
+- **The brief comes first.** Step 1 is the brief: write-up.md's opening, sections 1 to 8, which holds everything
+  product.md's Value asks for. It is drafted and agreed on its own before the golden path is started,
+  because the why, the problem and the scope are what steer every step after it. Skip it only when the owner says
+  so, or take an agreed brief that already exists (one `/design-brief` wrote) as given; see "Without a brief".
 - **Stay at the level.** product.md's "Staying at the level" binds everything you write and say, in the doc and in
   the conversation. A thought from a lower level that doesn't change this step goes to Parked in one line, without
-  discussion. Nothing is a constraint unless it is in the Constraints list.
+  discussion. Nothing is a constraint unless the brief states it, in its Background or How it's built.
 - **Agreed steps are given.** Change one only when the owner says so, or after showing a contradiction and
   asking.
 - **The owner's words are the scope.** What they asked to design is what gets designed. A neighbouring idea is an
   Ideas line, not a section.
-- **Risks are the owner's to accept.** Value lists the dangers the approach takes on purpose, as product.md says.
+- **Risks are the owner's to accept.** The brief's goal and scope list the dangers the approach takes on purpose,
+  as product.md's Value says.
   One you see goes to the owner as a call, with your reading of why it's worth taking; it's written in only once
   they accept it.
 - **The permanent docs get the core only.** docs.md's bars for product.md and decisions.md decide what leaves the
@@ -82,8 +94,8 @@ for your review.
    architecture.md, decisions.md and `docs/dev/work/`, at the root and in the folder of any subproject the request
    touches. In an existing product these are the levels above and are given.
 3. **Continue or start.** If the argument says `continue`, or a doc in any `work/` folder of the docs has an "Agreed
-   so far" line and sections left, enter its worktree or branch, read it, say which step is next, and go to step 3
-   of this skill.
+   so far" line and sections left, enter its worktree or branch, read it, say which step is next, and go to section 2
+   of this skill if the brief isn't agreed yet, or to section 3 if it is.
 4. **Scale and place,** by product.md's "Scaling it" and "Where it lives", and docs.md's "More than one
    subproject". Two questions, answered before anything is written, and said in one line each:
    - **How much is being designed:** the whole of something (a product, or a subproject of one), a part of it (a
@@ -110,13 +122,18 @@ for your review.
    The docs of the levels above are given: for a subproject, the root docs; for a part, the docs of its level and
    the root. If the level or the scale can't be told from the request and the repository, ask in step 5's
    question, with your reading first.
-5. **Constraints.** Ask once, in one AskUserQuestion together with anything else the request leaves open about
-   scope or placement: what is fixed before the design starts (who it's for, the stack, a deadline, what must not
-   change)? What exists today that this replaces or must live beside, and who uses it? What does it wait on from
-   other teams?
-   Add what the repository shows: the stack in use, the product's existing commitments, its current docs, and any
-   system a doc above names as replaced or retired. That list is all the constraints there are. Assumptions and
-   dependencies go in their own lists, as product.md's "Staying at the level" says.
+5. **Collect and ask,** as `/design-brief`'s Collect and "Ask the shaping calls" do. Save the owner's goals and scope as
+   said, in a scratch file outside the repository; find what exists today as facts, from the repository and the docs
+   this design builds on. Say what you found in a few lines. Then, when the request and the repository leave anything
+   open that the brief needs, ask once, in one AskUserQuestion with your recommendation first, together with anything
+   open about scale or placement: what is fixed before the design starts (who it's for, the stack, a deadline, what must
+   not change)? What exists today that this replaces or must live beside, and who uses it? What does it wait on from
+   other teams? The goals, the scope's edges, the measures with their numbers, the extra sections the brief needs, and
+   the accepted risks for the owner to accept or reject. A cause, goal or number no source gives is asked for, not
+   written. Skip the question only when the context already answers all of it, and say so. The brief lives in the design
+   doc, so where it lives is not asked. What the owner states and what the repository shows (the stack in use, the
+   product's existing commitments, its current docs, any system a doc above names as replaced or retired) are all the
+   constraints there are. The brief tells them as facts, in Background and How it's built.
 6. **Branch.** `git fetch origin`, then pick where the branch `design-<name>` lives, and say which in one line:
    - **The current working copy,** when the owner is in the session and the working copy is clean enough: nothing
      staged, no uncommitted change to a file the design will write (the doc, the index, the tracker), and the
@@ -137,28 +154,25 @@ for your review.
 ```markdown
 # <Name>: design
 
-<One line: what is being designed.> Design in progress. Agreed so far: nothing.
+<Intro, one paragraph: what is designed, its effect on the people around it, where it sits among the designs it
+builds on, and which goal it serves.> Design in progress. Agreed so far: nothing.
 
-## Constraints
+## Background
+## The problem
+## The goal and the scope
+## Why now
+## What it gives
+## How it's built
+## Concepts
 
-1. <Stated by the owner, or shown by the repository. Nothing else constrains the design.>
+<Extra sections the brief needs agreed, if any.>
 
-**Today:** <What exists that this replaces or lives beside, who uses it, and what is kept, replaced or retired.
-"Nothing" when nothing does.>
-
-## Assumptions and dependencies
-
-A running list: each step adds what it meets.
-
-1. <An assumption, and how and when it is checked; or a dependency, who delivers it, and which piece waits for it.>
-
-## 1. Value
-## 2. Golden path
-## 3. Workflows
-## 4. Behaviours
-## 5. Interface
-## 6. Parts
-## 7. Stages
+## Golden path
+## Workflows
+## Behaviours
+## Interface
+## Parts
+## Stages
 
 ## Parked
 
@@ -169,9 +183,46 @@ Thoughts from a lower level than the step that met them. One line each, not disc
 Outside the scope. Not commitments.
 ```
 
-## 2. The loop
+### Without a brief
 
-Steps 1 and 2 are drafted together and reviewed together. Every other step is one pass of this loop.
+When the owner says to skip the brief, the doc opens as the steps give it, in place of the brief's sections: a
+Constraints list (what the owner stated or the repository shows; nothing else constrains the design), a **Today**
+line under it (what exists that this replaces or lives beside, who uses it, what is kept, replaced or retired), an
+Assumptions and dependencies list that each step adds to, and a "1. Value" section. Steps 1 and 2 are then drafted
+and reviewed together, and Finish writes the opening up for its readers. Everywhere else, read "the brief" as these
+lists and Value.
+
+## 2. The brief
+
+Step 1, written as `/design-brief` writes one, with these differences: it is the opening of the design doc on the
+design branch, it is committed there, and it is agreed before the golden path starts.
+
+1. **Draft** write-up.md's sections 1 to 8 in the skeleton's places, in prose and in its order, under its rules for
+   the text: it reads on its own; no team named as owning the work; every cause, goal and number has a source. The
+   brief carries all of product.md's Value, where write-up.md's table puts it: who it's for and the problem in the
+   intro, Background and The problem; what it gives, what it isn't and how we'll know it worked in What it gives;
+   the shape of the offering and the accepted risks in The goal and the scope. A section with nothing to say is
+   left out. Add an extra section after Concepts only for what must be agreed now, opening with why, as a fact
+   about the thing. About one to three pages; for a feature area or a new surface, a few paragraphs against the
+   product's pitch, citing what the levels above already say.
+2. **Check your own draft** against "Staying at the level": nothing from the golden path down (no commitments,
+   behaviours, parts or stages; those go to Parked), and every part of Value is there: the measures with today's
+   number or when the baseline is taken, and the accepted risks, are the ones most often dropped. Then read it
+   front to back as someone who wasn't in the conversation, as write-up.md says.
+3. **Review** only when the owner asks: `/consilium` on the brief, as `/design-brief` says.
+4. **Commit** the doc on the branch, staging it by path ("Design: brief").
+5. **Hand off and iterate** as the loop's points 5 to 7 do: the brief's path, the calls you made and the ones that
+   are the owner's, numbered with your recommendation first, and any source still missing. Each remark is carried
+   through the whole brief. When the owner says to go on, set "Agreed so far: the brief", commit, and start the
+   golden path.
+
+Later steps keep the brief true. A concept the design names goes into Concepts, its states and moves staying in
+Behaviours; an assumption or dependency a step meets goes into How it's built, with how and when it is checked or
+which piece waits for it; a change to the scope, a measure or a risk is raised as a call before it is written.
+
+## 3. The loop
+
+Each step from the golden path on is one pass of this loop.
 
 1. **Draft the step** in its section, in the shape product.md gives for it, at its level. For step 5, read the
    base file for the kind of surface first (`design/ux.md`, `cli.md` or `api.md`), or the repository's slice of it.
@@ -195,14 +246,16 @@ Steps 1 and 2 are drafted together and reviewed together. Every other step is on
    step and say "next" when it's right or what to change. Don't draft anything of the next step. If an answer
    changes an earlier step, change that step first and say what else it moved.
 7. **Wait for the go-ahead.** When the owner asks for changes, make them, commit and stop again. When they say to
-   go on, set "Agreed so far: sections 1 to N" in the header, commit, and start the next step.
+   go on, set "Agreed so far: the brief, and the golden path to <section>" in the header, commit, and start the next
+   step.
 
 ### The short design
 
-One pass of the same loop over all seven sections, when Start chose it.
+One pass of the same loop over the six sections after the brief, when Start chose it. The brief comes first and is
+agreed on its own, as for any design, kept short: a few paragraphs against the product's pitch.
 
-1. **Draft the sections in order,** each at its level and taking the ones above it as given, each as long as it has
-   something to say: Value in a line against the pitch with its accepted risks, the path, only the flows that
+1. **Draft the sections in order,** each at its level and taking the brief and the ones above it as given, each as
+   long as it has something to say: the path, only the flows that
    change and the expectations the change moves or adds, the rules with three to five scenarios walked by hand,
    only the screens or commands touched, each with its wireframe or command lines, Parts in a line naming the parts
    and contracts it touches, then the pieces with what done means. As short as it can be without dropping a detail
@@ -216,17 +269,17 @@ One pass of the same loop over all seven sections, when Start chose it.
    hand those off for review, and go on step by step. Say that the path changed and why.
 4. **No reviewer** unless the user asks for one. Then it gets the whole doc and the levels of all seven steps.
 5. **Commit and hand off:** the whole doc in the reply, what you assumed, the limits left open, and every
-   owner's call in one AskUserQuestion, your recommendation first, ordered from Value down so an answer high up
-   is read before the ones it could change.
+   owner's call in one AskUserQuestion, your recommendation first, ordered from the golden path down so an answer
+   high up is read before the ones it could change.
 6. **When the owner answers,** apply the changes from the top section down, commit, say what changed, and stop for
    their review as in the loop. When they say to go on, set the header to agreed, commit, and go to Finish. A short
    design finishes as a feature does. When the pieces come to one pull request, the report hands the whole doc to
    `/implement`, and its Stages section is that one piece.
 
-## 3. The reviewer
+## 4. The reviewer
 
 A fresh general-purpose subagent with `model: "opus"`, read-only. It gets the step's section, the agreed sections
-above it, the Constraints, Today, Assumptions and dependencies lists, the docs of the levels above with any doc that
+above it, the brief, the docs of the levels above with any doc that
 defines contracts between subsystems, and the rules. It does not get the conversation, your reasons, the Parked list or
 the code.
 
@@ -234,11 +287,11 @@ the code.
 Review step <N> (<name>) of the design in <path>, section "<heading>". Read only.
 
 ## What is given
-The Constraints list with Today, and sections <1..N-1> of the same doc, are agreed. <For a subproject, a feature
-or a surface: and <the product.md, ux.md and architecture.md of the levels above, and the doc that defines the
-contracts between subsystems, if any> as they stand.> Take them as given, and report a statement here that
-contradicts one of them. Nothing else constrains this design:
-no organisation, legacy system, migration, compliance regime, scale or process that isn't written there.
+The brief (the doc's opening, from its intro to Concepts) and the sections before "<heading>" are agreed. <For a
+subproject, a feature or a surface: and <the product.md, ux.md and architecture.md of the levels above, and the doc that
+defines the contracts between subsystems, if any> as they stand.> Take them as given, and report a statement here that
+contradicts one of them. Nothing else constrains this design: no organisation, legacy system, migration, compliance
+regime, scale or process that isn't written there.
 
 ## The level
 This step decides: <the row's "Decides">. It does not decide: <the row's "Not here">.
@@ -259,7 +312,7 @@ section that fixes it. Then at most three parked lines. If you find nothing, say
 Drop a finding that fails the test (its fix belongs to a lower level) even if it is true; if it's worth
 remembering, it becomes a Parked line.
 
-## 4. Finish
+## 5. Finish
 
 After the owner agrees step 7, or a short design as a whole:
 
@@ -301,10 +354,12 @@ After the owner agrees step 7, or a short design as a whole:
    as unticked boxes, each with what done means, stage 2 as the lines under it, and one line linking to the
    design. Give the design doc its own row in the index, and set the track's line in the tracker to "Stage 1,
    piece 1 next". A design under about three hundred lines stays in the track's doc, under its Progress.
-4. **Write it up for its readers,** as `/design-finalize` does, by
-   `${CLAUDE_PLUGIN_ROOT}/engineering/design/write-up.md`: the sections before the golden path become one prose
-   opening, the Concepts move up to it, each Open for now line is restated as the default taken now with what would
-   reopen it, and the rest reads on its own, with no team named as doing or owning the work.
+4. **Write it up for its readers,** by `${CLAUDE_PLUGIN_ROOT}/engineering/design/write-up.md`. The brief is already
+   the opening: check it against what the later steps decided, so its terms, measures, risks, scope and
+   dependencies still hold. Each Open for now line is restated as the default taken now with what would reopen it,
+   and the rest reads on its own, with no team named as doing or owning the work. A design without a brief gets its
+   opening written as `/design-finalize` does: the sections before the golden path become one prose opening, and
+   the Concepts move up to it.
 5. **Read it as a stranger.** Go through `git diff origin/<default>...HEAD` in full, every file the branch adds or
    changes, as someone who knows only this repository. Remove or rewrite:
    - a mention of this skill or another one (`/design`, `/implement`), of the plugin they come from, "the base", "the knowledge
