@@ -2,8 +2,8 @@
 
 How an interface should look and behave: the principles, one app at every width, overlays, the rules that settle
 questions, touch, theme, keyboard, errors, and the walk to do before a screen ships. Read it when designing or
-changing a screen or a flow. A project writes what it designed in its own `ux.md` ([docs.md](../docs.md#uxmd));
-the libraries are in [stack.md](../stack.md#web-app).
+changing a screen or a flow. A project's own `ux.md` says how its interfaces are meant to be used and work
+together, not how its screens look ([docs.md](../docs.md#uxmd)); the libraries are in [stack.md](../stack.md#web-app).
 
 ## Principles
 

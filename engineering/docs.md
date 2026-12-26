@@ -26,7 +26,7 @@ docs/
     engineering-principles.md  how we write code here. A slice of this base plus the project's own rules.
     architecture.md            how it's built and why. Mechanisms and reasons, never lists of what the code holds.
     decisions.md               the few choices that are costly to reverse. Append-only.
-    ux.md                      the user interface, when there is one.
+    ux.md                      how it's meant to be used: the interfaces, the job of each, how they work together.
     work/                      what's in flight. Everything beside it is permanent.
       README.md                the tracker: the tracks in flight, what's next, ideas. Short.
       <track>.md               one track of work: what it is, its progress, its design. Deleted once built.
@@ -46,7 +46,8 @@ tracker and no progress in `work/`, only a design per piece of unbuilt work
    or its buttons: the interface has to explain that itself, and a screen that needs it is a design problem. A
    page is for what a user must understand to use the product well and can't see on the screen, such as how
    the ranking weighs an item, and for a workflow that isn't trivial. A web app whose every workflow is plain
-   has no `user/`. How each screen behaves is written for us, in ux.md, and the promises in product.md.
+   has no `user/`. How we mean the product to be used is written for us, in ux.md, the promises are in
+   product.md, and how each screen behaves is in the code and its tests.
 3. **`operator/` is for someone running it, us included.** It exists when the thing runs somewhere: our
    production, a copy others host, or both. A library or a tool that only runs on the user's machine has none.
 4. **`dev/` is for someone changing the repository,** and every repository with code has it.
@@ -60,8 +61,8 @@ checking a date. Links into `work/` run from CLAUDE.md and the index only; a `wo
 permanent docs with `../`, and the link check reports the rest (rule 3 below).
 
 A doc, like a folder, exists only when the project has the thing: an `operations.md` with no production, or a
-`ux.md` for a library, is an empty doc waiting to rot. A mockup, a canvas or a spreadsheet that lives outside the
-repository is named once, in the doc that relies on it, as living outside.
+`ux.md` that only retells the screens, is an empty doc waiting to rot. A mockup, a canvas or a spreadsheet that
+lives outside the repository is named once, in the doc that relies on it, as living outside.
 
 ### A repository with its own layout
 
@@ -89,7 +90,7 @@ its name: `docs/<subproject>/user/`, `docs/<subproject>/operator/`, `docs/<subpr
 1. **The root folders stay beside them,** and are about the product as a whole: what it is for, how the
    subprojects fit, the rules they all follow, such as the engineering principles.
 2. **The root may lack files a subproject has,** and the other way round. A doc exists at the level its subject
-   lives at: no root `ux.md` when only one subproject has an interface, no `architecture.md` in a subproject
+   lives at: no root `ux.md` when only one subproject has users, no `architecture.md` in a subproject
    whose mechanisms are all shared.
 3. **A fact still has one home.** A subproject's doc links up to the root for what is shared and doesn't
    repeat it.
@@ -116,14 +117,15 @@ These go in CLAUDE.md, where every session reads them:
    `<track>-design.md`, so the track's doc stays short and is only status. Nothing outside `work/` links into
    either but CLAUDE.md and the index: code and the permanent docs cite the permanent doc that holds a mechanism,
    or nothing until one does. Once built, the mechanisms worth keeping move into architecture.md or the module
-   docs, what passes rule 4 into product.md and decisions.md, the ideas left over into the tracker, and the files
-   go. Git remembers them.
+   docs, what passes rule 4 into product.md and decisions.md, how it's meant to be used into ux.md where it passes
+   the bar there, the ideas left over into the tracker, and the files go. Git remembers them.
 4. **product.md and decisions.md hold the core only.** product.md takes a promise to a user, stated as an outcome,
    that only a product change could break: not how a screen behaves, an edge case or an error state. decisions.md
    takes a choice that had a real alternative someone would propose again, is costly to reverse, and has a reason
    the code can't show: not a name, a label, wording, or anything one pull request can undo. The rest belongs in
-   the track's doc, ux.md, architecture.md, a code comment or the pull request's description. When in doubt, leave
-   it out, and name every entry added to either doc in the pull request's description.
+   the track's doc, the code and its tests, a code comment, the pull request's description, or, past their own
+   bars, ux.md and architecture.md. When in doubt, leave it out, and name every entry added to either doc in the
+   pull request's description.
 
 Rules 2 and 3 are written here for a repository that tracks its work in its own files.
 [Work tracked outside the repository](#work-tracked-outside-the-repository) says what changes when it doesn't.
@@ -244,14 +246,15 @@ Rules for the docs:
    `<track>-design.md`, so the track's doc stays short and is only status. Nothing outside `work/` links into
    either but CLAUDE.md and the index: code and the permanent docs cite the permanent doc that holds a mechanism,
    or nothing until one does. Once built, the mechanisms worth keeping move into architecture.md or the module
-   docs, what passes rule 4 into product.md and decisions.md, the ideas left over into the tracker, and the files
-   go. Git remembers them.
+   docs, what passes rule 4 into product.md and decisions.md, how it's meant to be used into ux.md where it passes
+   the bar there, the ideas left over into the tracker, and the files go. Git remembers them.
 4. **product.md and decisions.md hold the core only.** product.md takes a promise to a user, stated as an outcome,
    that only a product change could break: not how a screen behaves, an edge case or an error state. decisions.md
    takes a choice that had a real alternative someone would propose again, is costly to reverse, and has a reason
    the code can't show: not a name, a label, wording, or anything one pull request can undo. The rest belongs in
-   the track's doc, ux.md, architecture.md, a code comment or the pull request's description. When in doubt, leave
-   it out, and name every entry added to either doc in the pull request's description.
+   the track's doc, the code and its tests, a code comment, the pull request's description, or, past their own
+   bars, ux.md and architecture.md. When in doubt, leave it out, and name every entry added to either doc in the
+   pull request's description.
 
 When asked to write a "doc", write it as a Markdown file under `docs/`, in the folder of its reader, or in
 `docs/dev/work/` for unbuilt work, and add it to `docs/README.md`, and to the tracker when it's a track, not as an
@@ -281,6 +284,7 @@ Who each folder is for, what each doc holds, and when to update it. The rules th
 | [engineering-principles.md](dev/engineering-principles.md) | How we write code. Must follow | A rule changes, or code and a rule disagree and the rule was the wrong one |
 | [product.md](dev/product.md) | What the product does and why. The core commitments, built or not | A promise to a user changes, not when the code catches up with it |
 | [architecture.md](dev/architecture.md) | How it's built and why. Mechanisms and reasons, never lists of what the code holds | A mechanism or a reason changes |
+| [ux.md](dev/ux.md) | How it's meant to be used: the users we assume, the job of each interface, how they work together | An interface, its job, or an assumption about its users changes, not when a screen does |
 | [decisions.md](dev/decisions.md) | The few choices that are costly to reverse: context, decision, what it replaced, consequences | A choice passes its bar, or one is superseded. Append; don't rewrite |
 | [work/README.md](dev/work/README.md) | The tracker: the tracks in flight, what's next, ideas | A track starts, ends or changes stage. One line |
 | [work/<track>.md](dev/work/<track>.md) | <Track>: what it is, its progress, its design | A piece is done, or the design changes, until it's built |
@@ -291,7 +295,7 @@ Who each folder is for, what each doc holds, and when to update it. The rules th
 
 One index for the whole of `docs/`. The first table has a row per folder the project has; a guide is its
 folder's index, so the user's and the operator's pages have no rows here. The second has one row per doc in
-`dev/`: principles, product, architecture, decisions, then ux when it exists, then the tracker and the docs in
+`dev/`: principles, product, architecture, ux when it exists, decisions, then the tracker and the docs in
 `work/`. With subprojects, the first table gets a row per subproject's folder, and the second a group of rows
 for each `dev/`.
 
@@ -346,7 +350,7 @@ It is the core of the requirements, and it stays small enough to read in one sit
 1. **The bar.** A commitment is a promise to a user, stated as an outcome, that only a product change could break.
    "A link works for one week and can be revoked" is one. What a page shows, what happens to someone who is already
    a member, and what an error says are behaviour: they stay in the track's doc while the work is built, and live
-   in ux.md, architecture.md and the tests afterwards. An expectation stated as an outcome with its number ("the
+   in the code and its tests afterwards. An expectation stated as an outcome with its number ("the
    board opens in under a second on a phone") is a commitment in its area; how it's measured stays in the design.
 2. **The budget.** An area holds about five to eight points. One that needs more is two areas, or it holds
    behaviour. Past the budget, a point is added by merging or cutting, not by appending.
@@ -527,8 +531,8 @@ Progress is the track's status: each pull request ticks its piece in the same ch
 changes only when the track starts, ends or moves to another stage. Only the index and the tracker link to the doc;
 the code that builds it cites nothing until its mechanisms are in a permanent doc. When the last piece is built,
 the doc dissolves by the third rule, in that pull request: mechanisms to architecture.md or the module docs, what
-passes the fourth rule to product.md and decisions.md, the ideas worth keeping to the tracker, and the file is
-deleted with its index row and its tracker line.
+passes the fourth rule to product.md and decisions.md, what passes ux.md's bar to ux.md, the ideas worth keeping to
+the tracker, and the file is deleted with its index row and its tracker line.
 
 **A long design gets its own file.** The track's doc is opened for one thing most of the time: which piece is
 next. Once the design under it runs past about three hundred lines, as one made with the method in
@@ -539,10 +543,33 @@ row for each file, and both are deleted together. A short design stays in the on
 
 ### ux.md
 
-How the interface looks and behaves: principles, the core flows, the toolkit, the layout at each width, each
-screen's behaviour, the rules that settle questions, and what comes later. [design/ux.md](design/ux.md) in this
-base says how to design it; the project's ux.md says what was designed. Screens are described once each. A list of
-every component's contents is the code in prose and doesn't belong.
+How people are meant to use the product, and why it is shaped that way: what a reader of the code can't work out
+from the screens, commands and endpoints it defines. An interface here is anything someone interacts with: a web
+app, a command line, an API, a library's public surface, a config file, a notification, an agent's tools. It holds:
+
+1. **Who uses it and what we assume about them:** each kind of user, what they come to do, how often, where and on
+   what, and what they know already. These are the expectations the design works from, so a change that breaks one is
+   noticed.
+2. **The interfaces and the job of each:** who it is for, what it is the main way to do, what it leaves to another
+   on purpose, and what its users can count on from it, such as "the command line is for scripts, so it never
+   prompts". A promise product.md makes is linked, not repeated.
+3. **The intended use:** the few core flows, as what the user is after and the order we expect, with the reason
+   where another order was possible. Not the clicks, and not the guide, which teaches a user the same path.
+4. **Across interfaces:** where a flow starts in one and goes on in another, what carries over and what doesn't,
+   what has to mean the same everywhere (names, states, order, permissions), what differs on purpose and why, and
+   which one wins when two change the same thing. The mechanism that makes it hold is architecture.md's.
+5. **The principles that settle questions** in this product, each with its reason, where they go beyond or depart
+   from the shared rules for its kind of surface.
+
+**The bar.** Would someone who read all the code still not know it, and design the next interface or flow wrongly
+without it? Otherwise it stays out: a screen's layout, contents or states, a list of commands, the component
+toolkit, breakpoints, colours, shortcuts. The code and its tests say those, and while the work is being built the
+track's doc does.
+
+A project has one when it has something that passes the bar, whether or not it has a screen: usually once there is
+more than one interface or kind of user. The files in `design/` of this base ([ux.md](design/ux.md),
+[cli.md](design/cli.md), [api.md](design/api.md)) say how to design each kind of surface; the project's ux.md says
+what its surfaces are for and how they work together.
 
 ## Setting up a new repository
 
@@ -578,8 +605,8 @@ nothing to the value for the user, a way to run it for the operator, a setting o
 the steps in order, lowest risk and biggest churn reduction first: status and the rules, then architecture and
 decisions from the technical design, then dissolving built change specs, then
 merging docs of one kind, then the README thinned to its shape, with what it held for users and operators moved
-into their guides and what each reader was missing written, then product last, cut to its bar, with decisions.md
-read against its own; and the calls only the owner can make: merge or keep, delete or archive, what lives
+into their guides and what each reader was missing written, then product last, cut to its bar, with ux.md and
+decisions.md read against theirs; and the calls only the owner can make: merge or keep, delete or archive, what lives
 outside the repository. The target layout is in the repository's own location
 ([A repository with its own layout](#a-repository-with-its-own-layout)). A repository on the earlier layout gets
 one more step, on its own and mechanical: `design/` moves to `docs/dev/`, its index to `docs/README.md`, every

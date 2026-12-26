@@ -352,10 +352,10 @@ and an implementation spec isn't kept at all.
    opening with the constraints, which step was last agreed, a section per step, and the Parked list. A fresh session
    reads it and continues at the next step.
 2. **Once the stages are agreed,** what is permanent moves by [docs.md](../docs.md)'s layout, and only what passes its
-   bars: the pitch, the core commitments and the core expectations to product.md, the core flows and the interface's
-   principles to ux.md, the concepts and rules and the parts with their contracts to architecture.md, the few
-   choices that are costly to reverse to decisions.md. For a feature, only the core commitments and expectations
-   move now; the rest stays in the track's doc until it's built.
+   bars: the pitch, the core commitments and the core expectations to product.md; the users, the job of each
+   interface, the core flows and what holds across interfaces to ux.md; the concepts and rules and the parts with
+   their contracts to architecture.md; the few choices that are costly to reverse to decisions.md. For a feature, only
+   the core commitments and expectations move now; the rest stays in the track's doc until it's built.
 3. **The stages become the track's progress:** stage 1's pieces as its Progress list, stage 2 as the line under
    it. The tracker's line says which stage the track is at.
 4. **The design becomes the track's design doc,** `work/<track>-design.md`, beside a short track's doc that holds
@@ -371,7 +371,8 @@ and an implementation spec isn't kept at all.
    progress, its own product.md, ux.md, architecture.md and decisions.md afterwards, each created only when the
    subproject has something of its own to put there, and what every subproject shares goes to the root docs. A
    subsystem that is a component of one product has no folders of its own: its design ends as an area in
-   product.md and sections of architecture.md and ux.md. Work that crosses subprojects lives at the root.
+   product.md, sections of architecture.md and what passes ux.md's bar. Work that crosses subprojects lives at
+   the root.
 6. **In a repository that tracks its work outside the repository**
    ([docs.md](../docs.md#work-tracked-outside-the-repository)), the design itself gets no item: it is interactive
    work with the owner, and the doc, one file in `docs/dev/work/`, says which step was last agreed. Once the

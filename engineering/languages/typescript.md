@@ -42,7 +42,7 @@ TypeScript. The libraries are in [stack.md](../stack.md#web-app); how the interf
    `prefers-reduced-motion` honoured for every animation.
 6. **A comment says why in its own words.** Cite a doc sparingly, as a judgement call: when the reason is a
    mechanism or a rule too long for a comment and shared by many places, not in place of the reason. A citation
-   names a permanent doc by file name and section (`ux.md, Keyboard`), so it survives a doc restructure or a
+   names a permanent doc by file name and section (`ux.md, Across interfaces`), so it survives a doc restructure or a
    folder move. Never a doc in `docs/dev/work/`: it goes once the work is built.
 
 ## Tests

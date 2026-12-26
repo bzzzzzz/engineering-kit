@@ -59,7 +59,7 @@ posted with one short line at each step: mode chosen, audit done, worktree ready
 - **The plan outlives the conversation,** so a fresh session can pick up the next step: the track
   `docs/dev/work/docs-migration.md` with the steps as its Progress list and a line in the tracker, or a "Docs
   migration" item in the repository's outside tracker.
-- **The permanent docs get the core only.** docs.md's bars for product.md and decisions.md apply to everything
+- **The permanent docs get the core only.** docs.md's bars for product.md, ux.md and decisions.md apply to everything
   this skill writes or moves there. What fails a bar goes where the bar says, and the PR names what was added.
 - **One invocation, one of the modes below.** A step that turns out bigger than one reviewable pull request is
   split, and the split is written into the plan.
@@ -135,7 +135,7 @@ request's link, and close it after the last step. Then step 10 onwards.
 
 **Mechanical work goes to a subagent.** When more than about twenty citations need repointing, start one
 general-purpose subagent with `model: "sonnet"` and a brief that stands on its own: the worktree path, a mapping
-table of old citation to new (`design.md, Errors §3` to `ux.md, Errors §3`), the file kinds to search, the
+table of old citation to new (`design.md, Errors §3` to `architecture.md, Errors §3`), the file kinds to search, the
 rule to change nothing but the citation, and the report format: each file and line changed, and any citation
 that matched no row. Check its report against a grep before going on.
 
@@ -154,7 +154,8 @@ onwards.
 
 One doc, where docs.md says it goes: a track of unbuilt work into `docs/dev/work/<track>.md` with a row in the
 index and a line in the tracker (tracked outside the repository: the design alone in the file, and an item for the track), and
-no link from anywhere else; a mechanism into architecture.md; a choice into
+no link from anywhere else; a mechanism into architecture.md; how the product is meant to be used, or how its
+interfaces work together, into ux.md if it passes the bar there; a choice into
 decisions.md as the next entry only if it passes the three tests there, and otherwise as a "because" clause in
 architecture.md; a commitment into product.md only if it passes its bar and the area's budget; status into the
 track's Progress list, or a comment on its item in an outside tracker; an open question into its track's doc, or

@@ -115,7 +115,7 @@ stopped for your review.
    | ------------------------------------------ | -------------------------------- | --------------------------------------------------------------------------------------------------------- |
    | The product as a whole                     | `docs/dev/work/<name>.md`        | The root docs: product.md, ux.md, architecture.md, decisions.md.                                          |
    | A subproject, in full                      | `docs/<sub>/dev/work/<name>.md`  | The subproject's own `docs/<sub>/dev/` docs, created as needed. What all subprojects share goes to root.  |
-   | A subsystem that is a component, in full   | `docs/dev/work/<name>.md`        | Its area in product.md, its mechanisms as sections of architecture.md, its screens in ux.md. No new docs. |
+   | A subsystem that is a component, in full   | `docs/dev/work/<name>.md`        | Its area in product.md, its mechanisms as sections of architecture.md, its interfaces' jobs in ux.md. No new docs. |
    | A feature area, work item or surface       | the `work/` of its level         | Only the core commitments, into that level's product.md. The rest stays in the track's doc until built.   |
    | The same, as a short design                | the `work/` of its level         | The same. Often no commitment is core, and nothing leaves the track's doc.                                |
 
@@ -318,16 +318,17 @@ After the owner agrees step 7, or a short design as a whole:
 
 1. **Place what is permanent,** in the docs Start's table named, by product.md's "Where it lives" and docs.md's
    shapes and bars. Apply the bars yourself, and when in doubt leave it in the track's doc.
-   - **A product:** the pitch, the core commitments and the core expectations into product.md, the flows and interface
-     principles into ux.md, the concepts, rules, parts and contracts into architecture.md, and into decisions.md only the choices that
-     pass its three tests. A repository with no docs layout yet gets it from docs.md's "Setting up a new repository" in
+   - **A product:** the pitch, the core commitments and the core expectations into product.md; the users, the job
+     of each interface, the core flows and what holds across interfaces into ux.md, never the wireframes or a
+     screen's states; the concepts, rules, parts and contracts into architecture.md; and into decisions.md only the
+     choices that pass its three tests. A repository with no docs layout yet gets it from docs.md's "Setting up a new repository" in
      the same change.
    - **A subproject:** the same four, in `docs/<sub>/dev/`, each created only if the subproject has something of
      its own to put there. A commitment, rule or mechanism that holds for every subproject goes into the root doc
      and the subproject's doc links up to it. Add the subproject's docs to the index, and one line to the root
      product.md saying what the subproject is for, if it has none.
    - **A subsystem that is a component:** an area in product.md within its budget, a section of architecture.md
-     per mechanism, its screens and flows in ux.md, and a decisions.md entry only for a choice that passes the
+     per mechanism, what passes ux.md's bar in ux.md, and a decisions.md entry only for a choice that passes the
      tests. No doc of its own outside `work/`.
    - **A feature area, a work item or a surface:** the core commitments and expectations into the product.md of
      its level, within the area's budget, and nothing else. The rest stays in the track's doc until it's built.
