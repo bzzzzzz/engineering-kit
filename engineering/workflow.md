@@ -18,8 +18,6 @@ Go by what the task asks for and by what is still open in it.
 | What to build and for whom is still open, and it is bigger than one stage | `/design`; `/design-one-shot` when it is small and well bounded; `/design-brief` when only the agreement before a design is wanted |
 | A change that is already written and too big to review | `/split-pr` |
 | Somebody else's pull request to read or judge | `/review-pr` |
-| A second view on a design or a change | `/consilium` for independent reviews, `/collaborator` for other angles on a design in the making |
-| The repository's docs or its work tracking | `/docs-layout` |
 
 1. **When unsure between two, take the lighter one.** Each skill sizes the work at its start and says when another
    fits, so a light start corrects itself. A feature that is clear enough to build is not a design task, however
