@@ -380,6 +380,11 @@ Then decide whether to run another round:
 
 ## 10. Open the pull request
 
+The rules for handing a change to review are in
+`${CLAUDE_PLUGIN_ROOT}/engineering/workflow.md`, under "Before a change goes to
+review": measure the change and ask before splitting it, and watch the checks
+after the push. Follow them here.
+
 1. Bring the branch up to date, since the default branch may have moved while
    the work was done: `git fetch origin`, then `git merge origin/<default>`.
    If it brings nothing in, go on. If it conflicts, resolve the conflicts

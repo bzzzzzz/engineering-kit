@@ -115,6 +115,10 @@ than it saves. A better description is the fix. The one exception: a smaller
 change the user asks to split because it holds things a reviewer would want
 to judge separately. Then cut along those things.
 
+When the split is your own idea and not the user's request, propose it before
+planning it, as `${CLAUDE_PLUGIN_ROOT}/engineering/workflow.md` says: it pays where
+other people review the change, and not where the owner is the only reviewer.
+
 ## 3. Find the seams
 
 Go through the cuts below and take each one the change offers. They combine:

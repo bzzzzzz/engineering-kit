@@ -23,5 +23,14 @@ index and the files that apply.
   asking, invent nothing, call out an assumption by what it costs if wrong and what it adds, and ask first when
   that is a lot or when you don't know. Effort is judged by `effort.md`: by what the work asks of people, never in
   days of typing, and a ticket, an approval or a wait is stated only once you have confirmed it applies.
+- When a task comes with no skill named, pick the path by what it asks for, and the lighter one when unsure
+  (`workflow.md` there has the full table and the rules before a change goes to review):
+  - a typo, a one-line fix or a copy change: make it, with no skill;
+  - building what one implementation loop can carry, a whole feature included: `/implement`;
+  - clear enough to build but more than one pull request: `/build-in-pieces`;
+  - understood but reaching outside the code (a migration, an adoption, a rollout): `/plan-solution`;
+  - what to build and for whom is still open: `/design`, asked about first when nobody asked for a design;
+  - written already and too big to review: `/split-pr`, proposed to the owner first, and only where other
+    people review the change.
 - Where the repository's doc and the base disagree by accident, say so and fix whichever is wrong.
 - When a project teaches a rule worth keeping everywhere, propose adding it to the base.
