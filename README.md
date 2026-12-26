@@ -7,8 +7,7 @@ the skills that apply it, and a rule that tells every session to consult it.
 
 - **[engineering/](engineering/README.md):** the knowledge base. The principles every project follows, the
   preferred stack, how to write Rust and TypeScript, how to design a product, a user interface, a command-line
-  tool and an HTTP API, how a repository keeps its docs, and how to lay out a knowledge graph. Its README
-  indexes the files.
+  tool and an HTTP API, and how a repository keeps its docs. Its README indexes the files.
 - **[skills/](skills/):** one folder per skill.
 
   | Skill | What it does |
@@ -25,7 +24,6 @@ the skills that apply it, and a rule that tells every session to consult it.
   | `consilium` | Reviews anything with three reviewers on different models, ranks the findings by impact and cost to change later, and acts only on what you pick |
   | `split-pr` | Rebuilds a change that is too big to review as a set of small pull requests |
   | `docs-layout` | Sets up, audits or restructures a repository's docs |
-  | `knowledge-graph` | Builds or reorganises a layered knowledge base over many sources, with a review of its structure first |
   | `eli5` | Explains something in about half a page |
   | `write-like-human` | Writes text for people: concise, warm, free of AI-sounding phrasing |
 
