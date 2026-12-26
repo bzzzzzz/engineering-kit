@@ -117,6 +117,9 @@ the rules for the text, and discretion.md. Ask for the four kinds of finding of 
 fifth: a sentence that doesn't read on its own. Bring the merged list to the owner, numbered, with your view on each,
 and apply only what the owner picks.
 
+The owner asking for the review is the explicit call that skill needs: it can't be started as a tool, so read
+`${CLAUDE_PLUGIN_ROOT}/skills/consilium/SKILL.md` and follow it.
+
 ## 7. Hand over, when asked
 
 - **Before the pull request,** go through design.md's "Ready for its readers" once more: remarks move sections and

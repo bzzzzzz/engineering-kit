@@ -1,5 +1,6 @@
 ---
 name: consilium
+disable-model-invocation: true
 description: >-
   Use when the user runs /consilium, or asks for several independent opinions
   on something: "consilium on this PR", "review this design with three

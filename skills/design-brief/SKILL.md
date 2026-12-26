@@ -87,5 +87,7 @@ who wasn't in the conversation.
 3. **Review, when asked:** `/consilium` on the brief, giving the reviewers brief.md, the rules for the text and the
    docs it builds on, and asking also for any sentence that doesn't read on its own and anything that could wait for
    the document. Bring the merged list to the owner with your view on each, and apply only what they pick.
+   The owner asking for the review is the explicit call that skill needs: it can't be started as a tool, so read
+   `${CLAUDE_PLUGIN_ROOT}/skills/consilium/SKILL.md` and follow it.
 4. **Agreed** is the owner's yes to the text. Say what the brief now opens the way for, and which skill takes it
    from here.

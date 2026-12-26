@@ -1,5 +1,6 @@
 ---
 name: docs-layout
+disable-model-invocation: true
 description: >-
   Use when the user runs /docs-layout, or asks to set up, organise, restructure
   or clean up a repository's docs or work tracking, or to place a doc: "set

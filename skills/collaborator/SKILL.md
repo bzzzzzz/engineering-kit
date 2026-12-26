@@ -1,5 +1,6 @@
 ---
 name: collaborator
+disable-model-invocation: true
 description: >-
   Use when the user runs /collaborator, or asks for a collaborator's view on a
   design they are shaping: "be a collaborator on this", "bring your own
