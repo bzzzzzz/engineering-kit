@@ -84,7 +84,8 @@ Before anything else is written, agree what is being built. Most of what goes wr
 change goes wrong here, and it is the cheapest place to fix it.
 
 Read `${CLAUDE_PLUGIN_ROOT}/engineering/documents/brief.md` and
-`${CLAUDE_PLUGIN_ROOT}/engineering/discretion.md`, and write the
+`${CLAUDE_PLUGIN_ROOT}/engineering/discretion.md`
+and `${CLAUDE_PLUGIN_ROOT}/engineering/effort.md`, and write the
 brief for this change in its shape: what it does and why, what is in and
 out of scope, the approach in a few sentences, what you assume, the risks
 for the owner to accept, and what the owner can check when it's done. A few

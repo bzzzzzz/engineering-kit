@@ -2,7 +2,8 @@
 
 What a brief holds, how it differs by the document it opens, how it is agreed, and where it lives. Read it before
 writing any document that comes before code, along with the [rules for the text](README.md#rules-for-the-text) and
-[discretion.md](../discretion.md), which says what its author may assume, must call out and must ask.
+[discretion.md](../discretion.md), which says what its author may assume, must call out and must ask, and
+[effort.md](../effort.md), which says how its size is judged.
 
 - **It sets the stage:** the background and everything around the work that bears on it, so the reader starts where
   the author is.
@@ -27,7 +28,8 @@ without headings. A question with nothing to say is left out, except the first f
    waits on it.
 4. **In what scope?** The goal, long-term and short-term when they differ, since the short-term one often decides what
    comes first. What is in. What is **out of scope**: for now, with what would bring it, and for good.
-5. **Roughly how?** The approach in a few sentences, enough to see its shape and its cost: what it builds on, what
+5. **Roughly how?** The approach in a few sentences, enough to see its shape, and its size with the reason in a line
+   ([effort.md](../effort.md#the-sizes)): what it builds on, what
    changes, the main alternative and why not that one. Where it departs from a larger design: what that one does, what
    this does instead, and why.
 6. **On what assumptions and dependencies?** An assumption could be wrong: say how and when it is checked, and what

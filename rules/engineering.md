@@ -21,6 +21,7 @@ index and the files that apply.
   and propose adding it where that repository keeps such docs.
 - What the request doesn't settle is handled by `discretion.md` there: look in the sources before assuming or
   asking, invent nothing, call out an assumption by what it costs if wrong and what it adds, and ask first when
-  that is a lot or when you don't know.
+  that is a lot or when you don't know. Effort is judged by `effort.md`: by what the work asks of people, never in
+  days of typing, and a ticket, an approval or a wait is stated only once you have confirmed it applies.
 - Where the repository's doc and the base disagree by accident, say so and fix whichever is wrong.
 - When a project teaches a rule worth keeping everywhere, propose adding it to the base.

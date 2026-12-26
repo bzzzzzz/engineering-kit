@@ -32,6 +32,9 @@ are in `${CLAUDE_PLUGIN_ROOT}/engineering/documents/` (`brief.md`,
 `plan.md` and the rules for the text in its README). Read them in
 full before writing either. Read `${CLAUDE_PLUGIN_ROOT}/engineering/discretion.md` too: it says what you decide
 on your own, what you call out, and what you ask first, and how to ask.
+Read `${CLAUDE_PLUGIN_ROOT}/engineering/effort.md` before stating a size, a
+wait or who has to do a step: it says how to find out who really has to be
+involved.
 
 If the request is really about what to build and for whom, say so and
 suggest `/design`. If it fits one pull request, suggest `/implement`. Stop

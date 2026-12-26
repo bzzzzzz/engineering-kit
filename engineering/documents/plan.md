@@ -1,7 +1,8 @@
 # Plan
 
-What a plan is, how its work is sorted and ordered, its shape, how it is agreed and where it lives. Read it
-when writing or reviewing one, along with the [rules for the text](README.md#rules-for-the-text).
+What a plan is, how its work is sorted and ordered, its shape, how it is agreed and where it lives. Read it when
+writing or reviewing one, along with the [rules for the text](README.md#rules-for-the-text) and
+[effort.md](../effort.md).
 
 - **It decides** how something understood gets done when it takes several steps across code, setup and operations,
   such as a migration, an adoption or a rollout: what changes, what is set up, what is run, in what order, and how
@@ -22,7 +23,9 @@ Sort what closes the gap into three kinds:
   agreeing, the plan has a Design section for it, as a spec does.
 - **Setup:** things that have to exist outside the code before a step can
   run: access, accounts, resources, quotas, secrets, registrations,
-  approvals. Each with who can do it and how long it takes, where known.
+  approvals. Each with who can do it and how long it takes, as found:
+  [effort.md](../effort.md#who-has-to-be-involved) says how to find out, and
+  that a step the owner can take themselves is not a request to anyone.
 - **Execution:** things that are run or done once: a migration, a deploy to
   each environment, a cutover, a verification, a clean-up.
 
@@ -53,7 +56,7 @@ that has nothing in it.
 ```markdown
 # <Goal, as a phrase>
 
-<Two or three sentences: what this achieves and how big it is (pull requests, setup items, other teams involved). The
+<Two or three sentences: what this achieves, and its size with the reason in a line. The
 why, the scope and the approach are in [the brief](<name>-brief.md).>
 
 ## Today and target

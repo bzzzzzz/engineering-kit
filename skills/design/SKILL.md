@@ -32,8 +32,9 @@ one produces, the rules for staying at a step's level and the review rules. What
 `design.md` the design's shape, how it scales, where it lives and what makes it ready for its readers. This skill is
 the procedure. Read product.md and those three in full before anything else, every time; don't work from memory of
 them. Read `${CLAUDE_PLUGIN_ROOT}/engineering/discretion.md` too: what you decide on your own, what you call out, what
-you ask first, and how to ask. Keep the user posted with one short line at each move: scale chosen, brief drafted,
-brief agreed, step N drafted, review found X, stopped for your review.
+you ask first, and how to ask; and `${CLAUDE_PLUGIN_ROOT}/engineering/effort.md` for how a size is judged. Keep the
+user posted with one short line at each move: scale chosen, brief drafted, brief agreed, step N drafted, review found
+X, stopped for your review.
 
 ## Rules
 
@@ -269,9 +270,8 @@ agreed on its own, as for any design, kept short: a few paragraphs against the p
 ## 4. The reviewer
 
 A fresh general-purpose subagent with `model: "opus"`, read-only. It gets the step's section, the agreed sections
-above it, the brief, the docs of the levels above with any doc that
-defines contracts between subsystems, and the rules, with discretion.md among them. It does not get the conversation, your reasons, the Parked list or
-the code.
+above it, the brief, the docs of the levels above with any doc that defines contracts between subsystems, and the
+rules, with discretion.md among them. It does not get the conversation, your reasons, the Parked list or the code.
 
 ```
 Review step <N> (<name>) of the design in <path>, section "<heading>". Read only.

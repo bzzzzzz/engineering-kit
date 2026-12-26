@@ -30,7 +30,8 @@ Read `${CLAUDE_PLUGIN_ROOT}/engineering/design/product.md` and every file of
 anything else, every time. product.md holds the steps and their levels, which still bind every section; the documents
 hold what the brief and the design are, their shapes and the rules for their text. Read
 `${CLAUDE_PLUGIN_ROOT}/engineering/discretion.md` too: what you decide on your own, what you call out, what you ask
-first, and how to ask. Keep the user posted with one short line at each move.
+first, and how to ask; and `${CLAUDE_PLUGIN_ROOT}/engineering/effort.md` for how a size is judged. Keep the user
+posted with one short line at each move.
 
 ## Rules
 
@@ -112,9 +113,9 @@ the brief first, and is said as such.
 
 Run `/consilium` on the brief and the design, with their level as a design, and give the reviewers, besides them and
 the designs and docs they build on: the repository's rules for its docs, "Staying at the level" from product.md whole,
-the rules for the text, and discretion.md. Ask for the four kinds of finding of product.md's "Reviewing a step", and a fifth: a
-sentence that doesn't read on its own. Bring the merged list to the owner, numbered, with your view on each, and apply
-only what the owner picks.
+the rules for the text, and discretion.md. Ask for the four kinds of finding of product.md's "Reviewing a step", and a
+fifth: a sentence that doesn't read on its own. Bring the merged list to the owner, numbered, with your view on each,
+and apply only what the owner picks.
 
 ## 7. Hand over, when asked
 

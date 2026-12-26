@@ -22,9 +22,10 @@ because it is found late. These rules put each open point where it costs least.
    owner. A cause, a goal or a number with no source is asked for. What couldn't be confirmed is written as an
    assumption, never as a fact.
 4. **Nothing exists unless it was found.** No invented users, teams, owners, processes, legacy systems, scale,
-   adoption or compliance regime. Work is not shaped around them either: a tool nobody uses yet gets no migration
-   path, a format with no stored data gets no compatibility layer, an interface with no second caller gets no
-   extension point ([principles.md](principles.md#general), "Build for the cases that happen").
+   adoption or compliance regime. A process that was found still has to apply to the owner
+   ([effort.md](effort.md#who-has-to-be-involved)). Work is not shaped around them either: a tool nobody uses yet gets
+   no migration path, a format with no stored data gets no compatibility layer, an interface with no second caller
+   gets no extension point ([principles.md](principles.md#general), "Build for the cases that happen").
 5. **Inventing is fine when the owner asks for it, and only that far.** Asked for personas, examples or what-ifs,
    make them up, mark them as invented, and keep them out of everything the request didn't cover.
 
@@ -43,7 +44,8 @@ because it is found late. These rules put each open point where it costs least.
 
 9. **Weigh each assumption and each decision on two things.** What it costs if it is wrong: its impact and how hard
    it is to change later, on the scale in [review.md](review.md#rating). And what it adds to the scope or the effort
-   of the work.
+   of the work, where effort is judged as [effort.md](effort.md) says: by what it asks of people, not by how much
+   is written.
 10. **Then take one of three paths:**
 
     | Path | When | What to do |
@@ -52,9 +54,10 @@ because it is found late. These rules put each open point where it costs least.
     | Decide and call out | Medium impact or cost, or a small addition | Go on, and list it: the option taken and why, and what changes if the owner picks another. Most consequential first |
     | Ask first | High or critical impact, hard to change later, or a notable addition | Stop the part that depends on it until the owner answers |
 
-11. **A notable addition** is one the owner would be surprised to find: another pull request or piece, a new part,
-    concept, dependency, setting or role, or about a fifth more work than the request implied. The number is a guide;
-    judge it by the case.
+11. **A notable addition** is one the owner would be surprised to find: a new part, concept, dependency, setting or
+    role, anything that raises the size of the work ([effort.md](effort.md#the-sizes)), or about a fifth more for
+    them to review than the request implied. The number is a guide; judge it by the case. More for the agent to
+    write is not an addition by itself.
 12. **When unsure between two paths, take the higher.** Unsure of the impact or the cost, rate it as the worse of the
     two.
 13. **Not knowing is asked, never guessed.** When no source and no practice gives the answer, and the options lead

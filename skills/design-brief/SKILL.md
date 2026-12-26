@@ -28,7 +28,8 @@ Read `${CLAUDE_PLUGIN_ROOT}/engineering/documents/brief.md` and the README besid
 hold what a brief answers, how it is agreed, where it lives and the rules for its text. This skill is the procedure.
 Read `${CLAUDE_PLUGIN_ROOT}/engineering/design/product.md`'s step 1 and "Staying at the level" for what a design's
 brief settles and what it leaves to the design. Read `${CLAUDE_PLUGIN_ROOT}/engineering/discretion.md` too: what you
-decide on your own, what you call out, what you ask first, and how to ask. Keep the user posted with one short line at
+decide on your own, what you call out, what you ask first, and how to ask; and
+`${CLAUDE_PLUGIN_ROOT}/engineering/effort.md` for how a size is judged. Keep the user posted with one short line at
 each move.
 
 ## Which skill
