@@ -4,7 +4,8 @@ description: >-
   Use when the user runs /implement, or asks to implement, build, add, or fix
   something in a codebase: "implement X", "build the next step", "add support
   for Y". Runs one implementation loop, sized to the change: understand the
-  problem, write an implementation spec that settles the behaviour and the
+  problem, agree a brief with the user (what, why, the scope, the approach),
+  write an implementation spec that settles the behaviour and the
   edge cases, have a fresh subagent cut what the spec doesn't need, ask the
   user only the product calls the spec can't settle, hand the spec to a Sonnet
   implementation subagent that makes every required check pass, have an Opus
@@ -19,12 +20,12 @@ user-invocable: true
 
 $ARGUMENTS
 
-You coordinate. You own understanding the problem, the spec, the questions,
+You coordinate. You own understanding the problem, the brief, the spec, the questions,
 judging review findings, small fixes, and the pull request. Subagents do the
 implementation (one Sonnet implementer, from your spec, kept for the fixes),
 the challenge to the spec (Opus, once) and the reviews (one Opus reviewer,
 kept for every round). Keep the user posted with one short line at each
-step: scope and path set, spec written (with its path), challenge cut X,
+step: scope and path set, brief agreed, spec written (with its path), challenge cut X,
 worktree ready, implementing, review round N found X, PR opened.
 
 ## 1. Understand the problem
@@ -54,7 +55,7 @@ say so and suggest `/build-in-pieces`; in an unattended run, switch to it
 yourself. When the request is a piece of a
 spec approved there, the piece is the scope and the spec's design is given.
 When what the change should do is itself open (who it's for, the flow, the
-rules, more than a call or two for step 4), stop and suggest `/design`,
+rules, more than a call or two for the owner), stop and suggest `/design`,
 which has a short path for a design this size; in an unattended run, ask
 the owner.
 
@@ -68,21 +69,49 @@ Then pick the path, and say which in the scope line:
 - **Full path** otherwise, and when in doubt.
 
 The short path is the same loop with less in it, marked "Short path" in the
-steps below: a short spec, no challenge, one review. If the change outgrows
+steps below: a brief of a few lines, a short spec, no challenge, one review. If the change outgrows
 the conditions while it is built, carry on as the full path from the step
 you are at.
 
-## 2. Write the spec
+## 2. Agree the brief
+
+Before the spec, agree what is being built. Most of what goes wrong in a
+change goes wrong here, and it is the cheapest place to fix it.
+
+Read `${CLAUDE_PLUGIN_ROOT}/engineering/documents/brief.md` and write the
+brief for this change in its shape: what it does and why, what is in and
+out of scope, the approach in a few sentences, what you assume, the risks
+for the owner to accept, and what the owner can check when it's done. A few
+paragraphs; a few lines on the short path. Save it as `<name>-brief.md` in
+the session's scratchpad directory.
+
+Put its whole text in the reply, with its path, the calls you made and the
+assumptions you are least sure of, numbered, your recommendation first.
+Then stop. Go on only when the owner says yes to the text: answers go in,
+you say what changed, and you ask again.
+
+- **Already agreed:** when the change is a piece of an approved change
+  spec or of an agreed design, its entry there, with the brief above it, is
+  its brief. Say so and go on, unless it leaves open what is built, why, the
+  scope or the approach. A brief the owner agreed earlier for this change
+  is given too.
+- **Nobody in the session:** put the brief on the task the work came from,
+  as a question, and stop there, as brief.md says.
+- **When building shows the brief is wrong,** at any later step: stop, change
+  the brief, and get a yes to the change before going on.
+
+## 3. Write the spec
 
 The implementer starts with no context, runs on a cheaper model, and can't
 ask you anything. Everything it would have to guess, you decide here. Write
-the spec to a file outside the repo (the session's scratchpad directory) and
-give the user its full path.
+the spec in the shape of
+`${CLAUDE_PLUGIN_ROOT}/engineering/documents/implementation-spec.md`,
+starting from the agreed brief, to a file beside it, and give the user its
+full path.
 
-Write it in the shape of `${CLAUDE_PLUGIN_ROOT}/engineering/documents/implementation-spec.md`. Read that
-file first.
+**Short path:** the short spec that file gives for a small change.
 
-## 3. Challenge the spec
+## 4. Challenge the spec
 
 A spec written by walking every axis grows: a behaviour for each state, a
 guard for each edge case, a test for each guard. You wrote it, so you are the
@@ -94,11 +123,11 @@ its result. It is quick: it reads the spec and the code the spec names, and
 runs nothing.
 
 ```
-Read the spec at <spec path> for a change in <repo path>. The request, in
-the owner's words: "<the request>".
+Read the brief at <brief path> and the spec at <spec path> for a change in
+<repo path>. The owner agreed the brief: take it as given.
 
 Your only job is to find what this spec can drop and still fully meet the
-request. Don't look for what is missing.
+brief. Don't look for what is missing.
 
 Read <project instructions and principles docs> and the code the spec names,
 far enough to know what the existing code already does and which cases real
@@ -106,7 +135,7 @@ callers and real data can reach. Read only. Don't run checks.
 
 Question every behaviour statement, edge case, limit, new type, helper,
 option, setting, layer, test, and migration or compatibility path:
-- What in the request, the project's rules or today's behaviour requires
+- What in the brief, the project's rules or today's behaviour requires
   it? "It might be needed later" is not a requirement.
 - Can the case be reached? Name the caller or the data that reaches it, or
   say there is none.
@@ -124,7 +153,7 @@ option, setting, layer, test, and migration or compatibility path:
   requirement; a rule that names this case does.
 
 Also say whether a simpler approach to the whole change would meet the
-request.
+brief.
 
 ## Report
 Cuts, biggest saving first. For each: the spec item, the evidence in the
@@ -134,16 +163,16 @@ is nothing to cut, say so plainly.
 ```
 
 Judge each cut against the code, as you would a review finding, and apply
-the ones that hold. A cut item moves to Scope as left out on purpose, with
+the ones that hold. A cut item moves to the spec's scope as left out on purpose, with
 the reason in Decisions, so the reviewer and the user can see it was a
 choice. A rule in the project's principles counts as a requirement: keep
 what it asks for, and if the rule looks too heavy for this project, say so
 in the final report instead of breaking it. One round; don't send the
 trimmed spec back.
 
-## 4. Questions
+## 5. Questions
 
-Go through the marked decisions. Ask the user about the ones where a
+Go through the marked decisions the brief didn't settle. Ask the user about the ones where a
 reasonable person who knows the codebase could pick another option and the
 user would care: where a control lives, what happens on an edge case, what is
 left out, any limit the request didn't ask for that the spec still keeps.
@@ -155,7 +184,7 @@ Then post a short message: the scope, the spec's path, what the challenge cut,
 the assumptions you kept, and what is left out. Don't wait for approval unless
 you asked a question.
 
-## 5. Prepare the worktree
+## 6. Prepare the worktree
 
 Work in a fresh worktree off the latest default branch, unless the request
 says otherwise ("on this branch", "in this worktree", "on top of the changes
@@ -173,19 +202,22 @@ above"). Then use what it names, and never `main` or `master` itself.
    measured against it. From here, every path you give a subagent is the
    worktree's.
 
-## 6. Implementation subagent
+## 7. Implementation subagent
 
 **Short path:** the same, with the short spec. A change of a few lines that
 you would finish sooner than you could brief it, you make yourself in the
 worktree, run the checks and commit.
 
 Start one general-purpose subagent with `model: "sonnet"` and wait for its
-result. The brief is the spec, verbatim, plus the rules and the report format.
+result. Its prompt is the agreed brief and the spec, verbatim, plus the rules and
+the report format.
 It must stand on its own: no references to this conversation.
 
 ```
 Implement <one-line goal> in <worktree path>, on branch <branch> (base
 <commit>). Work only in that directory.
+
+<the brief, verbatim>
 
 <the spec, verbatim>
 
@@ -222,10 +254,10 @@ When it returns, check the report against the code: read the diff (`git diff
 whose result is missing or unclear. Look as hard for what is there and wasn't
 asked for as for what is missing. If something is incomplete or a check fails,
 send the same subagent back (SendMessage) with what's missing, or finish it
-yourself if it's small. Keep its ID: it does the larger fixes in step 8 too,
+yourself if it's small. Keep its ID: it does the larger fixes in step 9 too,
 with the spec and the code already read.
 
-## 7. Review subagent
+## 8. Review subagent
 
 One reviewer does every round. For the first round, start a fresh
 general-purpose subagent with `model: "opus"` and wait for its result; for
@@ -282,18 +314,18 @@ findings, highest priority first, each as "One finding" says with `path:line`,
 then one line per area you checked and found sound, no more.
 ```
 
-## 8. Fix and repeat
+## 9. Fix and repeat
 
 Judge every finding yourself against the code. The reviewer can be wrong, and
 it can rate too high; re-rate on review.md's Rating if it did.
 
 - Fix each finding you agree is important or worth the time. Do small fixes
-  yourself. Send larger ones to the implementer from step 6 (SendMessage):
+  yourself. Send larger ones to the implementer from step 7 (SendMessage):
   each finding verbatim, your decision where it differs from the suggested
   fix, "keep to these fixes", and the same checks and report. If it can't be
   reached any more, start a fresh general-purpose subagent with
   `model: "sonnet"` and give it also the branch and base, the project
-  instructions to read, and the Rules and Report back sections from step 6.
+  instructions to read, and the Rules and Report back sections from step 7.
 - Decline a finding whose scenario no real caller or data reaches, however it
   is rated. A fix that would add a limit nobody asked for follows the rule in
   the spec's Decisions: leave it out and note it as a follow-up, or ask the
@@ -308,14 +340,14 @@ Then decide whether to run another round:
 - **Stop** when a review finds nothing worth changing.
 - **Stop** when every finding in the round was P3 or a nit, whether you fixed
   them or not. Don't start another review for those.
-- **Otherwise** send the reviewer back (step 7) for a delta round: the
+- **Otherwise** send the reviewer back (step 8) for a delta round: the
   commits since its last review, and the declined list.
 - **Short path:** no second round, unless the review found a P0 or a
   P1; then one delta round on the fix, and stop.
 - After 5 rounds, stop and tell the user what keeps coming up instead of
   looping further.
 
-## 9. Open the pull request
+## 10. Open the pull request
 
 1. Bring the branch up to date, since the default branch may have moved while
    the work was done: `git fetch origin`, then `git merge origin/<default>`.
@@ -334,6 +366,5 @@ Then decide whether to run another round:
    the owner can strike it. Follow the project's attribution rules. If a
    writing skill such as `write-like-human` is available, follow it for the
    title and description.
-5. Report to the user: the PR link, the worktree path, a short summary, the
-   spec's path, deviations from the spec, gotchas, review findings you
-   declined and why, and follow-ups.
+5. Report to the user: the PR link, the worktree path, a short summary, the brief's and the spec's paths, deviations
+   from the spec, gotchas, review findings you declined and why, and follow-ups.

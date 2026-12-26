@@ -1,7 +1,15 @@
 # Solution plan
 
-How to carry out something understood that takes several steps, such as a migration or a rollout. Read it when
-writing or reviewing one.
+What a solution plan is, how its work is sorted and ordered, its shape, how it is agreed and where it lives. Read it
+when writing or reviewing one, along with the [rules for the text](README.md#rules-for-the-text).
+
+- **It decides** how something understood gets done when it takes several steps across code, setup and operations,
+  such as a migration, an adoption or a rollout: what changes, what is set up, what is run, in what order, and how
+  each step is checked and undone.
+- **It leaves out** what to build and for whom, which is a [design](design.md), and how each code change is written,
+  which is its [implementation spec](implementation-spec.md).
+- **Its reader** is the person who has to do it, and could start the first step today.
+- **It takes as given** its agreed [brief](brief.md).
 
 ## The work
 
@@ -36,16 +44,14 @@ and how it is undone.
 
 ## The shape
 
-Follow `write-like-human`: the takeaway first, plain words, one idea leading
-to the next. Paths, commands and names where they save the reader a search;
-no code beyond a line or two. Aim for one to three pages. Leave out a
-section that has nothing in it.
+Paths, commands and names where they save the reader a search; no code beyond a line or two. Leave out a section
+that has nothing in it.
 
 ```markdown
 # <Goal, as a phrase>
 
-<Three or four sentences: what this achieves, the approach, how big it is
-(pull requests, setup items, other teams involved), and the main risk.>
+<Two or three sentences: what this achieves and how big it is (pull requests, setup items, other teams involved). The
+why, the scope and the approach are in [the brief](<name>-brief.md).>
 
 ## Today and target
 
@@ -72,14 +78,33 @@ more than three. One line on what stays as it is.>
 <Choices that are the reader's to make, each with the options, the one the
 plan assumes and why, and what changes if they pick another.>
 
-## Open questions and assumptions
+## Assumptions and dependencies
 
-<Each one, who is likely to know, and the step it blocks.>
+<Those met since the brief was agreed.>
+
+## Open questions
+
+<Each one, who is likely to know, and the step that answers it.>
 
 ## Out of scope
+
+<Only what was cut since the brief was agreed.>
 
 ## Sources
 
 <What the plan rests on: precedents, guides, the files that show today's
 state.>
 ```
+
+
+## How it is agreed
+
+The brief first, as [brief.md](brief.md) says. Then the plan is handed over with its decisions asked in one question,
+the option the plan assumes first. Nothing in it is started.
+
+## Where it lives
+
+A file outside the repository, beside its brief, with its path given to the owner. It goes into a repository or a
+tracker only when the owner asks, by that repository's rules for where plans and status live
+([docs.md](../docs.md)): where work is tracked outside the repository, the steps become items there and no plan file
+is committed.

@@ -7,7 +7,8 @@ description: >-
   decommission. "Plan the move to X", "what would it take to switch to Y",
   "lay out the steps to get Z", "collect what's needed and give me a plan".
   Collects the facts (how things work today, what the target requires, how
-  others did it), finds the gap, and writes a plan a person can act on: what
+  others did it), finds the gap, agrees a brief with the user (what, why,
+  the scope, the approach), and writes a plan a person can act on: what
   changes in the code, what has to be set up, what has to be run, in what
   order, with how each step is checked and undone, and what is still unknown.
   Read-only: changes no code and contacts nobody. Not for deciding what a
@@ -22,9 +23,14 @@ user-invocable: true
 $ARGUMENTS
 
 The goal is known; the way there is several steps across code, setup and
-operations, and nobody has laid them out. Collect what is true, then write
-the plan: detailed enough that someone could start the first step today,
-short enough to read in ten minutes.
+operations, and nobody has laid them out. Collect what is true, agree what
+is being done in a brief, then write the plan: detailed enough that someone
+could start the first step today.
+
+What a brief and a solution plan are, their shapes and how each is agreed
+are in `${CLAUDE_PLUGIN_ROOT}/engineering/documents/` (`brief.md`,
+`solution-plan.md` and the rules for the text in its README). Read them in
+full before writing either.
 
 If the request is really about what to build and for whom, say so and
 suggest `/design`. If it fits one pull request, suggest `/implement`. Stop
@@ -48,12 +54,12 @@ in both cases.
   the session has. On the public web, search for public tools and standards
   in general terms, without project, company or system names.
 - **Investigate first, ask after.** Ask the user only what reading can't
-  settle, in one round.
+  settle, with the brief.
 
 ## 1. Frame it
 
-From the request and a first look, write down four things. They head the
-plan, and everything else is judged against them.
+From the request and a first look, write down four things. They go into
+the brief, and everything else is judged against them.
 
 - **The end state:** what is true when this is done, as something checkable.
 - **The start:** what exists today, in one or two lines.
@@ -108,12 +114,27 @@ difference. Three outcomes matter most:
 - **Someone else's move.** A change that another team or an approver has to
   make. Those set the timeline.
 
-## 5. Lay out the work
+## 5. Agree the brief
 
-Sort, order and phase the work as `${CLAUDE_PLUGIN_ROOT}/engineering/documents/solution-plan.md`
-says.
+Now that the gap is known, and before the work is laid out, write the brief
+in brief.md's shape: what is achieved and the end state that shows it, why,
+what exists today, what is in and out of scope, what must keep working
+while it happens, the approach in a few sentences with the main alternative,
+the assumptions and what you couldn't confirm, and the risks for the owner
+to accept, such as a step that can't be undone. Save it as
+`<name>-brief.md` in the session's scratchpad directory.
 
-## 6. Check the plan
+Put its whole text in the reply, with its path, the calls you made and the
+assumptions you are least sure of, numbered, your recommendation first.
+Then stop. Go on only when the owner says yes to the text, as brief.md's
+"How it is agreed" says. A brief the owner already agreed is taken as given.
+
+## 6. Lay out the work
+
+Sort what closes the gap into changes, setup and execution, order the steps
+and group them into phases, as "The work" in solution-plan.md says.
+
+## 7. Check the plan
 
 Walk it from the first step as the person who has to do it:
 
@@ -124,16 +145,16 @@ Walk it from the first step as the person who has to do it:
 - Is there a step the end state doesn't need? Take it out.
 - At each step, if it fails, is it clear what to do?
 
-## 7. Write the plan
+## 8. Write the plan
 
-Write it in the shape of `${CLAUDE_PLUGIN_ROOT}/engineering/documents/solution-plan.md`.
+In solution-plan.md's shape, starting from the agreed brief, under the rules
+for the text.
 
-## 8. Hand it over
+## 9. Hand it over
 
-Save the plan as a Markdown file in the session's scratchpad directory and
-give its full path. In the reply, give the summary, the phases in a line
-each, the decisions and the open questions. Ask the decisions in one
-question, with the option the plan assumes first.
+Save the plan as a Markdown file beside its brief and give its full path. In the reply, give the summary, the phases
+in a line each, the decisions and the open questions. Ask the decisions in one question, with the option the plan
+assumes first.
 
 The plan goes into a repository or a tracker only when the user asks. Then
 follow the repository's own rules for where plans and status live

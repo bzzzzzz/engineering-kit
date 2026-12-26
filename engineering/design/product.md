@@ -2,9 +2,9 @@
 
 How to work out a product, a feature area or a new surface before building it: seven steps, each deciding one level,
 with a review by the owner between them. Read it when starting a product, designing a feature bigger than one pull
-request, or adding a client. Where the results live is in [docs.md](../docs.md), how the doc is written up for a
-reader who wasn't there is in [documents/design.md](../documents/design.md), and how each kind of surface should behave is in
-[ux.md](ux.md), [cli.md](cli.md) and [api.md](api.md).
+request, or adding a client. What the design doc looks like, how much of one to write and where it lives is in
+[documents/design.md](../documents/design.md), and how each kind of surface should behave is in [ux.md](ux.md),
+[cli.md](cli.md) and [api.md](api.md).
 
 ## Why in steps
 
@@ -23,7 +23,7 @@ Each step decides one level, takes the levels above as given, and leaves the lev
 
 | Step | Decides | Not here (below) |
 | --- | --- | --- |
-| 1. Value | Who it's for, what problem, what it isn't, how we'll know it worked | Features, flows |
+| 1. Value, as the brief | Who it's for, what problem, in what scope, roughly how, what it isn't, how we'll know it worked | Features, flows |
 | 2. Golden path | The path that delivers the value, and its commitments | How a step works, screens |
 | 3. Workflows | Who does what, in what order, how often, and what they can expect of it | Rules, data, layout, how a target is met |
 | 4. Behaviours | Concepts, states, rules, invariants | Parts, schema, endpoints, libraries, performance |
@@ -31,27 +31,24 @@ Each step decides one level, takes the levels above as given, and leaves the lev
 | 6. Parts | The parts and the job of each, which part owns each fact, what crosses between them, who each acts as, what happens when a neighbour fails | Schema, endpoints, libraries, code layout |
 | 7. Stages | The order of the work, what done means, and the way back | Tasks inside a piece |
 
-The owner reviews after each step. Steps 1 and 2 share one review, since together they are about a page.
+The owner reviews after each step, and step 1 is agreed before anything else is drafted.
 
 ### 1. Value
 
-Half a page, in this order:
+Step 1 is the design's brief: a file of its own, in the shape of [brief.md](../documents/brief.md), agreed before
+step 2 is started. It answers the brief's questions for a product or a part of one, and within them it settles:
 
-1. **Who it's for and the problem,** in two or three sentences a stranger would understand.
-2. **What it gives the user:** three to five lines, in the user's words, each in the form that fits it. A
+1. **What it gives the user:** three to five lines, in the user's words, each in the form that fits it. A
    product that informs answers questions ("What should I work on today?", "Why isn't this higher?"). One that
    does work enables actions ("Hand a task to an agent and review the result", "Roll a release back in one
    command"). Most have some of each. Don't force one form into the other: "How do I roll a release back?" is
    an action written as a question, so write the action. They settle feature arguments later: a feature that
    serves none of them needs another reason.
-3. **What it is not:** the neighbouring products it could be mistaken for, and what it leaves to them.
-4. **The shape of the offering,** where it's decided: who runs it, who pays, which clients.
-5. **How we'll know it worked:** one to three measures of the value arriving, not of the service running: how many
+2. **What it is not:** the neighbouring products it could be mistaken for, and what it leaves to them.
+3. **The shape of the offering,** where it's decided: who runs it, who pays, which clients.
+4. **How we'll know it worked:** one to three measures of the value arriving, not of the service running: how many
    use it, the failure or toil it removes, the time it saves. Each with today's number, or "baseline in stage 1"
    when nobody knows it yet, and the number that would say it worked. They are what stage 1's exit looks at.
-6. **Accepted risks:** the dangers the chosen approach takes on purpose, numbered, each with what could go wrong,
-   why it's worth taking, and what limits it or would make us change course. A gap left to a later stage or out of
-   scope is not a risk. Only the owner accepts one; a risk you see is proposed, not written in.
 
 ### 2. Golden path
 
@@ -67,7 +64,8 @@ Half a page, in this order:
    commitment says less. A part of the product that acts on its own, such as a scheduled job or a service that
    opens pull requests, is an actor too, and so is a neighbouring system that sends it input others act on.
    A product that runs unattended may have a golden path the system walks, with a person only at its ends.
-4. **Out:** what the path doesn't need. It goes to the Ideas list, not into the commitments.
+4. **Not needed:** what the path doesn't need goes to the Ideas list, not into the commitments. What is out of scope
+   is already in the brief.
 
 ### 3. Workflows
 
@@ -122,7 +120,7 @@ What the system must do for the flows to work, at the level of concepts and rule
    access. A scenario the rules can't answer, or answer badly, is a missing concept or rule. Fix the rules, and
    keep the scenario as a test case for later. A scenario that only shows something unwanted could happen, with
    no invariant broken, adds a line to Open for now, not a rule.
-5. **Choices:** each rule that could have gone another way gets the alternative and the reason, in a line or two.
+5. **Decisions:** each rule that could have gone another way gets the alternative and the reason, in a line or two.
    Mark the few that pass the bar for a decision entry ([docs.md](../docs.md#decisionsmd)); most don't.
 
 ### 5. Interface
@@ -204,7 +202,7 @@ with no service and no store of its own says so in a few lines and stops.
 7. **When a neighbour fails:** for each system the parts depend on, what happens while it is down or slow, whether
    the product fails open or closed there and why, and how it catches up after. A recovery flow of step 3 that
    depends on it cites this line.
-8. **Choices** at this level, as in step 4: one part or two, push or pull, a store or none, with the alternative
+8. **Decisions** at this level, as in step 4: one part or two, push or pull, a store or none, with the alternative
    and the reason.
 9. **Unproven mechanisms:** anything the rules or the parts lean on that might not work, most often what a
    neighbour's API allows, gets a spike, a throwaway build that answers one question, before the review. The
@@ -235,7 +233,7 @@ the piece that builds the part.
 5. **Detection and escape before enforcement.** A piece that makes something required or blocking, or that acts
    on other people's work without asking, comes after the alerts that would show it failing and the way to stop
    or override it.
-6. **Switch-over,** when the Constraints name what exists today: while both run, which one does what and how they
+6. **Switch-over,** when the brief names what exists today: while both run, which one does what and how they
    don't step on each other; how existing users and their data move over; and when the old one retires. Each is a
    piece or a stage-2 line, never left to the end.
 7. **Waits on other work:** a piece built in another subsystem, or one that waits for work outside this design,
@@ -255,17 +253,17 @@ For whoever writes a step and whoever reviews it, human or agent. A reviewer's b
    in this level's terms. Otherwise it gets one line in the Parked list and no discussion.
 3. **Agreed levels are given.** Reopening one needs a contradiction shown from the text, raised once as a question
    for the owner. No redesign in passing.
-4. **Only stated constraints exist.** The design opens by stating its constraints, from the owner and from what the
-   repository shows: as facts in a prose opening in the shape of [documents/design.md](../documents/design.md), or as a Constraints list.
-   Nothing else is a constraint: no imagined organisation, legacy system, migration, compliance regime, scale, process,
-   or misuse by the owner or the tools they run. What is real is stated, though: when the owner, the repository or a doc
-   above names a system this one replaces, its users, or a size, it is stated, in the opening's Background or under the
-   list's **Today**: what exists, who uses it, and what is kept, replaced or retired. A product being redesigned has its
-   current docs here, and where the design departs from them it says so.
-5. **Assumptions and dependencies are listed apart from constraints,** in one list beside them, or in the opening's How
-   it's built, that every step adds to as it meets one: most are found in Parts and Stages, not at the start. An
-   assumption could be wrong: it says how and when it will be checked. A dependency is work outside this design: it says
-   what, and which piece waits for it. Neither is a constraint, and neither is left in the hand-off only.
+4. **Only stated constraints exist.** The brief states the constraints, from the owner and from what the repository
+   shows, as facts. Nothing else is a constraint: no imagined organisation, legacy system, migration, compliance
+   regime, scale, process, or misuse by the owner or the tools they run. What is real is stated, though: when the
+   owner, the repository or a doc above names a system this one replaces, its users, or a size, the brief says what
+   exists, who uses it, and what is kept, replaced or retired. A product being redesigned has its current docs
+   there, and where the design departs from them it says so.
+5. **Assumptions and dependencies are listed apart from constraints.** The brief holds the ones known at the start,
+   and the design has a list that every step adds to as it meets one: most are found in Parts and Stages. An
+   assumption could be wrong: it says how and when it will be checked. A dependency is work outside this design: it
+   says what, and which piece waits for it. Neither is a constraint, and neither is left in the hand-off only. One
+   that changes an answer in the brief goes to the owner first.
 6. **Use cases come from the doc.** A scenario uses only actors and concepts already written down. An edge case
    counts only if it is a recovery flow or breaks an invariant.
 7. **One step ahead, only where it pays.** Three tests, all required: it changes a decision at this step, it is

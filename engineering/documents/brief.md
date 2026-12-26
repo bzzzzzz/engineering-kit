@@ -1,32 +1,84 @@
 # Brief
 
-The opening of a design: what comes before the golden path. Read it when writing one.
+What a brief holds, how it differs by the document it opens, how it is agreed, and where it lives. Read it before
+writing any document that comes before code, along with the [rules for the text](README.md#rules-for-the-text).
 
-## The shape
+- **It decides** what is being done, why, in what scope, on which assumptions and risks, and roughly how.
+- **It leaves out** everything the document after it works out: flows, commitments, rules, parts, pieces, steps, tests.
+- **Its reader** is whoever has to agree: the owner always, and partners or the team where the work touches them. They
+  know the field and nothing about this problem.
 
-In this order. A section with nothing to say is left out.
+## What it answers
 
-1. **Title and intro.** One paragraph: what is designed, in a sentence a stranger understands; its effect on the
-   people around it; where it sits among the larger designs it slices or builds on, each linked; and which goal or
-   programme it serves, linked.
-2. **Background.** What exists today that the reader needs: the systems, how they work, who uses them, and the facts
-   that bound the design (sizes, owners of the code, how often things happen). The constraints the owner stated or
-   the repository shows are told here as facts, not listed.
-3. **The problem.** Why today isn't good enough, with one concrete example the reader can check.
-4. **The goal and the scope.** The long-term goal, then what this project does towards it, and the short-term goal
-   when there is one, such as unblocking a team this month or proving an approach, since it often decides what's in
-   stage 1 and what waits. Then three short lists: in scope, out of scope for now (with the stage that brings each),
-   and out of scope for the project. Then the accepted risks, numbered: each a danger the chosen approach takes
-   knowingly, what could go wrong, why it's worth taking, and what limits it or would make us change course. A gap
-   left to a later stage or out of scope is not a risk; the lists above already say it. Only the owner accepts a
-   risk: one you see is proposed to them, not written in.
-5. **Why now.** The wider goals that depend on this, with their numbers and links, and what this unblocks: which
-   stage of what larger work it is.
-6. **What it gives.** A line per kind of user, in their terms. What it isn't, in a sentence. How we'll know it worked:
-   one to three measures, each with today's number or when the baseline is taken.
-7. **How it's built.** The stack in a sentence. Then each departure from a larger design: what the larger design
-   does, what this does instead, and why. Then what it depends on: each dependency with where and when it's checked.
-8. **Concepts.** The terms the rest of the doc uses, grouped by where they come from: a group per larger design, each
-   group's terms defined here in a line, and the design's own. A term used in sections 1 to 7 is also explained at its
-   first use there, in a few words, so the opening never sends the reader ahead. Terms are defined here; a concept's
-   states and the moves between them stay in Behaviours.
+In this order, as prose that tells one story. A brief for a small change answers several of these in one paragraph,
+without headings. A question with nothing to say is left out, except the first four and the accepted risks, which say
+"none" when there are none.
+
+1. **What are we doing?** One paragraph a stranger understands: the thing, and its effect on the people around it.
+   Where it sits in larger work, and the goal it serves, each linked.
+2. **Why?** What exists today, as facts: the systems, who uses them, the sizes and constraints that bound the work.
+   Then what is wrong with it, with one concrete example the reader can check. Then why now, when something waits on
+   it.
+3. **In what scope?** The goal, long-term and short-term when they differ, since the short-term one often decides what
+   comes first. What is in. What is **out of scope**: for now, with what would bring it, and for good.
+4. **Roughly how?** The approach in a few sentences, enough to see its shape and its cost: what it builds on, what
+   changes, the main alternative and why not that one. Where it departs from a larger design: what that one does, what
+   this does instead, and why.
+5. **On what assumptions and dependencies?** An assumption could be wrong: say how and when it is checked, and what
+   changes if it fails. A dependency is work or access from outside: say what, and what waits for it.
+6. **Which risks are accepted?** Numbered. Each is a danger the approach takes on purpose: what could go wrong, why
+   it's worth taking, and what limits it or would make us change course. Something left out of scope is not a risk.
+   Only the owner accepts one: a risk you see is proposed to them, and written in when they say so.
+7. **What does it give, and how will we know it worked?** What each kind of user gets, in their terms, and what it
+   isn't. Then how success is seen, in the form the table below gives.
+
+**An extra section** is added only for something the readers must agree on now, because it changes the scope, the cost
+or what a partner has to build: a key workflow, an idea, an implementation choice. It opens with why it matters to
+them, and stays at the level of what and why.
+
+**No team is named as owning the work.** The brief names roles. Who does what belongs in the tracker and the
+conversation. What exists today may say who runs it, when the reader needs that.
+
+## By the document it opens
+
+The questions are the same everywhere. The scope they are asked about isn't.
+
+| Opens | Asked about | What matters most | How we know it worked |
+| --- | --- | --- | --- |
+| [Design](design.md) | A product or a part of one | Who it's for, the problem, what it isn't. The terms the reader needs, defined | One to three measures, each with today's number or when the baseline is taken |
+| [Change spec](change-spec.md) | A change to one product, over several pull requests | The approach and what is out | What is true once the last piece is in |
+| [Implementation spec](implementation-spec.md) | One pull request | The problem as understood, what is in and out, the approach. Often a few paragraphs | What the owner can check |
+| [Solution plan](solution-plan.md) | An operation, across code, setup and environments | What must keep working meanwhile, the assumptions, what can't be undone | A checkable end state |
+
+**Under something already agreed,** the brief links to it for the why and says only what is its own: this scope, these
+assumptions, this approach.
+
+## How it is agreed
+
+1. **The owner reads the text and says yes to it.** Answering the questions that came with it isn't a yes, and neither
+   is silence. Put the answers in, say what changed, and ask again.
+2. **What to look for is said with it:** the calls you made, the assumptions you're least sure of, and the scope lines
+   someone could read differently. Numbered, each with your recommendation, so the owner can answer by number.
+3. **Then the document is started,** and not before.
+4. **Agreed once is enough.** A brief agreed earlier is taken as given. So is a piece of an agreed design or change
+   spec: its entry there, with the brief above it, is its brief, unless it leaves one of the first four questions
+   open. A task's description is one only if the owner agreed to it as a brief.
+5. **When the work shows it is wrong,** stop, change the brief, and get a yes to the change before going on. A detail
+   that changes no answer above is the document's own.
+6. **With nobody in the session,** the brief is put where the owner can answer, such as the task it belongs to, and the
+   work stops there. Where there is no such place, the brief is the result of the session.
+
+## Where it lives
+
+A file of its own, never a section of the document it opens, so it can be read, commented on and agreed by itself.
+
+| Opens | The file |
+| --- | --- |
+| A design | `<name>-brief.md` in the `work/` folder where the design goes ([docs.md](../docs.md#worktrackmd)) |
+| A change spec | Outside the repository while it is agreed. Once the spec is approved, where the spec is recorded: `<track>-brief.md` beside it in `work/`, or a comment on its task |
+| An implementation spec, a solution plan | `<name>-brief.md` beside the document, outside the repository. Where the work is a task in a tracker, a comment on it too |
+
+**It stays as long as it's needed.** Agreement with a team or partners can take weeks, and a brief may be all that was
+asked for. It is never deleted because no document followed: it goes with the document it opened, once that is built,
+or when the owner drops it. That it waits for agreement is never written in the brief: the tracker's line, the task or
+the pull request says it.

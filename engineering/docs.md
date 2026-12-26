@@ -30,6 +30,7 @@ docs/
     work/                      what's in flight. Everything beside it is permanent.
       README.md                the tracker: the tracks in flight, what's next, ideas. Short.
       <track>.md               one track of work: what it is, its progress, its design. Deleted once built.
+      <track>-brief.md         the brief the track started from: what, why, the scope, the approach.
       <track>-design.md        the track's design, when it's too long to sit under its progress.
 ```
 
@@ -113,12 +114,13 @@ These go in CLAUDE.md, where every session reads them:
    flight with a line each, what's next, and ideas, in about sixty lines at most. Each track's progress is in its
    own doc. Nothing lists what's built: the code and product.md say that, and the pull requests are the history.
 3. **A track's doc is temporary.** `docs/dev/work/<track>.md` holds one piece of work while it's built: what it is,
-   its progress, its design, its open questions and its ideas. A long design goes in a file of its own beside it,
-   `<track>-design.md`, so the track's doc stays short and is only status. Nothing outside `work/` links into
-   either but CLAUDE.md and the index: code and the permanent docs cite the permanent doc that holds a mechanism,
-   or nothing until one does. Once built, the mechanisms worth keeping move into architecture.md or the module
-   docs, what passes rule 4 into product.md and decisions.md, how it's meant to be used into ux.md where it passes
-   the bar there, the ideas left over into the tracker, and the files go. Git remembers them.
+   its progress, its design, its open questions and its ideas. The brief it started from is `<track>-brief.md` beside
+   it, and a long design goes in a file of its own, `<track>-design.md`, so the track's doc stays short and is only
+   status. Nothing outside `work/` links into any of them but CLAUDE.md and the index: code and the permanent docs
+   cite the permanent doc that holds a mechanism, or nothing until one does. Once built, the mechanisms worth keeping
+   move into architecture.md or the module docs, what passes rule 4 into product.md and decisions.md, how it's meant
+   to be used into ux.md where it passes the bar there, the ideas left over into the tracker, and the files go. Git
+   remembers them.
 4. **product.md and decisions.md hold the core only.** product.md takes a promise to a user, stated as an outcome,
    that only a product change could break: not how a screen behaves, an edge case or an error state. decisions.md
    takes a choice that had a real alternative someone would propose again, is costly to reverse, and has a reason
@@ -143,9 +145,11 @@ CLAUDE.md says so, in the tracker's own terms, and `docs/dev/work/` then holds d
 
 1. **A repository tracks its work in one place,** and rule 2 of its CLAUDE.md says which. It is the same on every
    machine: a session never picks for itself. A repository whose CLAUDE.md doesn't say tracks in its own files.
-2. **`docs/dev/work/<name>.md` is a design and nothing else:** what the feature or change is, why, and how it
-   works. No Progress list, no Open questions, no Ideas, and no `work/README.md`. The design stays in one file
-   however long it is, since no status shares the file with it.
+2. **`docs/dev/work/<name>.md` is a design and nothing else:** what the feature or change is and how it works,
+   with its brief beside it in `<name>-brief.md`. No Progress list, no Open questions, no Ideas, and no
+   `work/README.md`. The design stays in one file however long it is, since no status shares the file with it. A
+   change spec is the exception: it stays on its task with its pieces
+   ([documents/change-spec.md](documents/change-spec.md#where-it-lives)).
 3. **Where the tracker can't be reached,** work in such a repository still writes no plan or status into it. A
    follow-up, an idea or an open question is named in the reply and in the pull request's description, so the
    owner can add it.
@@ -242,12 +246,13 @@ Rules for the docs:
    next, and ideas, in about sixty lines at most. Each track's progress is in its own doc. Nothing lists what's
    built: the code and product.md say that, and the pull requests are the history.
 3. **A track's doc is temporary.** `docs/dev/work/<track>.md` holds one piece of work while it's built: what it is,
-   its progress, its design, its open questions and its ideas. A long design goes in a file of its own beside it,
-   `<track>-design.md`, so the track's doc stays short and is only status. Nothing outside `work/` links into
-   either but CLAUDE.md and the index: code and the permanent docs cite the permanent doc that holds a mechanism,
-   or nothing until one does. Once built, the mechanisms worth keeping move into architecture.md or the module
-   docs, what passes rule 4 into product.md and decisions.md, how it's meant to be used into ux.md where it passes
-   the bar there, the ideas left over into the tracker, and the files go. Git remembers them.
+   its progress, its design, its open questions and its ideas. The brief it started from is `<track>-brief.md` beside
+   it, and a long design goes in a file of its own, `<track>-design.md`, so the track's doc stays short and is only
+   status. Nothing outside `work/` links into any of them but CLAUDE.md and the index: code and the permanent docs
+   cite the permanent doc that holds a mechanism, or nothing until one does. Once built, the mechanisms worth keeping
+   move into architecture.md or the module docs, what passes rule 4 into product.md and decisions.md, how it's meant
+   to be used into ux.md where it passes the bar there, the ideas left over into the tracker, and the files go. Git
+   remembers them.
 4. **product.md and decisions.md hold the core only.** product.md takes a promise to a user, stated as an outcome,
    that only a product change could break: not how a screen behaves, an edge case or an error state. decisions.md
    takes a choice that had a real alternative someone would propose again, is costly to reverse, and has a reason
@@ -288,6 +293,7 @@ Who each folder is for, what each doc holds, and when to update it. The rules th
 | [decisions.md](dev/decisions.md) | The few choices that are costly to reverse: context, decision, what it replaced, consequences | A choice passes its bar, or one is superseded. Append; don't rewrite |
 | [work/README.md](dev/work/README.md) | The tracker: the tracks in flight, what's next, ideas | A track starts, ends or changes stage. One line |
 | [work/<track>.md](dev/work/<track>.md) | <Track>: what it is, its progress, its design | A piece is done, or the design changes, until it's built |
+| [work/<track>-brief.md](dev/work/<track>-brief.md) | <Track>'s brief: what, why, the scope, the approach | Only with the owner's yes, until it's built |
 | [work/<track>-design.md](dev/work/<track>-design.md) | <Track>'s design, when it has a file of its own | The design changes, until it's built |
 
 <Anything that lives outside the repository, named once.>
@@ -517,8 +523,8 @@ the ideas are items there, and the doc names none of them.
 
 ## Design
 
-<Goals and non-goals, the design itself, what the rest of the system needs to change, testing. A design made
-with the method in design/product.md of the base keeps its own sections in place of this one.>
+<The design itself, what the rest of the system needs to change, testing. A design or a change spec written by
+the base's documents/ keeps its own sections in place of this one.>
 
 ## Open questions
 
@@ -533,6 +539,11 @@ the code that builds it cites nothing until its mechanisms are in a permanent do
 the doc dissolves by the third rule, in that pull request: mechanisms to architecture.md or the module docs, what
 passes the fourth rule to product.md and decisions.md, what passes ux.md's bar to ux.md, the ideas worth keeping to
 the tracker, and the file is deleted with its index row and its tracker line.
+
+**The brief is a file of its own,** `work/<track>-brief.md`, when the track started from one
+([documents/brief.md](documents/brief.md)): the track's first paragraph links to it and doesn't retell it. It has a
+row in the index, changes only with the owner's yes, and is deleted with the track's doc. A track whose brief is
+still being agreed has only that file, and its tracker line says so.
 
 **A long design gets its own file.** The track's doc is opened for one thing most of the time: which piece is
 next. Once the design under it runs past about three hundred lines, as one made with the method in

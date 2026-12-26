@@ -5,7 +5,8 @@ description: >-
   clear enough to build but too big for one pull request: "this is too big
   for one PR, break it down and build it", "build this as several PRs, one
   at a time", "write a spec for this and build it in stages", "continue the
-  pieces". Writes a short spec (a small design of the whole change, then
+  pieces". Agrees a brief first (what, why, the scope, the approach), then
+  writes a change spec (a small design of the whole change, then
   the pieces in order, each one pull request), stops for the owner's
   approval, then builds one piece at a time with /implement and waits for
   each piece's review before starting the next. Not for deciding what a
@@ -23,18 +24,25 @@ $ARGUMENTS
 
 Some work is clear enough to build and still too big to build in one go.
 Built as one pull request it is too big to review, and a wrong call in its
-shape is found only when everything already stands on it. So agree the shape
-first, in a spec short enough to read in five minutes, then build it one
+shape is found only when everything already stands on it. So agree what is
+being built in a brief, then its shape in a change spec, then build it one
 piece at a time, with a review between the pieces.
 
+What a brief and a change spec are, their shapes, how each is agreed and
+where each lives are in `${CLAUDE_PLUGIN_ROOT}/engineering/documents/`
+(`brief.md`, `change-spec.md` and the rules for the text in its README), and
+how to cut the pieces is in `${CLAUDE_PLUGIN_ROOT}/engineering/pieces.md`.
+Read them in full before writing either.
+
 This skill never does it all in one turn. A turn ends wherever the owner's
-answer is needed: the spec waits for approval, a piece waits for review, a
+answer is needed: the brief waits for a yes, the spec waits for approval, a piece waits for review, a
 change to the spec waits for a yes, or the last piece is in.
 
 ## Rules
 
-- **Nothing is built before the spec is approved.** Not a first piece "to
-  save time", not a spike that is meant to stay.
+- **The brief is agreed before the spec is written,** and nothing is built
+  before the spec is approved. Not a first piece "to save time", not a spike
+  that is meant to stay.
 - **One piece at a time.** A piece is built, reviewed and accepted before
   the next one starts. What a review changes in one piece often changes the
   pieces after it.
@@ -48,15 +56,15 @@ change to the spec waits for a yes, or the last piece is in.
   deployed right after it: nothing breaks, and nobody meets half-done work.
 - **The approved spec is given.** A piece follows it. When building shows
   the spec is wrong, the spec changes first, in the open
-  ([step 6](#6-between-pieces)).
+  ([step 7](#7-between-pieces)).
 - **Only what was asked.** The spec covers the request. A neighbouring idea
-  is a line under Later.
+  is a line under Ideas.
 
 ## 1. Is it this size
 
 Look at the request and the code far enough to size it. A session that
 starts with "continue", or on work that already has an approved spec, goes
-to [step 6](#6-between-pieces). Work that `/design` already cut into pieces
+to [step 7](#7-between-pieces). Work that `/design` already cut into pieces
 has its spec: build those pieces with `/implement`.
 
 It belongs here when all of this holds:
@@ -99,16 +107,31 @@ Read until you can say how the change works end to end and which calls in it
 are costly to reverse. Stop there. How each piece is written inside is that
 piece's own spec, later.
 
-## 3. Write the spec
+## 3. Agree the brief
 
-One or two pages. It is a small design and an order of work, for a reader
-who knows the product and will decide in one read whether to go ahead.
-Follow `write-like-human`. Leave out a section that has nothing in it.
+Write the brief in brief.md's shape, for the whole change: what is built
+and why, what is in and out of scope, the approach in a few sentences with
+the main alternative, the assumptions, the risks for the owner to accept,
+and what is true once the last piece is in. A few paragraphs. Save it as
+`<name>-brief.md` in a directory outside the repository (the session's
+scratchpad or a temporary directory).
 
-Write it in the shape of `${CLAUDE_PLUGIN_ROOT}/engineering/documents/change-spec.md`, and cut
-the pieces by `${CLAUDE_PLUGIN_ROOT}/engineering/pieces.md`. Read both first.
+Give the owner its full path and its whole text in the reply, with the
+calls you made and the assumptions you are least sure of, numbered, your
+recommendation first. Then stop. Where the work is a task in a tracker,
+ask on the task, with the brief in the question.
 
-## 4. Get approval
+Go on only when the owner says yes to the text, as brief.md's "How it is
+agreed" says: answers go in, you say what changed, and you ask again. A
+brief the owner already agreed for this change is taken as given.
+
+## 4. Write the spec
+
+Write it in change-spec.md's shape, starting from the agreed brief, and cut
+the pieces by pieces.md. It is for a reader who knows the product and will
+decide in one read whether to go ahead.
+
+## 5. Get approval
 
 Put the whole spec where the owner reads it, ask for approval, and stop.
 
@@ -124,40 +147,31 @@ Put the whole spec where the owner reads it, ask for approval, and stop.
 Put the answers into the spec. If they change the design or the order, show
 the changed part again before building.
 
-## 5. Record the pieces
+## 6. Record the pieces
 
-Once approved, the spec and the pieces go where the next session will find
-them, because the next piece is usually built by a session that has seen
-none of this.
-
-- **Work that is a task in a tracker:** the approved spec is a comment on the task,
-  and each piece is a step of it, with its lines from the spec as the step's
-  context. This is on purpose, and differs from a track that `/design` cut:
-  here the pieces are steps of the one task, not tasks of their own, and
-  the small design stays in the comment, not in `docs/dev/work/` (or
-  wherever the repository keeps its work docs, here and below). Later ideas
-  are listed for the owner as notes to add.
-- **Work tracked in the repository's own files:** the spec is the track's
-  doc in `docs/dev/work/`, with the pieces as its Progress list, as
-  `${CLAUDE_PLUGIN_ROOT}/engineering/docs.md` describes. It goes in with the first
-  piece's pull request, and each piece's pull request ticks its own line.
-- **Neither:** the file outside the repository, with its full path in the
-  reply. Say that a later session finds it only by that path, and that it
-  won't outlive the machine's clean-up.
+Once approved, the brief, the spec and the pieces go where change-spec.md's
+"Where it lives" says, because the next piece is usually built by a session
+that has seen none of this: the track's doc and its brief in
+`docs/dev/work/` (or wherever the repository keeps its work docs, here and
+below), going in with the first piece's pull request; comments on the task
+and a step per piece, where the work is a task in a tracker; or the files
+outside the repository. For the last, say that a later session finds them
+only by their paths, and that they won't outlive the machine's clean-up.
+Ideas are listed for the owner as notes to add.
 
 Nothing committed names a tracker item, and no code comment says "piece 2 of
 5": the repository has to read without the plan.
 
-## 6. Between pieces
+## 7. Between pieces
 
 Every session after the approval starts here.
 
 1. **Read where things stand:** the spec, which pieces are accepted, which
    are merged, which one is in review, and what the reviews said. Look for
-   the spec where step 5 put it: the comment on the task; `docs/dev/work/` on
+   the spec and its brief where step 6 put them: the comment on the task; `docs/dev/work/` on
    the default branch, then on the open piece's branch; otherwise the path
    the owner gives. Never rewrite the spec from memory. If the spec is
-   approved but not recorded yet, do [step 5](#5-record-the-pieces) first.
+   approved but not recorded yet, do [step 6](#6-record-the-pieces) first.
 2. **A piece in review comes first.** If changes were asked, make them on
    that piece's branch and ask for review again. Don't start the next piece
    while one waits for review or has changes asked, unless the owner said
@@ -173,21 +187,23 @@ Every session after the approval starts here.
    the order should change.
    - A change inside a piece that hasn't started (its detail, its size) you
      just make, and say so in a line.
-   - A change to the design, to what a piece delivers, or to the number or
-     order of pieces is the owner's: show what changes and why, ask, and
+   - A change to the brief, to the design, to what a piece delivers, or to the
+     number or order of pieces is the owner's: show what changes and why, ask, and
      stop until they answer. If this comes up while a piece is half built,
      push its branch as a draft pull request and say where it is before
      asking.
 6. **Take the next piece** whose needs are all accepted.
 
-## 7. Build a piece
+## 8. Build a piece
 
 Build it with `/implement`: one loop, with the piece's own spec, its reviews
 and its pull request. Give it the piece and the approved spec, and say what
 is given:
 
-- The spec's Design and Decisions are settled. The piece's spec doesn't
-  reopen them and doesn't ask the owner about them again.
+- The brief and the spec's Design and Decisions are settled. The piece's
+  entry in the spec, with that brief above it, is the piece's own brief:
+  `/implement` asks for no other, doesn't reopen them and doesn't ask the
+  owner about them again.
 - The piece's scope is its lines in the spec. What belongs to a later piece
   is out, even where it would be easy to add now.
 - "Done when" is what done means.
@@ -209,15 +225,15 @@ Then ask for review of the piece and stop. Report: the pull request, what
 the piece did, anything that changed against the spec, and which piece is
 next.
 
-## 8. The last piece
+## 9. The last piece
 
 When the last piece is accepted:
 
-- Check the whole against the spec's summary and each "Done when". Something
+- Check the whole against the brief and each "Done when". Something
   missing is one more piece, not a note.
 - Update the docs the project keeps current, where the pieces left them
-  behind. A track's doc in `docs/dev/work/` dissolves in the last piece's
-  pull request, as the project's rules say.
-- Hand over the Later list, so each entry becomes a task or a note or is
+  behind. A track's doc in `docs/dev/work/` dissolves with its brief in the last
+  piece's pull request, as the project's rules say.
+- Hand over the Ideas, so each entry becomes a task or a note or is
   dropped.
 - Say that the work is complete, with the pull requests in order.
