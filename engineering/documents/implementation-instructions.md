@@ -1,21 +1,23 @@
-# Implementation spec
+# Implementation instructions
 
-What an implementation spec is, its shape, how it is agreed and where it lives. Read it when writing or reviewing one,
-along with the [rules for the text](README.md#rules-for-the-text).
+What implementation instructions are, their shape and where they live. Read it when writing them. They are a handoff,
+not one of the [documents](README.md) an owner reviews: the [rules for the text](README.md#rules-for-the-text) about
+sources, examples and reading on its own still bind them.
 
-- **It decides** how one pull request is built: the behaviour as checkable statements, the edge cases, the code to
-  touch, the tests and the checks.
-- **It leaves out** what the change is for and where its scope ends, which its brief says.
-- **Its reader** is an implementer who starts with no context, may run on a cheaper model, and can't ask anything.
-  Whatever it would have to guess is decided here. The owner reads only its Decisions.
-- **It takes as given** its agreed [brief](brief.md), and the design or change spec the change is a piece of.
+- **They decide** everything the implementer of one pull request would otherwise have to guess: the behaviour as
+  checkable statements, the edge cases, the code to touch, the tests and the checks.
+- **They leave out** what the change is for and where its scope ends, which the brief says, and the shape of the
+  change, which the [spec](spec.md) says when there is one.
+- **Their reader** is an implementer who starts with no context, may run on a cheaper model, and can't ask anything.
+- **They take as given** the agreed [brief](brief.md), and the spec or the design the change is a piece of.
 
 ## The shape
 
-Every section stays; a section can be one line. The implementer gets the brief with it.
+Every section stays; a section can be one line. The implementer gets the brief with them, and the spec when there
+is one.
 
-**A small change** gets a short spec: Behaviour, Tests, Checks and Decisions, and the other sections only when they
-have something to say. In Behaviour, walk only the axes the change touches and don't list the rest. Ask of each
+**A small change** gets short instructions: Behaviour, Tests, Checks and Decisions, and the other sections only when
+they have something to say. In Behaviour, walk only the axes the change touches and don't list the rest. Ask of each
 statement as you write it: what requires this, can it be reached, what happens without it.
 
 1. **Scope in the code.** What the brief's scope means here: what must not be touched, and what stays out even where
@@ -83,12 +85,14 @@ statement as you write it: what requires this, can it be reached, what happens w
    secret, another person's access. Then mark it, and it becomes a question
    for the owner.
 
-## How it is agreed
+## Nobody approves them
 
-The brief is agreed first, as [brief.md](brief.md) says. The spec is not approved as a whole: the owner is asked only
-the marked decisions the brief didn't settle, in one round, and the answers go into the spec.
+The brief is agreed, and the spec is shown or approved, as each of them says. The instructions are written from
+those. A call in their Decisions that a product owner might make differently, and that neither settled, is asked in
+one round, and the answer goes in.
 
 ## Where it lives
 
-A file outside the repository, beside its brief, with its path given to the owner. It isn't kept: once the change is
+A file outside the repository, beside the brief, with its path given to the owner, who can read it but isn't asked
+to. It isn't kept: once the change is
 merged, the code, its tests and the pull request's description say what lasts.

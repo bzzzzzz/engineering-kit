@@ -2,7 +2,8 @@
 name: design
 description: >-
   Use when the user runs /design, or asks to design, work out or plan a
-  product, a feature area or a new surface before building it: "let's design
+  product, a feature area, a new surface or the shape of a system before
+  building it: "let's design
   X", "work out the product", "what should the first version be", "plan the
   stages", "continue the design". Applies the method from the engineering
   knowledge base (engineering/design/product.md), one level at a time,
@@ -98,14 +99,17 @@ drafted, review found X, stopped for your review.
    files, say which step is next, and go to section 2 of this skill if the brief isn't agreed yet, or to section 3
    if it is.
 4. **Scale and place,** by design.md's "Scaling it" and "Where it lives", and docs.md's "More than one
-   subproject". Two questions, answered before anything is written, and said in one line each:
+   subproject". Three questions, answered before anything is written, and said in one line each:
+   - **Which kind:** a product design, when what it does for its users is open, or a technical design, when that is
+     settled and the shape of the system is what has to be decided (design.md, "A technical design"). A technical
+     design skips the golden path, workflows and interface, and its loop runs over Behaviours, Parts and Stages.
    - **How much is being designed:** the whole of something (a product, or a subproject of one), a part of it (a
-     feature area, a large work item, a new surface), or a part small enough for a short design. Say which steps
-     are full, short or cited. A short design needs every condition of "Scaling it", point 5; when one is in
-     doubt, take the full path and say which. If what it should do is already settled and only the building is
-     open, there is nothing to design: say so, suggest `/implement` for one pull request or `/build-in-pieces`
-     for several, and stop. If the owner has already set what it's for and the scope and wants the whole doc at
-     once, and it fits "Scaling it", point 6, suggest `/design-one-shot` instead, and stop.
+     feature area, a large work item, a new surface), or a part small enough for a short design. Say which steps are
+     full, short or cited. A short design needs every condition of "Scaling it", point 5; when one is in doubt, take
+     the full path and say which. If what it should do is already settled, and the shape of the change fits in one
+     read, there is nothing to design: say so, suggest `/implement` for one pull request or `/build-in-pieces` for
+     several, and stop. If the owner has already set what it's for and the scope and wants the whole doc at once, and
+     it fits "Scaling it", point 6, suggest `/design-one-shot` instead, and stop.
    - **At which level it lives:** the product as a whole, or one subproject. A subsystem is a subproject when it
      has readers of its own and the repository gives it, or should give it, its own docs folders; a component of
      one product is not, and lives at the product's level. Work that crosses subprojects lives at the root.

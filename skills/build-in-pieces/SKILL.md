@@ -6,7 +6,7 @@ description: >-
   for one PR, break it down and build it", "build this as several PRs, one
   at a time", "write a spec for this and build it in stages", "continue the
   pieces". Agrees a brief first (what, why, the scope, the approach), then
-  writes a change spec (a small design of the whole change, then
+  writes a spec (a small design of the whole change, then
   the pieces in order, each one pull request), stops for the owner's
   approval, then builds one piece at a time with /implement and waits for
   each piece's review before starting the next. Not for deciding what a
@@ -25,12 +25,12 @@ $ARGUMENTS
 Some work is clear enough to build and still too big to build in one go.
 Built as one pull request it is too big to review, and a wrong call in its
 shape is found only when everything already stands on it. So agree what is
-being built in a brief, then its shape in a change spec, then build it one
+being built in a brief, then its shape in a spec, then build it one
 piece at a time, with a review between the pieces.
 
-What a brief and a change spec are, their shapes, how each is agreed and
+What a brief and a spec are, their shapes, how each is agreed and
 where each lives are in `${CLAUDE_PLUGIN_ROOT}/engineering/documents/`
-(`brief.md`, `change-spec.md` and the rules for the text in its README), and
+(`brief.md`, `spec.md` and the rules for the text in its README), and
 how to cut the pieces is in `${CLAUDE_PLUGIN_ROOT}/engineering/pieces.md`.
 Read them in full before writing either.
 
@@ -84,8 +84,10 @@ Otherwise say which skill fits, and stop. When nobody is there to answer,
 as in an unattended run, go on with `/implement` yourself where that is the
 one that fits, and ask the owner for the others.
 
-- One pull request, even a large one with a single idea: `/implement`.
-- What to build is still undecided: `/design`.
+- One pull request, even a large one with a single idea: `/implement`,
+  which writes a spec of one piece.
+- What to build is still undecided, or the shape of the system needs a
+  review per level: `/design`.
 - Clear, but more than about six pieces: cut it into two or more parts of
   this size, name them, and write the spec for the first.
 - Setup, a migration, a rollout or other teams are involved:
@@ -104,8 +106,8 @@ where it has none), the code the change touches with its callers and tests,
 and the code that already does something similar.
 
 Read until you can say how the change works end to end and which calls in it
-are costly to reverse. Stop there. How each piece is written inside is that
-piece's own spec, later.
+are costly to reverse. Stop there. How each piece is written inside is for
+that piece's implementation instructions, later.
 
 ## 3. Agree the brief
 
@@ -127,7 +129,7 @@ brief the owner already agreed for this change is taken as given.
 
 ## 4. Write the spec
 
-Write it in change-spec.md's shape, starting from the agreed brief, and cut
+Write it in spec.md's shape, starting from the agreed brief, and cut
 the pieces by pieces.md. It is for a reader who knows the product and will
 decide in one read whether to go ahead.
 
@@ -149,7 +151,7 @@ the changed part again before building.
 
 ## 6. Record the pieces
 
-Once approved, the brief, the spec and the pieces go where change-spec.md's
+Once approved, the brief, the spec and the pieces go where spec.md's
 "Where it lives" says, because the next piece is usually built by a session
 that has seen none of this: the track's doc and its brief in
 `docs/dev/work/` (or wherever the repository keeps its work docs, here and
@@ -196,14 +198,14 @@ Every session after the approval starts here.
 
 ## 8. Build a piece
 
-Build it with `/implement`: one loop, with the piece's own spec, its reviews
-and its pull request. Give it the piece and the approved spec, and say what
+Build it with `/implement`: one loop, with the piece's own instructions for
+the implementer, its reviews and its pull request. Give it the piece and the approved spec, and say what
 is given:
 
 - The brief and the spec's Design and Decisions are settled. The piece's
   entry in the spec, with that brief above it, is the piece's own brief:
-  `/implement` asks for no other, doesn't reopen them and doesn't ask the
-  owner about them again.
+  `/implement` asks for no other brief and writes no other spec, doesn't
+  reopen them and doesn't ask the owner about them again.
 - The piece's scope is its lines in the spec. What belongs to a later piece
   is out, even where it would be easy to add now.
 - "Done when" is what done means.

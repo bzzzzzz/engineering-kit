@@ -1,20 +1,33 @@
 # Documents written before code
 
-Which document to write before the code, the brief every one of them starts from, and the rules their text follows.
-Read it when deciding what to write, then read [brief.md](brief.md) and the file of the document itself. The docs a
-repository keeps for good are in [docs.md](../docs.md).
+Which document to write before the code, what each one is, the brief every one of them starts from, and the rules
+their text follows. Read it when deciding what to write, then read [brief.md](brief.md) and the file of the document
+itself. The docs a repository keeps for good are in [docs.md](../docs.md).
+
+## The four documents
+
+| Document | What it is | Takes as given |
+| --- | --- | --- |
+| [Brief](brief.md) | Sets the stage and states the agreement: the background and everything relevant around the work, then what we are doing, why, in what scope, on which assumptions and risks, and roughly how | The facts of today |
+| [Design](design.md) | Decides what something should be, when that has to be worked out level by level. A **product design** decides behaviour as its users meet it; a **technical design** decides the shape of a system whose product behaviour is settled | Its brief, the docs of the levels above |
+| [Spec](spec.md) | Decides how a change is built, at the level its owner reviews: a short design of the change, the behaviour that matters, the decisions, and the pieces, one or several | Its brief, and the design if there is one |
+| [Plan](plan.md) | The ordered steps to an end state, of mixed kinds: code changes, which are pieces as in a spec, setup, and things run once | Its brief |
+
+[Implementation instructions](implementation-instructions.md) are not a fifth document. They are the detailed
+handoff written from a brief or a spec for the implementer of one pull request, and nobody is asked to review them.
 
 ## Which one
 
-A **design** says what something should be. A **spec** says how the code changes. A **plan** says how an operation is
-carried out. Which one fits depends on what is still open:
+Which fits depends on what is still open:
 
-| What is open | Size | Document |
-| --- | --- | --- |
-| What it should be | A product, a feature area, a new surface | [Design](design.md), in full, short or scoped |
-| How to build it | Several pull requests | [Change spec](change-spec.md) |
-| How to build it | One pull request | [Implementation spec](implementation-spec.md) |
-| How to carry it out | A migration, an adoption, a rollout: code, setup and operations | [Solution plan](solution-plan.md) |
+| What is open | Document |
+| --- | --- |
+| What it should be and do, for its users | Product design |
+| The shape of the system, when it needs a review per level or is costly to reverse across many parts | Technical design |
+| How a change is built, when its shape fits in one read | Spec |
+| How to get there, when the work reaches outside the code: setup, environments, other teams, a cutover | Plan |
+
+A small change with nothing about its shape worth reviewing needs only its brief.
 
 ## The brief comes first
 
@@ -34,8 +47,9 @@ roughly how.
 
 They bind every document, the brief included.
 
-1. **Written for a capable reader with no context.** Someone who works at this level and knows the field, but has never
-   heard of this problem. Explain the problem, never the trade.
+1. **Written for a reader who knows the ground but not this work.** Someone who works at this level, knows the field
+   and the product or system around it, and has no context on the thing this document is about. Explain that
+   thing and what surrounds it, never the trade.
 2. **As long as its purpose needs.** No page limit and no target. Every sentence helps the reader understand or
    decide; one that doesn't goes, and so does what is said twice.
 3. **It flows.** Each part leads to the next, the main point of a part comes first, and the words are plain. Prose
@@ -49,7 +63,7 @@ They bind every document, the brief included.
 6. **No bookkeeping in a finished document.** No status line, no reviewer findings, no tracker keys, and no word that
    only the method uses. A design being worked out says which steps are agreed until it's finished.
 7. **A question is asked, not filed.** A call that is the owner's goes to them in the conversation. One left open is
-   written as the default taken now, with what would reopen it. Only a solution plan lists open questions, each with
+   written as the default taken now, with what would reopen it. Only a plan lists open questions, each with
    the step that answers it.
 8. **Examples.** A rule or format that two readers could read differently gets a short worked example, chosen so the
    readings give different results: distinct names for distinct things, and the plural case where there can be more

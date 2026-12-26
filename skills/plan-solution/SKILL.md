@@ -27,9 +27,9 @@ operations, and nobody has laid them out. Collect what is true, agree what
 is being done in a brief, then write the plan: detailed enough that someone
 could start the first step today.
 
-What a brief and a solution plan are, their shapes and how each is agreed
+What a brief and a plan are, their shapes and how each is agreed
 are in `${CLAUDE_PLUGIN_ROOT}/engineering/documents/` (`brief.md`,
-`solution-plan.md` and the rules for the text in its README). Read them in
+`plan.md` and the rules for the text in its README). Read them in
 full before writing either.
 
 If the request is really about what to build and for whom, say so and
@@ -132,7 +132,8 @@ Then stop. Go on only when the owner says yes to the text, as brief.md's
 ## 6. Lay out the work
 
 Sort what closes the gap into changes, setup and execution, order the steps
-and group them into phases, as "The work" in solution-plan.md says.
+and group them into phases, as "The work" in plan.md says. The code changes
+are pieces, cut by `${CLAUDE_PLUGIN_ROOT}/engineering/pieces.md`.
 
 ## 7. Check the plan
 
@@ -147,7 +148,7 @@ Walk it from the first step as the person who has to do it:
 
 ## 8. Write the plan
 
-In solution-plan.md's shape, starting from the agreed brief, under the rules
+In plan.md's shape, starting from the agreed brief, under the rules
 for the text.
 
 ## 9. Hand it over

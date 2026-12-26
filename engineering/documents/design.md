@@ -4,9 +4,12 @@ What a design is, its shape, how much of one to write, how it is agreed, where i
 writing or reviewing one, along with the [rules for the text](README.md#rules-for-the-text). How to work a design
 out, level by level, is in [product.md](../design/product.md).
 
-- **It decides** what something should be and do: the path that delivers the value, the flows, the rules, the
-  interface, the parts and the order of the work.
-- **It leaves out** how the code does it: schemas, endpoints, libraries and code layout, unless a constraint fixes them.
+- **It decides** what something should be, one level at a time. A product design decides what it does for its users:
+  the path that delivers the value, the flows, the rules, the interface, the parts and the order of the work. A
+  technical design decides the shape of a system: its rules, its parts and the order of the work.
+- **It leaves out** how the code is written: code layout, libraries and the inside of a part, unless a constraint
+  fixes them. A product design also leaves out schemas and endpoints; in a technical design they are often the
+  subject.
 - **Its reader** is the owner, who decides each level, then whoever builds it, who wasn't there.
 - **It takes as given** its agreed [brief](brief.md), which is step 1 of the method, and the docs of the levels above.
 
@@ -27,6 +30,27 @@ section [product.md](../design/product.md) requires keeps its "none, because" li
    does.
 5. **Parked,** with a line that says what it holds.
 6. **Ideas.**
+
+## A technical design
+
+For work whose product behaviour is settled or untouched, and whose shape still has to be decided with care: a new
+storage layer, a change of architecture, a split of one service into two. It is a design, not a [spec](spec.md),
+when the shape needs a review per level, or sets things that are costly to reverse across many parts. A shape that
+fits in one read is a spec's Design section.
+
+It uses the same method with fewer levels, each still reviewed on its own:
+
+1. **The brief,** which says what product behaviour stays as it is, citing the docs that hold it, and the
+   expectations the work must keep or move, with their numbers.
+2. **Behaviours:** the concepts, the rules and invariants the system must hold, the scenarios walked through them,
+   and the decisions, each with its alternative.
+3. **Parts,** in full: the parts and the job of each, who owns each fact, the contracts, where state lives, trust,
+   what happens when a neighbour fails, and the unproven mechanisms. Here the data's shape, a stored format or an
+   interface that others build on is in level, since it is what is costly to reverse.
+4. **Stages,** in full, with the switch-over from what exists today and the way back.
+
+Golden path, Workflows and Interface are left out, each with a line saying what stays as it is. If working it out
+shows that what users see has to change, that part is a product design: stop and say so.
 
 ## Ready for its readers
 
@@ -57,7 +81,8 @@ answering a step's questions is not that. A short or a scoped design is reviewed
 
 Every size starts from an agreed brief. What changes is how much comes after it and how it is reviewed.
 
-1. **A product** takes all seven steps.
+1. **A product** takes all seven steps. Points 1 to 6 are about a product design; a technical design is sized by the
+   same tests, on the levels it has.
 2. **A subproject or a subsystem, designed in full,** takes all seven too. The product's docs are the levels above
    and are given, and the brief states the value against the product's pitch.
 3. **A feature area or a large work item,** in a product or in one subproject: the brief states the value in a line
@@ -88,7 +113,8 @@ Every size starts from an agreed brief. What changes is how much comes after it 
    pieces or fewer. It may add parts, contracts and actors. The brief is agreed first, with the owner's few shaping
    calls, then the rest is drafted in one pass and shaped by the owner's remarks. If what it's for turns out to be
    open, or stage 1 outgrows about ten pieces, stop and go step by step.
-7. **Nothing to design,** when what it should do is settled and only how to build it is open: no design.
+7. **Nothing to design,** when what it should do is settled and the shape of the change fits in one read: no
+   design. That is a [spec](spec.md).
 
 ## Where it lives
 

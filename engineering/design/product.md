@@ -2,9 +2,10 @@
 
 How to work out a product, a feature area or a new surface before building it: seven steps, each deciding one level,
 with a review by the owner between them. Read it when starting a product, designing a feature bigger than one pull
-request, or adding a client. What the design doc looks like, how much of one to write and where it lives is in
-[documents/design.md](../documents/design.md), and how each kind of surface should behave is in [ux.md](ux.md),
-[cli.md](cli.md) and [api.md](api.md).
+request, or adding a client. A technical design uses the same steps with some left out
+([documents/design.md](../documents/design.md#a-technical-design)). What the design doc looks like, how much of one to
+write and where it lives is in [documents/design.md](../documents/design.md), and how each kind of surface should
+behave is in [ux.md](ux.md), [cli.md](cli.md) and [api.md](api.md).
 
 ## Why in steps
 

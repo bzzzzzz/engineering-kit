@@ -148,8 +148,8 @@ CLAUDE.md says so, in the tracker's own terms, and `docs/dev/work/` then holds d
 2. **`docs/dev/work/<name>.md` is a design and nothing else:** what the feature or change is and how it works,
    with its brief beside it in `<name>-brief.md`. No Progress list, no Open questions, no Ideas, and no
    `work/README.md`. The design stays in one file however long it is, since no status shares the file with it. A
-   change spec is the exception: it stays on its task with its pieces
-   ([documents/change-spec.md](documents/change-spec.md#where-it-lives)).
+   spec is the exception: it stays on its task with its pieces
+   ([documents/spec.md](documents/spec.md#where-it-lives)).
 3. **Where the tracker can't be reached,** work in such a repository still writes no plan or status into it. A
    follow-up, an idea or an open question is named in the reply and in the pull request's description, so the
    owner can add it.
@@ -523,7 +523,7 @@ the ideas are items there, and the doc names none of them.
 
 ## Design
 
-<The design itself, what the rest of the system needs to change, testing. A design or a change spec written by
+<The design itself, what the rest of the system needs to change, testing. A design or a spec written by
 the base's documents/ keeps its own sections in place of this one.>
 
 ## Open questions
@@ -600,7 +600,7 @@ what its surfaces are for and how they work together.
 ## Migrating an existing repository
 
 A repository whose docs grew without the rules mixes four kinds of writing, product intent, engineering rules,
-architecture and change specs, and status leaks into all of them. Its README often holds the user's and the
+architecture and specs, and status leaks into all of them. Its README often holds the user's and the
 operator's docs as well. Audit first, with no changes; then one pull request per step.
 
 **The audit.** For every doc: lines, how many commits touched it (`git log --oneline -- <doc> | wc -l`), and what
@@ -614,7 +614,7 @@ nothing to the value for the user, a way to run it for the operator, a setting o
 
 **The proposal.** The audit's findings; the target layout as a tree; a table of today's docs and where each goes;
 the steps in order, lowest risk and biggest churn reduction first: status and the rules, then architecture and
-decisions from the technical design, then dissolving built change specs, then
+decisions from the technical design, then dissolving built specs, then
 merging docs of one kind, then the README thinned to its shape, with what it held for users and operators moved
 into their guides and what each reader was missing written, then product last, cut to its bar, with ux.md and
 decisions.md read against theirs; and the calls only the owner can make: merge or keep, delete or archive, what lives

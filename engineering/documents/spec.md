@@ -1,16 +1,20 @@
-# Change spec
+# Spec
 
-What a change spec is, its shape, how it is agreed, where it lives and how it ends. Read it when writing or reviewing
-one, along with the [rules for the text](README.md#rules-for-the-text). How to cut the pieces is in
+What a spec is, its shape, how it is agreed, where it lives and how it ends. Read it when writing or reviewing one,
+along with the [rules for the text](README.md#rules-for-the-text). How to cut the pieces is in
 [pieces.md](../pieces.md).
 
-- **It decides** how a change that takes several pull requests is built: the small technical design the pieces
-  share, and the pieces in order.
-- **It leaves out** what the product should do, which is settled before it, and how each piece is written inside,
-  which is that piece's [implementation spec](implementation-spec.md).
+- **It decides** how a change is built, at the level its owner reviews: the small technical design of the change, the
+  behaviour that matters, the decisions, and the pieces, each one pull request.
+- **It leaves out** what the product should do, which is settled before it, and what the implementer needs to build
+  a piece: the files, every edge case, the tests and the checks. Those are the piece's
+  [implementation instructions](implementation-instructions.md).
 - **Its reader** is the owner, who decides in one read whether to go ahead, and then the session that builds each
   piece, which has seen none of the conversation.
 - **It takes as given** its agreed [brief](brief.md) and the product's docs.
+
+A change of one pull request has a spec of one piece, and it is short: often the Design and the Decisions are all it
+needs. A change of several has the pieces in order.
 
 ## The shape
 
@@ -19,8 +23,8 @@ Leave out a section that has nothing in it.
 ```markdown
 # <What is built, as a phrase>
 
-<Two or three sentences: what this builds, and in how many pieces. The why, the scope and the approach are in
-[the brief](<name>-brief.md).>
+<Two or three sentences: what this builds, and in how many pieces when there are several. The why, the scope and the
+approach are in [the brief](<name>-brief.md).>
 
 ## Design
 
@@ -59,15 +63,22 @@ pieces be one, is there a piece the request doesn't need.
 ## How it is agreed
 
 1. **The brief first,** as [brief.md](brief.md) says.
-2. **Then the whole spec, before anything is built.** The decisions that are the owner's are asked with it, the option
-   the spec assumes first.
-3. **Later changes.** A change inside a piece that hasn't started is made and said in a line. A change to the design,
+2. **A spec of several pieces is approved whole, before anything is built.** The decisions that are the owner's are
+   asked with it, the option the spec assumes first.
+3. **A spec of one piece is shown, and the work goes on.** The brief was agreed, so the owner is given the spec's path
+   and a few lines on it, and asked only the decisions that are theirs. They can stop it there, and review it whenever
+   they ask.
+4. **Later changes.** A change inside a piece that hasn't started is made and said in a line. A change to the design,
    to what a piece delivers, or to the number or order of the pieces is the owner's: show what changes and why, and
    wait.
 
 ## Where it lives
 
-Where the next session will find it, since the next piece is usually built by one that has seen none of this.
+A spec of one piece is a file outside the repository, beside its brief, and isn't kept: once the change is merged,
+the code, its tests and the pull request's description say what lasts.
+
+A spec of several pieces goes where the next session will find it, since the next piece is usually built by one that
+has seen none of this.
 
 1. **Work tracked in the repository's own files:** the spec is the track's doc, `docs/dev/work/<track>.md`
    ([docs.md](../docs.md#worktrackmd)), with its brief beside it. Pieces is the track's Progress list, a box per

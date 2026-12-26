@@ -1,13 +1,14 @@
-# Solution plan
+# Plan
 
-What a solution plan is, how its work is sorted and ordered, its shape, how it is agreed and where it lives. Read it
+What a plan is, how its work is sorted and ordered, its shape, how it is agreed and where it lives. Read it
 when writing or reviewing one, along with the [rules for the text](README.md#rules-for-the-text).
 
 - **It decides** how something understood gets done when it takes several steps across code, setup and operations,
   such as a migration, an adoption or a rollout: what changes, what is set up, what is run, in what order, and how
   each step is checked and undone.
-- **It leaves out** what to build and for whom, which is a [design](design.md), and how each code change is written,
-  which is its [implementation spec](implementation-spec.md).
+- **It leaves out** what to build and for whom, which is a [design](design.md), and how each code change is written
+  inside, which is its [implementation instructions](implementation-instructions.md). Its code changes are pieces,
+  as in a [spec](spec.md): a plan is a spec plus what happens outside the code.
 - **Its reader** is the person who has to do it, and could start the first step today.
 - **It takes as given** its agreed [brief](brief.md).
 
@@ -16,7 +17,9 @@ when writing or reviewing one, along with the [rules for the text](README.md#rul
 Sort what closes the gap into three kinds:
 
 - **Changes:** edits to code, config, build or pipeline definitions, by
-  repository. Each sized to about one pull request.
+  repository. Each is a piece, one pull request that ships alone, cut as
+  [pieces.md](../pieces.md) says. Where several of them share a shape worth
+  agreeing, the plan has a Design section for it, as a spec does.
 - **Setup:** things that have to exist outside the code before a step can
   run: access, accounts, resources, quotas, secrets, registrations,
   approvals. Each with who can do it and how long it takes, where known.
@@ -58,9 +61,13 @@ why, the scope and the approach are in [the brief](<name>-brief.md).>
 <The aspects that change, each as today → target. A table when there are
 more than three. One line on what stays as it is.>
 
+## Design
+
+<Only when the code changes share a shape worth agreeing: as in a spec.>
+
 ## What changes in the code
 
-<By repository: each change, a line or two, sized as a pull request.>
+<By repository: each piece, a line or two, with what a user and a caller see once it ships alone.>
 
 ## What has to be set up
 

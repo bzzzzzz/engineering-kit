@@ -12,13 +12,13 @@ the skills that apply it, and a rule that tells every session to consult it.
 
   | Skill | What it does |
   | --- | --- |
-  | `design` | Works out a product or a feature area before building it: a brief agreed first, then one step at a time |
+  | `design` | Works out a product, a feature area or the shape of a system before building it: a brief agreed first, then one step at a time |
   | `design-one-shot` | Agrees a brief, then drafts the rest of a small project's design in one go and shapes it by the owner's remarks |
   | `design-brief` | Writes a brief to agree on before designing: what, why, the scope, the approach, the assumptions and risks |
   | `collaborator` | Looks at a design with a fresh view through the eyes of the people it touches (users, operators, managers, stakeholders), shows where the owner's framing steered it, steps back to a simpler shape, and splits what steers the solution now from what can wait |
   | `plan-solution` | Plans a migration, an adoption or a rollout that takes several steps, from an agreed brief |
-  | `build-in-pieces` | Builds a change that is too big for one pull request, piece by piece, from an agreed brief and a change spec |
-  | `implement` | Runs one implementation loop: brief, spec, build, review, pull request |
+  | `build-in-pieces` | Builds a change that is too big for one pull request, piece by piece, from an agreed brief and a spec |
+  | `implement` | Runs one implementation loop: brief, spec, instructions for the implementer, build, review, pull request |
   | `review-pr` | Reviews or explains a GitHub pull request |
   | `consilium` | Reviews anything with three reviewers on different models, ranks the findings by impact and cost to change later, and acts only on what you pick |
   | `split-pr` | Rebuilds a change that is too big to review as a set of small pull requests |
