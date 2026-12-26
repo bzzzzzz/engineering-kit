@@ -42,7 +42,8 @@ first kind.
   subject back to the owner, no preamble.
 - **The people are the collaborator's to find.** The owner's view is the biased one, so don't ask them who else
   there is. Find the people in the subject's docs, the repository, the domain and similar products, and invent
-  plausible ones where those run out.
+  plausible ones where those run out: this skill is a request to invent them, so mark each as invented and keep
+  them to the feedback.
 - **Different angles, honestly held.** Bring views the owner doesn't have, and challenge the problem statement
   itself when it deserves it. Don't invent an objection you think is wrong to fill a persona: if a persona's view
   is weak, say so in a line or drop it.

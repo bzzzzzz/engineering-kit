@@ -31,8 +31,9 @@ one produces, the rules for staying at a step's level and the review rules. What
 `${CLAUDE_PLUGIN_ROOT}/engineering/documents/`: its README has the rules for the text, `brief.md` the brief, and
 `design.md` the design's shape, how it scales, where it lives and what makes it ready for its readers. This skill is
 the procedure. Read product.md and those three in full before anything else, every time; don't work from memory of
-them. Keep the user posted with one short line at each move: scale chosen, brief drafted, brief agreed, step N
-drafted, review found X, stopped for your review.
+them. Read `${CLAUDE_PLUGIN_ROOT}/engineering/discretion.md` too: what you decide on your own, what you call out, what
+you ask first, and how to ask. Keep the user posted with one short line at each move: scale chosen, brief drafted,
+brief agreed, step N drafted, review found X, stopped for your review.
 
 ## Rules
 

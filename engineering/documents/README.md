@@ -59,11 +59,13 @@ They bind every document, the brief included.
    explained here at its first use, and a departure from one says what the other does. "As the levels above define"
    and "see the other design for" are rewritten.
 5. **Every cause, goal and number has a source:** the owner, the repository or a doc the text links. One that has none
-   is asked for, not written, however likely it seems.
+   is asked for, not written, however likely it seems. What the author may assume, must call out or must ask is in
+   [discretion.md](../discretion.md).
 6. **No bookkeeping in a finished document.** No status line, no reviewer findings, no tracker keys, and no word that
    only the method uses. A design being worked out says which steps are agreed until it's finished.
-7. **A question is asked, not filed.** A call that is the owner's goes to them in the conversation. One left open is
-   written as the default taken now, with what would reopen it. Only a plan lists open questions, each with
+7. **A question is asked, not filed.** A call that is the owner's goes to them in the conversation, with its scene
+   set, as [discretion.md](../discretion.md#asking) says. One left open is written as the default taken now, with
+   what would reopen it. Only a plan lists open questions, each with
    the step that answers it.
 8. **Examples.** A rule or format that two readers could read differently gets a short worked example, chosen so the
    readings give different results: distinct names for distinct things, and the plural case where there can be more

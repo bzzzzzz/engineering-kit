@@ -19,5 +19,8 @@ index and the files that apply.
   `docs/dev/`) is the default for one that has none. What a reader needs and can't find is a finding all the
   same: when reviewing code or writing docs, name what is missing for the user, the operator or the developer,
   and propose adding it where that repository keeps such docs.
+- What the request doesn't settle is handled by `discretion.md` there: look in the sources before assuming or
+  asking, invent nothing, call out an assumption by what it costs if wrong and what it adds, and ask first when
+  that is a lot or when you don't know.
 - Where the repository's doc and the base disagree by accident, say so and fix whichever is wrong.
 - When a project teaches a rule worth keeping everywhere, propose adding it to the base.

@@ -33,6 +33,8 @@ where each lives are in `${CLAUDE_PLUGIN_ROOT}/engineering/documents/`
 (`brief.md`, `spec.md` and the rules for the text in its README), and
 how to cut the pieces is in `${CLAUDE_PLUGIN_ROOT}/engineering/pieces.md`.
 Read them in full before writing either.
+Read `${CLAUDE_PLUGIN_ROOT}/engineering/discretion.md` too: it says what you decide
+on your own, what you call out, and what you ask first, and how to ask.
 
 This skill never does it all in one turn. A turn ends wherever the owner's
 answer is needed: the brief waits for a yes, the spec waits for approval, a piece waits for review, a

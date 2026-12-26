@@ -1,7 +1,8 @@
 # Brief
 
 What a brief holds, how it differs by the document it opens, how it is agreed, and where it lives. Read it before
-writing any document that comes before code, along with the [rules for the text](README.md#rules-for-the-text).
+writing any document that comes before code, along with the [rules for the text](README.md#rules-for-the-text) and
+[discretion.md](../discretion.md), which says what its author may assume, must call out and must ask.
 
 - **It sets the stage:** the background and everything around the work that bears on it, so the reader starts where
   the author is.
@@ -62,7 +63,8 @@ assumptions, this approach.
 
 1. **The owner reads the text and says yes to it.** Answering the questions that came with it isn't a yes, and neither
    is silence. Put the answers in, say what changed, and ask again.
-2. **What to look for is said with it:** the calls you made, the assumptions you're least sure of, and the scope lines
+2. **What to look for is said with it,** as [discretion.md](../discretion.md) sorts it: the questions that had to be
+   asked, then the calls you made and the assumptions behind them, most consequential first, and the scope lines
    someone could read differently. Numbered, each with your recommendation, so the owner can answer by number.
 3. **Then the document is started,** and not before.
 4. **Agreed once is enough.** A brief agreed earlier is taken as given. So is a piece of an agreed design or spec: its

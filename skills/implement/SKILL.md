@@ -83,7 +83,8 @@ you are at.
 Before anything else is written, agree what is being built. Most of what goes wrong in a
 change goes wrong here, and it is the cheapest place to fix it.
 
-Read `${CLAUDE_PLUGIN_ROOT}/engineering/documents/brief.md` and write the
+Read `${CLAUDE_PLUGIN_ROOT}/engineering/documents/brief.md` and
+`${CLAUDE_PLUGIN_ROOT}/engineering/discretion.md`, and write the
 brief for this change in its shape: what it does and why, what is in and
 out of scope, the approach in a few sentences, what you assume, the risks
 for the owner to accept, and what the owner can check when it's done. A few
@@ -200,7 +201,9 @@ the brief didn't settle. Ask the user about the ones where a
 reasonable person who knows the codebase could pick another option and the
 user would care: where a control lives, what happens on an edge case, what is
 left out, any limit the request didn't ask for that the instructions still keep.
-Don't ask what the request, the code, the docs or a sensible default settles.
+Which those are, and how to ask, is in
+`${CLAUDE_PLUGIN_ROOT}/engineering/discretion.md`: don't ask what the
+request, the code, the docs or a sensible default settles.
 Ask everything in one AskUserQuestion, your recommended option first, and put
 the answers into the document each belongs to.
 

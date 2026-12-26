@@ -30,7 +30,8 @@ could start the first step today.
 What a brief and a plan are, their shapes and how each is agreed
 are in `${CLAUDE_PLUGIN_ROOT}/engineering/documents/` (`brief.md`,
 `plan.md` and the rules for the text in its README). Read them in
-full before writing either.
+full before writing either. Read `${CLAUDE_PLUGIN_ROOT}/engineering/discretion.md` too: it says what you decide
+on your own, what you call out, and what you ask first, and how to ask.
 
 If the request is really about what to build and for whom, say so and
 suggest `/design`. If it fits one pull request, suggest `/implement`. Stop
@@ -41,13 +42,13 @@ in both cases.
 - **Read-only.** Change no code, config or system. File no ticket, request no
   access, message nobody. A throwaway experiment to settle a fact lives in
   the scratchpad directory, and only its answer goes into the plan.
-- **Facts have sources.** Every statement about how something works today or
-  what the target requires comes from something you read: a file, a doc, a
-  command's output, a change someone else made. Name it. What you couldn't
-  confirm is written as an assumption or an open question, never as a fact.
-- **Don't invent the organisation.** A process, an owner, a tool or a lead
-  time appears in the plan only if you found it. Otherwise the plan says
-  what has to be found out and who is likely to know.
+- **Facts have sources, and nothing is invented,** as
+  `${CLAUDE_PLUGIN_ROOT}/engineering/discretion.md` says. Every statement about
+  how something works today or what the target requires comes from something
+  you read: a file, a doc, a command's output, a change someone else made.
+  Name it. A process, an owner, a tool or a lead time appears in the plan
+  only if you found it. Otherwise the plan says what has to be found out
+  and who is likely to know.
 - **Only what the goal needs.** No clean-ups, upgrades or redesigns that
   happen to be nearby. One worth doing is a line under Out of scope.
 - **Keep internal details inside.** Search internal sources with the tools

@@ -28,8 +28,9 @@ remarks.
 Read `${CLAUDE_PLUGIN_ROOT}/engineering/design/product.md` and every file of
 `${CLAUDE_PLUGIN_ROOT}/engineering/documents/` that applies (its README, `brief.md`, `design.md`) in full before
 anything else, every time. product.md holds the steps and their levels, which still bind every section; the documents
-hold what the brief and the design are, their shapes and the rules for their text. Keep the user posted with one short
-line at each move.
+hold what the brief and the design are, their shapes and the rules for their text. Read
+`${CLAUDE_PLUGIN_ROOT}/engineering/discretion.md` too: what you decide on your own, what you call out, what you ask
+first, and how to ask. Keep the user posted with one short line at each move.
 
 ## Rules
 
