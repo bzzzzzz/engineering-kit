@@ -3,7 +3,7 @@
 How to work out a product, a feature area or a new surface before building it: seven steps, each deciding one level,
 with a review by the owner between them. Read it when starting a product, designing a feature bigger than one pull
 request, or adding a client. Where the results live is in [docs.md](../docs.md), how the doc is written up for a
-reader who wasn't there is in [write-up.md](write-up.md), and how each kind of surface should behave is in
+reader who wasn't there is in [documents/design.md](../documents/design.md), and how each kind of surface should behave is in
 [ux.md](ux.md), [cli.md](cli.md) and [api.md](api.md).
 
 ## Why in steps
@@ -256,7 +256,7 @@ For whoever writes a step and whoever reviews it, human or agent. A reviewer's b
 3. **Agreed levels are given.** Reopening one needs a contradiction shown from the text, raised once as a question
    for the owner. No redesign in passing.
 4. **Only stated constraints exist.** The design opens by stating its constraints, from the owner and from what the
-   repository shows: as facts in a prose opening in the shape of [write-up.md](write-up.md), or as a Constraints list.
+   repository shows: as facts in a prose opening in the shape of [documents/design.md](../documents/design.md), or as a Constraints list.
    Nothing else is a constraint: no imagined organisation, legacy system, migration, compliance regime, scale, process,
    or misuse by the owner or the tools they run. What is real is stated, though: when the owner, the repository or a doc
    above names a system this one replaces, its users, or a size, it is stated, in the opening's Background or under the
@@ -296,87 +296,3 @@ Three thoughts at the Behaviours level, for a ranked list with loose due dates:
      above names the harm it prevents.
 4. **At most seven findings, ranked.** "Nothing" is a valid report.
 5. **At most three parked lines,** one line each, for lower-level risks worth remembering.
-
-## Scaling it
-
-1. **A product** takes all seven steps.
-2. **A subproject or a subsystem, designed in full,** takes all seven too. The product's docs are the levels above
-   and are given, and Value is stated against the product's pitch.
-3. **A feature area or a large work item,** in a product or in one subproject: Value is one line against the pitch
-   and the question or action it serves; the golden path is the feature's own; the docs of its level and above
-   are given. Parts covers only the parts and contracts it adds or changes.
-4. **A new surface** for an existing product, such as its first command-line client: steps 1 to 4 are mostly the
-   product's own and are cited, not rewritten. Step 5 is the work, following the file for that kind of surface,
-   and Parts covers only the parts and contracts the surface adds.
-5. **A short design,** when what it should be is still open but the answer is small: all seven steps in one doc,
-   drafted in one pass and reviewed once. It fits when all of this holds; otherwise, and when in doubt, the
-   steps are reviewed one by one.
-   - It can be said short without losing a detail that matters. This is a judgement, not a page count: would the
-     owner, reading the whole of it once, have what they need to decide every level? A design that only gets
-     short by leaving out a rule, a state or a flow someone will have to guess later is not short.
-   - It is a part of an existing product, and the levels above it are written down and stay as they are.
-   - It adds no actor or role, no part or contract between parts, at most a concept or two, and no choice that
-     would pass the bar for a decision entry.
-   - The owner's calls are few, about three, and none of them changes the answer to another.
-
-   The sections keep their order and their levels, each taking the ones above it as given, and each is as long as it has
-   something to say: Value in a line, the path, only the flows that change and their expectations, the rules with three
-   to five scenarios, only the screens or commands touched, Parts in a line citing the parts it touches, then the
-   pieces. Expectations are given only where the
-   change moves one or adds one. If the draft outgrows the conditions, stop at the section where it did, have the
-   sections above it reviewed, and go on step by step from there.
-6. **A scoped project,** when the owner has already said what it's for and what's in and out, and wants the whole
-   design at once: a project, or a slice of a larger design whose docs are written down, with a stage 1 of about ten
-   pieces or fewer. It may add parts, contracts and actors. It is drafted in one pass in the shape of
-   [write-up.md](write-up.md), with the owner's few shaping calls asked first, then shaped by the owner's remarks. If
-   what it's for turns out to be open, or stage 1 outgrows about ten pieces, stop and go step by step.
-7. **Nothing to design,** when what it should do is settled and only how to build it is open: no design.
-
-A design is one of five documents written before code, and which one fits depends on what is still open:
-
-| What is open | Size | What is written | Reviewed |
-| --- | --- | --- | --- |
-| What it should be | Each level needs its own review | A design: the seven steps | Step by step |
-| What it should be | Short without losing what matters | A short design: the seven steps in one doc | Once |
-| What it should be, within a scope the owner set | A project, stage 1 of about ten pieces | A scoped design: the whole doc in one pass | Once, then by the owner's remarks |
-| How to build it | Several pull requests | A spec of the change and its pieces: a small technical design, then the order | Once |
-| How to build it | One pull request | An implementation spec: the behaviour, the edge cases, the tests | Only its open calls |
-
-The first three decide what the product does, and live in `work/` until built. The last two take that as given:
-they decide how the code changes. A spec of pieces is kept where the work is tracked until the last piece is in,
-and an implementation spec isn't kept at all.
-
-## Where it lives
-
-1. **While the design is in progress,** one doc in `docs/dev/work/`, the track's doc, with a line in the tracker: its
-   opening with the constraints, which step was last agreed, a section per step, and the Parked list. A fresh session
-   reads it and continues at the next step.
-2. **Once the stages are agreed,** what is permanent moves by [docs.md](../docs.md)'s layout, and only what passes its
-   bars: the pitch, the core commitments and the core expectations to product.md; the users, the job of each
-   interface, the core flows and what holds across interfaces to ux.md; the concepts and rules and the parts with
-   their contracts to architecture.md; the few choices that are costly to reverse to decisions.md. For a feature, only
-   the core commitments and expectations move now; the rest stays in the track's doc until it's built.
-3. **The stages become the track's progress:** stage 1's pieces as its Progress list, stage 2 as the line under
-   it. The tracker's line says which stage the track is at.
-4. **The design becomes the track's design doc,** `work/<track>-design.md`, beside a short track's doc that holds
-   what it is and the Progress list ([docs.md](../docs.md#worktrackmd)). It keeps the working material: the
-   commitments that aren't core, the choices, the inventory with its ratings, the wireframes, the scenarios, the
-   Parked list and Ideas. Each core commitment and expectation that moved keeps its number and a one-line title
-   beside the pointer to product.md, so the design still reads, and never a full copy, which would drift. Both
-   files dissolve when the last piece is built, like any doc there. A design short
-   enough to read under its progress stays in the track's doc.
-5. **Everything above happens at the level the design is about**
-   ([docs.md](../docs.md#more-than-one-subproject)). A design of the product as a whole uses the root `docs/dev/`.
-   A design of one subproject, or of a feature inside it, uses `docs/<subproject>/dev/`: its `work/` while in
-   progress, its own product.md, ux.md, architecture.md and decisions.md afterwards, each created only when the
-   subproject has something of its own to put there, and what every subproject shares goes to the root docs. A
-   subsystem that is a component of one product has no folders of its own: its design ends as an area in
-   product.md, sections of architecture.md and what passes ux.md's bar. Work that crosses subprojects lives at
-   the root.
-6. **In a repository that tracks its work outside the repository**
-   ([docs.md](../docs.md#work-tracked-outside-the-repository)), the design itself gets no item: it is interactive
-   work with the owner, and the doc, one file in `docs/dev/work/`, says which step was last agreed. Once the
-   stages are agreed, stage 1's pieces may become items, each with what done means and the piece it waits for,
-   and so may stage 2 and each Idea, but only the ones the owner confirms when asked. The doc keeps the design
-   without them. It never names an item or says where the plans are: it has to read the same for someone who
-   can't open the tracker.

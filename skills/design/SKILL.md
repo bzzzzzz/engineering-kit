@@ -28,8 +28,8 @@ $ARGUMENTS
 The method lives in the base: `${CLAUDE_PLUGIN_ROOT}/engineering/design/product.md` holds the seven steps, what each one
 produces, the rules for staying at a step's level, the review rules, how it scales and where the results live.
 This skill is the procedure. Read product.md in full before anything else, every time; don't work from memory of
-it. Read `${CLAUDE_PLUGIN_ROOT}/engineering/design/write-up.md` and `${CLAUDE_PLUGIN_ROOT}/skills/design-brief/SKILL.md`
-too: the design opens with a brief in write-up.md's shape, and step 1 is written the way `/design-brief` writes one.
+it. Read `${CLAUDE_PLUGIN_ROOT}/engineering/documents/design.md` and `${CLAUDE_PLUGIN_ROOT}/skills/design-brief/SKILL.md`
+too: the design opens with a brief in design.md's shape, and step 1 is written the way `/design-brief` writes one.
 Keep the user posted with one short line at each move: scale chosen, brief drafted, step N drafted, review found X,
 stopped for your review.
 
@@ -41,7 +41,7 @@ stopped for your review.
   the next step only when the owner says to go on ("next", "continue", "go on"). The one exception is a short
   design, chosen at Start by product.md's conditions and said out loud: after its brief is agreed, its six
   remaining sections are one draft and one review.
-- **The brief comes first.** Step 1 is the brief: write-up.md's opening, sections 1 to 8, which holds everything
+- **The brief comes first.** Step 1 is the brief: design.md's opening, sections 1 to 8, which holds everything
   product.md's Value asks for. It is drafted and agreed on its own before the golden path is started,
   because the why, the problem and the scope are what steer every step after it. Skip it only when the owner says
   so, or take an agreed brief that already exists (one `/design-brief` wrote) as given; see "Without a brief".
@@ -96,7 +96,7 @@ stopped for your review.
 3. **Continue or start.** If the argument says `continue`, or a doc in any `work/` folder of the docs has an "Agreed
    so far" line and sections left, enter its worktree or branch, read it, say which step is next, and go to section 2
    of this skill if the brief isn't agreed yet, or to section 3 if it is.
-4. **Scale and place,** by product.md's "Scaling it" and "Where it lives", and docs.md's "More than one
+4. **Scale and place,** by design.md's "Scaling it" and "Where it lives", and docs.md's "More than one
    subproject". Two questions, answered before anything is written, and said in one line each:
    - **How much is being designed:** the whole of something (a product, or a subproject of one), a part of it (a
      feature area, a large work item, a new surface), or a part small enough for a short design. Say which steps
@@ -197,9 +197,9 @@ lists and Value.
 Step 1, written as `/design-brief` writes one, with these differences: it is the opening of the design doc on the
 design branch, it is committed there, and it is agreed before the golden path starts.
 
-1. **Draft** write-up.md's sections 1 to 8 in the skeleton's places, in prose and in its order, under its rules for
+1. **Draft** design.md's sections 1 to 8 in the skeleton's places, in prose and in its order, under its rules for
    the text: it reads on its own; no team named as owning the work; every cause, goal and number has a source. The
-   brief carries all of product.md's Value, where write-up.md's table puts it: who it's for and the problem in the
+   brief carries all of product.md's Value, where design.md's table puts it: who it's for and the problem in the
    intro, Background and The problem; what it gives, what it isn't and how we'll know it worked in What it gives;
    the shape of the offering and the accepted risks in The goal and the scope. A section with nothing to say is
    left out. Add an extra section after Concepts only for what must be agreed now, opening with why, as a fact
@@ -208,7 +208,7 @@ design branch, it is committed there, and it is agreed before the golden path st
 2. **Check your own draft** against "Staying at the level": nothing from the golden path down (no commitments,
    behaviours, parts or stages; those go to Parked), and every part of Value is there: the measures with today's
    number or when the baseline is taken, and the accepted risks, are the ones most often dropped. Then read it
-   front to back as someone who wasn't in the conversation, as write-up.md says.
+   front to back as someone who wasn't in the conversation, as design.md says.
 3. **Review** only when the owner asks: `/consilium` on the brief, as `/design-brief` says.
 4. **Commit** the doc on the branch, staging it by path ("Design: brief").
 5. **Hand off and iterate** as the loop's points 5 to 7 do: the brief's path, the calls you made and the ones that
@@ -316,7 +316,7 @@ remembering, it becomes a Parked line.
 
 After the owner agrees step 7, or a short design as a whole:
 
-1. **Place what is permanent,** in the docs Start's table named, by product.md's "Where it lives" and docs.md's
+1. **Place what is permanent,** in the docs Start's table named, by design.md's "Where it lives" and docs.md's
    shapes and bars. Apply the bars yourself, and when in doubt leave it in the track's doc.
    - **A product:** the pitch, the core commitments and the core expectations into product.md; the users, the job
      of each interface, the core flows and what holds across interfaces into ux.md, never the wireframes or a
@@ -355,7 +355,7 @@ After the owner agrees step 7, or a short design as a whole:
    as unticked boxes, each with what done means, stage 2 as the lines under it, and one line linking to the
    design. Give the design doc its own row in the index, and set the track's line in the tracker to "Stage 1,
    piece 1 next". A design under about three hundred lines stays in the track's doc, under its Progress.
-4. **Write it up for its readers,** by `${CLAUDE_PLUGIN_ROOT}/engineering/design/write-up.md`. The brief is already
+4. **Write it up for its readers,** by `${CLAUDE_PLUGIN_ROOT}/engineering/documents/design.md`. The brief is already
    the opening: check it against what the later steps decided, so its terms, measures, risks, scope and
    dependencies still hold. Each Open for now line is restated as the default taken now with what would reopen it,
    and the rest reads on its own, with no team named as doing or owning the work. A design without a brief gets its

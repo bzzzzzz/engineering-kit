@@ -5,7 +5,7 @@ description: >-
   agree on with partners before designing: "write a brief for this", "a
   one-pager to align with the other team", "pre-design for X", "the why and
   the what before we design it". Writes only what comes before the golden
-  path, in the final one-read shape of engineering/design/write-up.md: the
+  path, in the final one-read shape of engineering/documents/design.md: the
   intro, background, the problem, the goal and the scope, why now, what it
   gives, how it's built and the concepts, plus a section only for what the
   partners must agree on at the same stage, such as a key workflow, an idea
@@ -25,7 +25,7 @@ in and out, and roughly how it will be built. A brief is that agreement in writi
 final shape, short enough to read in one sitting, and nothing after it that doesn't need the same agreement. Once
 agreed, it becomes the opening of the design doc, and the design starts at the golden path.
 
-Read `${CLAUDE_PLUGIN_ROOT}/engineering/design/write-up.md` in full first, every time: its sections 1 to 8 are the
+Read `${CLAUDE_PLUGIN_ROOT}/engineering/documents/design.md` in full first, every time: its sections 1 to 8 are the
 brief's shape, and its rules for the text bind the brief. Read `${CLAUDE_PLUGIN_ROOT}/engineering/design/product.md`'s
 step 1, Value, and "Staying at the level" for what the brief decides and what it leaves to the design. Keep the user
 posted with one short line at each move.
@@ -43,7 +43,7 @@ Say which in one line. If it is another skill's, name it and stop.
 
 ## Rules
 
-- **Only what comes before the golden path,** write-up.md's sections 1 to 8, in its order. No golden path,
+- **Only what comes before the golden path,** design.md's sections 1 to 8, in its order. No golden path,
   commitments, behaviours, parts or stages: those are the design's, and writing them now asks partners to agree on
   what no one has worked out yet.
 - **An extra section earns its place by needing agreement now.** A workflow the partners depend on, an idea that
@@ -54,7 +54,7 @@ Say which in one line. If it is another skill's, name it and stop.
   Anything that can wait for the design waits.
 - **Short.** About one to three pages. A section that grows past what a partner needs to agree is cut back, and the
   rest goes to the design.
-- **write-up.md's rules bind from the first line.** It reads on its own; no status, no open questions, no team named
+- **design.md's rules bind from the first line.** It reads on its own; no status, no open questions, no team named
   as owning the work; every cause, goal and number has a source.
 - **The owner's words are the goals and the scope.** Write them down as said, in a scratch file outside the
   repository, before anything else. A cause, a goal or a number no source gives is asked for, not written.
@@ -80,15 +80,15 @@ Always settle, unless the request or the repository already does:
 2. **The extra sections, if any:** each with why it needs agreement now.
 3. The scope's edges: what's in, what waits for a later stage, what's never in.
 4. **The accepted risks:** the dangers the approach takes on purpose, each with your reading of why it's worth
-   taking, for the owner to accept or reject. They go in The goal and the scope, as write-up.md says.
+   taking, for the owner to accept or reject. They go in The goal and the scope, as design.md says.
 
 ## 3. Write
 
-1. **Sections 1 to 8** of write-up.md's shape, in prose and in its order. Explain each term at its first use. A
+1. **Sections 1 to 8** of design.md's shape, in prose and in its order. Explain each term at its first use. A
    section with nothing to say is left out.
 2. **The extra sections** agreed in step 2, after Concepts, each opening with why it's here.
-3. **Examples** where two readers could read a rule differently, as write-up.md's rule 7 says.
-4. **The read before it's done,** as write-up.md says: front to back as a partner who wasn't in the conversation,
+3. **Examples** where two readers could read a rule differently, as design.md's rule 7 says.
+4. **The read before it's done,** as design.md says: front to back as a partner who wasn't in the conversation,
    then the links and the width.
 
 ## 4. Hand off and iterate
@@ -97,6 +97,6 @@ Always settle, unless the request or the repository already does:
    any source still missing for a cause, goal or number. Then stop for the owner's review.
 2. **Each remark** is applied through the whole brief: a changed term or number is carried everywhere it appears. A
    remark that is a question gets an answer with the text you'd write, applied only when the owner says yes.
-3. **Review, when asked:** `/consilium` on the brief, giving the reviewers write-up.md and the docs it builds on, and
+3. **Review, when asked:** `/consilium` on the brief, giving the reviewers design.md and the docs it builds on, and
    asking also for any sentence that doesn't read on its own and any section that could wait for the design. Bring
    the merged list to the owner with your view on each, and apply only what they pick.

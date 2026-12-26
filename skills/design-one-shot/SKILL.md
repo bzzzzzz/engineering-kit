@@ -7,7 +7,7 @@ description: >-
   the first slice of X". The owner gives the goals and the scope up front;
   this researches what exists today, asks the few calls that change the
   shape, drafts the whole doc in the one-read shape
-  (engineering/design/write-up.md), then iterates on the owner's remarks one
+  (engineering/documents/design.md), then iterates on the owner's remarks one
   commit at a time. Not for a product or a subproject in full, or anything
   whose value is still open: that is /design, step by step. An agreed
   brief from /design-brief is taken as the doc's opening.
@@ -23,15 +23,15 @@ Some designs are small enough to draft whole: a project with one team behind it,
 an owner in the session who knows what they want and why. Going step by step costs them a review per level for
 answers they already have. This skill drafts the whole doc at once and lets the owner shape it by remarks.
 
-Read `${CLAUDE_PLUGIN_ROOT}/engineering/design/product.md` and `${CLAUDE_PLUGIN_ROOT}/engineering/design/write-up.md`
+Read `${CLAUDE_PLUGIN_ROOT}/engineering/design/product.md` and `${CLAUDE_PLUGIN_ROOT}/engineering/documents/design.md`
 in full before anything else, every time. product.md holds the steps and their levels, which still bind every
-section; write-up.md holds the shape the doc is written in. Keep the user posted with one short line at each move.
+section; design.md holds the shape the doc is written in. Keep the user posted with one short line at each move.
 
 ## Rules
 
 - **The owner's words are the goals and the scope.** Write them down as said, in the session's files or a scratch
   file outside the repository, before anything else. A cause, a number or a goal that the owner didn't state and no
-  source shows is asked for, not written, as write-up.md's rules for the text say.
+  source shows is asked for, not written, as design.md's rules for the text say.
 - **Calls go to the owner, in the conversation.** Ask in plain text, numbered, each with your recommendation first.
   Never put a question in a tracker or the doc. When a form is used, the whole question goes in the form's message:
   text written before it may not be shown.
@@ -44,7 +44,7 @@ section; write-up.md holds the shape the doc is written in. Keep the user posted
 
 ## 1. Is it this size
 
-It fits when it is a scoped project, as product.md's "Scaling it", point 6, says: the owner has said what it's for
+It fits when it is a scoped project, as design.md's "Scaling it", point 6, says: the owner has said what it's for
 and what's in and out, it is a project or a slice of a larger design whose docs are written down, and its stage 1
 comes to about ten pieces or fewer. Otherwise say which skill fits, and stop: `/design` for a product, a subproject in
 full or anything whose value is open; `/build-in-pieces` or `/implement` when only how to build it is open. If, while
@@ -72,7 +72,7 @@ From what you found, pick the calls whose answers change the doc's shape, about 
 larger design, what stays the same for users, what's in stage 1 or 2, where something lives. Say what you found in a
 few lines, then ask them as in the rules, and wait. The accepted risks are always among them: the dangers the
 approach takes on purpose, each with your reading of why it's worth taking, for the owner to accept or reject, as
-write-up.md's The goal and the scope says. Placement is one of them when the repository's docs don't settle it:
+design.md's The goal and the scope says. Placement is one of them when the repository's docs don't settle it:
 the doc goes in the `work/` folder of the level it belongs to, with a row in that level's index.
 
 ## 4. Draft
@@ -80,9 +80,9 @@ the doc goes in the `work/` folder of the level it belongs to, with a row in tha
 1. **Branch.** `git fetch origin`, then `git switch -c design-<name> origin/<default>` in the current working copy
    when it has no staged change and nothing uncommitted in the files the design writes; a worktree otherwise, or when
    the owner asks. Commits stage the design's files by path.
-2. **Write the whole doc** in write-up.md's shape, every section at its level, with what the owner answered applied.
+2. **Write the whole doc** in design.md's shape, every section at its level, with what the owner answered applied.
    Make the calls the owner didn't, and list them.
-3. **Read it as a stranger,** as write-up.md says, fix what doesn't stand alone, and check the links and the width.
+3. **Read it as a stranger,** as design.md says, fix what doesn't stand alone, and check the links and the width.
 4. **Commit** ("Design: <name>") and hand off: the path, a few lines on how each answer was applied, the calls you
    made with a number each so the owner can answer by number, and whether they want a review or to read it first.
 
@@ -97,13 +97,13 @@ references, the concepts, the stages and their dependency line.
 
 Run `/consilium` on the doc, with its level as a design, and give the reviewers, besides the doc and the designs and
 docs it builds on: the repository's rules for its docs, "Staying at the level" from product.md whole, and
-write-up.md. Ask for the four kinds of finding of product.md's "Reviewing a step", and a fifth: a sentence that
+design.md. Ask for the four kinds of finding of product.md's "Reviewing a step", and a fifth: a sentence that
 doesn't read on its own. Bring the merged list to the owner, numbered, with your view on each, and apply only what
 the owner picks.
 
 ## 7. Hand over, when asked
 
-- **Before the pull request,** read it once more as write-up.md's "The read before it's done" says: remarks move
+- **Before the pull request,** read it once more as design.md's "The read before it's done" says: remarks move
   sections and terms, and the doc has to read on its own again.
 - **Pull request:** merge the default branch, push, and open a draft pull request with the repository's template,
   every section filled. The description says what was designed, why, the main choices and the stages.

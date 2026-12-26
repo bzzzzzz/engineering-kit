@@ -62,7 +62,7 @@ first kind.
    discussion that led to it.
 2. **Start one fresh general-purpose subagent,** read-only, with a brief that holds: the subject and the docs it
    builds on or takes as given; for a design, `${CLAUDE_PLUGIN_ROOT}/engineering/design/product.md` and
-   `write-up.md` as the vocabulary (value, golden path, scope, levels); from `${CLAUDE_PLUGIN_ROOT}/engineering/review.md`,
+   `${CLAUDE_PLUGIN_ROOT}/engineering/documents/design.md` as the vocabulary (value, golden path, scope, levels); from `${CLAUDE_PLUGIN_ROOT}/engineering/review.md`,
    "Problem first or solution first" and "The right place and direction" in "The design of the solution", and "The
    framing" for a design; the
    Rules above; step 2 below as the shape to return. Nothing about what the owner thinks of it.

@@ -355,7 +355,7 @@ It is the core of the requirements, and it stays small enough to read in one sit
 2. **The budget.** An area holds about five to eight points. One that needs more is two areas, or it holds
    behaviour. Past the budget, a point is added by merging or cutting, not by appending.
 3. **From a design,** only the commitments marked as core move here
-   ([design/product.md](design/product.md#where-it-lives)).
+   ([documents/design.md](documents/design.md#where-it-lives)).
 4. **Not here.** A nice-to-have goes in the tracker's Ideas. A hedge ("probably", "to be
    decided") is a decision not yet made: make it, or keep the question in the track's doc.
 

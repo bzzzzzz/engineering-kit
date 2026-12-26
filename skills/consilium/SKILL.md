@@ -30,7 +30,8 @@ up the review, merge what comes back, and let the user decide what to act on.
    - code, a design or a plan: "What to look at" in
      `${CLAUDE_PLUGIN_ROOT}/engineering/review.md`: "The design of the solution" for code and designs, then that
      kind's own list (for a design, the caps of product.md's "Reviewing a step" don't
-     apply here); for a plan, also the per-step questions in `plan-solution` step 5;
+     apply here); for a plan, also "The work" in
+     `${CLAUDE_PLUGIN_ROOT}/engineering/documents/solution-plan.md`;
    - anything else: what a staff engineer would check on that kind of thing.
 4. **The yardstick** is the repository's principles doc (`docs/dev/engineering-principles.md`, or what its
    `CLAUDE.md` names), or the files of `${CLAUDE_PLUGIN_ROOT}/engineering/` that apply when it has none. It is what
