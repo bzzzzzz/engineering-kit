@@ -254,13 +254,11 @@ For whoever writes a step and whoever reviews it, human or agent. A reviewer's b
    in this level's terms. Otherwise it gets one line in the Parked list and no discussion.
 3. **Agreed levels are given.** Reopening one needs a contradiction shown from the text, raised once as a question
    for the owner. No redesign in passing.
-4. **Only stated constraints exist.** The brief states the constraints, from the owner and from what the repository
-   shows, as facts. Nothing else is a constraint: no imagined organisation, legacy system, migration, compliance
-   regime, scale, process, or misuse by the owner or the tools they run. What is real is stated, though: when the
-   owner, the repository or a doc above names a system this one replaces, its users, or a size, the brief says what
-   exists, who uses it, and what is kept, replaced or retired. A product being redesigned has its current docs
-   there, and where the design departs from them it says so. What may be assumed, and what is asked, is in
-   [discretion.md](../discretion.md).
+4. **Only stated constraints exist.** A constraint is what the brief states, from the owner and from what was
+   found, and nothing else: [discretion.md](../discretion.md#facts) says what counts as found and what is invented.
+   What is real is stated in full: for a system this one replaces, the brief says what exists, who uses it, and what
+   is kept, replaced or retired. A product being redesigned has its current docs there, and where the design
+   departs from them it says so.
 5. **Assumptions and dependencies are listed apart from constraints.** The brief holds the ones known at the start,
    and the design has a list that every step adds to as it meets one: most are found in Parts and Stages. An
    assumption could be wrong: it says how and when it will be checked. A dependency is work outside this design: it

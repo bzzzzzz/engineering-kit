@@ -112,7 +112,7 @@ the brief first, and is said as such.
 
 Run `/consilium` on the brief and the design, with their level as a design, and give the reviewers, besides them and
 the designs and docs they build on: the repository's rules for its docs, "Staying at the level" from product.md whole,
-and the rules for the text. Ask for the four kinds of finding of product.md's "Reviewing a step", and a fifth: a
+the rules for the text, and discretion.md. Ask for the four kinds of finding of product.md's "Reviewing a step", and a fifth: a
 sentence that doesn't read on its own. Bring the merged list to the owner, numbered, with your view on each, and apply
 only what the owner picks.
 

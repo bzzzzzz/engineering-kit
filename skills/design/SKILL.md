@@ -270,7 +270,7 @@ agreed on its own, as for any design, kept short: a few paragraphs against the p
 
 A fresh general-purpose subagent with `model: "opus"`, read-only. It gets the step's section, the agreed sections
 above it, the brief, the docs of the levels above with any doc that
-defines contracts between subsystems, and the rules. It does not get the conversation, your reasons, the Parked list or
+defines contracts between subsystems, and the rules, with discretion.md among them. It does not get the conversation, your reasons, the Parked list or
 the code.
 
 ```
@@ -280,8 +280,7 @@ Review step <N> (<name>) of the design in <path>, section "<heading>". Read only
 The brief (<the brief's path>) and the sections before "<heading>" are agreed. <For a
 subproject, a feature or a surface: and <the product.md, ux.md and architecture.md of the levels above, and the doc that
 defines the contracts between subsystems, if any> as they stand.> Take them as given, and report a statement here that
-contradicts one of them. Nothing else constrains this design: no organisation, legacy system, migration, compliance
-regime, scale or process that isn't written there.
+contradicts one of them. Nothing else constrains this design.
 
 ## The level
 This step decides: <the row's "Decides">. It does not decide: <the row's "Not here">.
@@ -292,6 +291,8 @@ This step decides: <the row's "Decides">. It does not decide: <the row's "Not he
 Read ${CLAUDE_PLUGIN_ROOT}/engineering/review.md and follow its Rules, "What to look at" for a design ("The design
 of the solution", then "A design"), and its
 Rating, within this step's level. The kinds of finding and the caps are the ones above.
+Read ${CLAUDE_PLUGIN_ROOT}/engineering/discretion.md, "Facts" and "Assumptions": a statement here that rests on
+something nobody found, such as a user, a system, a scale or a process, is a finding of the kind "unneeded".
 
 ## Report
 At most seven findings, highest priority first, each with: the priority, the statement quoted, the kind
