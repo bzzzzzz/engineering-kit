@@ -1,9 +1,9 @@
 # Designing a product
 
-How to work out a product, a feature area or a new surface before building it: six steps, each deciding one level,
+How to work out a product, a feature area or a new surface before building it: five steps, each deciding one level,
 with a review by the owner between them. Read it when starting a product, designing a feature bigger than one pull
-request, or adding a client. A technical design uses the same steps with some left out
-([documents/design.md](../documents/design.md#a-technical-design)). What the design doc looks like, how much of one to
+request, or adding a client. What the system is made of to do it is a technical design, worked out
+afterwards ([architecture.md](architecture.md)). What the design doc looks like, how much of one to
 write and where it lives is in [documents/design.md](../documents/design.md), and how each kind of surface should
 behave is in [ux.md](ux.md), [cli.md](cli.md) and [api.md](api.md). The order of the work is not part of a design:
 it is worked out afterwards, as [planning-work.md](../planning-work.md) says.
@@ -26,9 +26,8 @@ Each step decides one level, takes the levels above as given, and leaves the lev
 | 1. Value, as the brief | Who it's for, what problem, in what scope, roughly how, what it isn't, how we'll know it worked | Features, flows |
 | 2. Golden path | The path that delivers the value, and its commitments | How a step works, screens |
 | 3. Workflows | Who does what, in what order, how often, and what they can expect of it | Rules, data, layout, how a target is met |
-| 4. Behaviours | Concepts, states, rules, invariants | Parts, schema, endpoints, libraries, performance |
+| 4. Behaviours | Concepts, states, rules, invariants | Components, schema, endpoints, libraries, performance |
 | 5. Interface | Content, priority and states per screen or command | Look, final copy, components |
-| 6. Parts | The parts and the job of each, which part owns each fact, what crosses between them, who each acts as, what happens when a neighbour fails | Schema, endpoints, libraries, code layout |
 
 The owner reviews after each step, and step 1 is agreed before anything else is drafted.
 
@@ -171,57 +170,33 @@ What the system must do for the flows to work, at the level of concepts and rule
 
 Mockups at real fidelity come later, per screen, just before that screen is built and once the look is settled.
 
-### 6. Parts
+### After the steps: what the system must hold
 
-What the product is made of, and what crosses between the pieces, at the level of responsibilities and contracts.
-The rules of step 4 say what must hold; this step says which part holds it. A product that is one command-line tool
-with no service and no store of its own says so in a few lines and stops.
+A product design ends with the interface. It closes with one more section, which decides nothing new: the list a
+[technical design](architecture.md) works from, collected from the steps above, so that whoever designs the system
+doesn't have to dig it out.
 
-1. **Context:** the product as one box, the people and systems around it, and what crosses the boundary each way:
-   what it reads, what it writes, what it is told and what it tells. Every surface of step 5 is a crossing. A
-   diagram, then a line per crossing.
-2. **Parts,** each with its one job, and where it runs only where a constraint fixes that. A table: part, job. The
-   design says what each part does, not which team builds or runs it: that is the tracker's and the conversation's,
-   and a part that exists today may name who runs it only as a fact the reader needs. Every rule of step 4 belongs to
-   one part; a rule two parts both enforce has one part that holds it and a reader.
-3. **Who owns each fact:** for each concept of step 4 that is stored, the one part that writes it, the parts that
-   read it, and how fresh their copy is. A fact two parts write is a contradiction, not a detail.
-4. **Contracts:** what crosses between two parts, or between a part and a neighbour, named by what it carries
-   (an event, a file, a call, a check result), which side is upstream, and how it changes without breaking the
-   other side: its version and what a reader does with one it doesn't know. A contract the levels above already
-   define is cited, not redrawn. A contract is never Parked: it is what lets the parts be built apart. The
-   contracts follow [Parts and flow](../principles.md#parts-and-flow): what a part needs, its environment included,
-   arrives as an input; what it makes leaves as an output; and the flow between parts goes one way, from one
-   driver.
-5. **Where state lives between steps** of the golden path and of each loop flow that spans parts or takes longer
-   than one request: which part holds it, and what is lost if that part restarts.
-6. **Trust:** the identity each part acts as, what it may write and where, and the credentials it holds. Two
-   questions, answered for every write that reaches another team or another person's code: whose code runs, with
-   whose credentials? Who may write an input that others then act on, and what stops anyone else? This is the harm
-   that reaches someone else, which open-first never covers; it adds no limit on what the owner may do.
-7. **When a neighbour fails:** for each system the parts depend on, what happens while it is down or slow, whether
-   the product fails open or closed there and why, and how it catches up after. A recovery flow of step 3 that
-   depends on it cites this line.
-8. **Decisions** at this level, as in step 4: one part or two, push or pull, a store or none, with the alternative
-   and the reason.
-9. **Unproven mechanisms:** anything the rules or the parts lean on that might not work, most often what a
-   neighbour's API allows, gets a spike, a throwaway build that answers one question, before the review. The
-   answer goes in the doc; the code doesn't ship. That a mechanism can restrict something is not a reason to use
-   it that way. Where a spike can't run before the review, for want of access or credentials, the mechanism is
-   checked against its documentation and the doc says so, and the live check becomes the first work item of the
-   work plan, before any that leans on it. Every unproven mechanism is listed, with how and when it was or will be
-   checked. An answer that breaks a rule of step 4 reopens that rule, as a question for the owner.
+1. **The commitments,** the core ones marked, each with its number in the golden path.
+2. **The expectations,** with their numbers and how each is measured.
+3. **The rules and invariants** of step 4, and the limits left open for now.
+4. **The surfaces** of the first set: each screen, command or endpoint group, and who uses it.
+5. **The people and systems it touches:** every actor of the flows, and every system outside the product that a
+   flow reads from, writes to or waits for.
+6. **What it leans on that nobody has seen work.** A commitment that rests on something outside the product, most
+   often what a neighbour's API allows, is checked before the design is agreed: with a spike, a throwaway build
+   that answers one question, or against the neighbour's documentation when a spike can't run. The answer goes in
+   the doc, and the commitment says what it rests on. An answer that breaks a commitment reopens it, as a question
+   for the owner.
 
-Platforms, schemas, endpoints and libraries stay below, unless a constraint fixes them. They belong to the
-technical design, or to the spec of the change that builds the part.
+What the system is made of is not decided here: the components, what crosses between them, the data's shape, the
+technologies and how today's system becomes the new one are the technical design. A thought of that kind met on
+the way goes to Parked, and is handed over with this list.
 
-### After the design
-
-A design ends with Parts. The order of the work, its stages and who takes what are a work plan
-([planning-work.md](../planning-work.md)), written once the design is agreed. A work plan is made of the system's
-components and the technologies they use, so it needs them defined: where this design's Parts leave them open, as a
-product design usually does, a [technical design](../documents/design.md#a-technical-design) comes between the two.
-A design small enough for one person or session to build needs no work plan: it is built from the design.
+**What comes after.** A product whose system is new, or changes shape, gets a technical design next, and a work
+plan after that ([planning-work.md](../planning-work.md)). A design that adds no component and no contract, as most
+features of an existing product do, says so in a line here, naming the components it touches, and needs no
+technical design. One small enough for one person or session to build needs no work plan either: it is built from
+the design.
 
 ## Staying at the level
 
@@ -239,7 +214,7 @@ For whoever writes a step and whoever reviews it, human or agent. A reviewer's b
    is kept, replaced or retired. A product being redesigned has its current docs there, and where the design
    departs from them it says so.
 5. **Assumptions and dependencies are listed apart from constraints.** The brief holds the ones known at the start,
-   and the design has a list that every step adds to as it meets one: most are found in Parts. An
+   and the design has a list that every step adds to as it meets one. An
    assumption could be wrong: it says how and when it will be checked. A dependency is work outside this design: it
    says what, and what waits for it. Neither is a constraint, and neither is left in the hand-off only. One
    that changes an answer in the brief goes to the owner first.

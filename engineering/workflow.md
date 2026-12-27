@@ -16,7 +16,8 @@ Go by what the task asks for and by what is still open in it.
 | Clear enough to build, in one product, but more than one pull request, and the shape is worth agreeing first | `/build-in-pieces` |
 | Understood, but it reaches outside the code: a migration, an adoption, an upgrade, a rollout | `/plan-solution`. The plan is the result; its first step is not started with it |
 | A technical design is agreed, and building it is more than one person or session carries in one go | `/plan-work`. The work plan is the result: the path, the stages and the work items. None is started with it |
-| What to build and for whom is still open, or what the system is made of, and it is bigger than one change | `/design`; `/design-one-shot` when it is small and well bounded; `/design-brief` when only the agreement before a design is wanted |
+| What to build and for whom is still open, and it is bigger than one change | `/design`; `/design-one-shot` when it is small and well bounded; `/design-brief` when only the agreement before a design is wanted |
+| What it does is settled, and what the system is made of is open: its components, its technologies, how it replaces what runs today | `/design-architecture`; `/design-one-shot` when it is small and well bounded. The facts of how things are built and run here come before any choice |
 | A change that is already written and too big to review | `/split-pr` |
 | Somebody else's pull request to read or judge | `/review-pr` |
 

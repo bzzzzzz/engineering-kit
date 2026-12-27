@@ -4,17 +4,18 @@ Which document to write before the code, what each one is, the brief every one o
 their text follows. Read it when deciding what to write, then read [brief.md](brief.md) and the file of the document
 itself. The docs a repository keeps for good are in [docs.md](../docs.md).
 
-## The five documents
+## The six documents
 
 | Document | What it is | Takes as given |
 | --- | --- | --- |
 | [Brief](brief.md) | Sets the stage and states the agreement: the background and everything relevant around the work, then what we are doing, why, in what scope, on which assumptions and risks, and roughly how | The facts of today |
-| [Design](design.md) | Decides what something should be, when that has to be worked out level by level. A **product design** decides behaviour as its users meet it; a **technical design** decides the shape of a system whose product behaviour is settled | Its brief, the docs of the levels above |
+| [Product design](design.md) | Decides what something should be for its users, worked out level by level: the path that delivers the value, the flows, the rules and the interface | Its brief, the docs of the levels above |
+| [Technical design](technical-design.md) | Decides what the system is made of, also called the architecture: the components and what each is for, the contracts and stored data, the technologies with where each choice comes from, and the migration from what runs today. Built on what is found here, not on what is assumed | The product design, or a brief when the product stays as it is |
 | [Work plan](work-plan.md) | The path from an agreed technical design to the thing in use: the stages, each a state worth stopping at, and for the next stage the work items, each something one person or agent can own. Not complete on purpose | The technical design and its brief |
 | [Spec](spec.md) | Decides how a change is built, at the level its owner reviews: a short design of the change, the behaviour that matters, the decisions, and the pieces, one or several | Its brief, and the design if there is one |
 | [Plan](plan.md) | The ordered steps to an end state, of mixed kinds: code changes, which are pieces as in a spec, setup, and things run once | Its brief |
 
-[Implementation instructions](implementation-instructions.md) are not a sixth document. They are the detailed
+[Implementation instructions](implementation-instructions.md) are not a seventh document. They are the detailed
 handoff written from a brief or a spec for the implementer of one pull request, and nobody is asked to review them.
 
 ## Which one
@@ -24,7 +25,7 @@ Which fits depends on what is still open:
 | What is open | Document |
 | --- | --- |
 | What it should be and do, for its users | Product design |
-| The shape of the system, when it needs a review per level or is costly to reverse across many parts | Technical design |
+| What the system is made of, when that needs a review per level or is costly to reverse across many components | Technical design |
 | The route to a designed system, when building it is more than one person or session carries | Work plan |
 | How a change is built, when its shape fits in one read | Spec |
 | How to get there, when the work reaches outside the code: setup, environments, other teams, a cutover | Plan |

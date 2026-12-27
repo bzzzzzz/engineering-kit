@@ -91,8 +91,9 @@ one that fits, and ask the owner for the others.
 
 - One pull request, even a large one with a single idea: `/implement`,
   which writes a spec of one piece.
-- What to build is still undecided, or the shape of the system needs a
-  review per level: `/design`.
+- What to build is still undecided: `/design`.
+- What the system is made of needs a review per level, or a technology
+  has to be chosen for it: `/design-architecture`.
 - Clear, but more than about six pieces: cut it into two or more parts of
   this size, name them, and write the spec for the first.
 - Setup, a migration, a rollout or other teams are involved:

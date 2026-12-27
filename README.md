@@ -12,10 +12,11 @@ the skills that apply it, and a rule that tells every session to consult it.
 
   | Skill | What it does |
   | --- | --- |
-  | `design` | Works out a product, a feature area or the shape of a system before building it: a brief agreed first, then one step at a time |
-  | `design-one-shot` | Agrees a brief, then drafts the rest of a small project's design in one go and shapes it by the owner's remarks |
+  | `design` | Works out a product, a feature area or a new surface before building it: a brief agreed first, then one step at a time, ending with what the system must hold |
+  | `design-one-shot` | Agrees a brief, then drafts the rest of a small project's product or technical design in one go and shapes it by the owner's remarks |
   | `design-brief` | Writes a brief to agree on before designing: what, why, the scope, the approach, the assumptions and risks |
   | `collaborator` | Looks at a design with a fresh view through the eyes of the people it touches (users, operators, managers, stakeholders), shows where the owner's framing steered it, steps back to a simpler shape, and splits what steers the solution now from what can wait |
+  | `design-architecture` | Works out a technical design, the architecture: finds how things are built and run here first, then the components and what each is for, contracts and data, the technology of each with where the choice comes from, and the migration from what runs today |
   | `plan-work` | Works out the path from an agreed technical design to the thing built: working states connected end to end from the first stage, the stages, and work items someone else can own |
   | `plan-solution` | Plans a migration, an adoption or a rollout that takes several steps, from an agreed brief |
   | `build-in-pieces` | Builds a change that is too big for one pull request, piece by piece, from an agreed brief and a spec |

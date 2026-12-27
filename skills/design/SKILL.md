@@ -2,7 +2,7 @@
 name: design
 description: >-
   Use when the user runs /design, or asks to design, work out or plan a
-  product, a feature area, a new surface or the shape of a system before
+  product, a feature area or a new surface before
   building it: "let's design
   X", "work out the product", "what should the first version be", "continue
   the design". Applies the method from the engineering
@@ -12,11 +12,13 @@ description: >-
   (engineering/documents/brief.md), and nothing of the design is drafted
   until the owner agrees to its text; an agreed brief that exists is taken
   as given. Then the golden path, workflows, system
-  behaviours, interface by frequency and necessity, then parts and contracts.
+  behaviours, interface by frequency and necessity, and a closing list of
+  what the system must hold.
   A small design, one that can be said short without losing what
-  matters, takes a short path after the brief: the remaining five steps in one
-  draft, reviewed once. The order of the work is not designed here: that is
-  /plan-work, once the design is agreed.
+  matters, takes a short path after the brief: the remaining four steps in one
+  draft, reviewed once. What the system is made of is not designed here:
+  that is /design-architecture, after this. Nor is the order of the work:
+  that is /plan-work.
   Writes the design into the repository as a draft pull request. Never
   writes product code.
 argument-hint: "<what to design> | continue"
@@ -27,7 +29,7 @@ user-invocable: true
 
 $ARGUMENTS
 
-The method lives in the base: `${CLAUDE_PLUGIN_ROOT}/engineering/design/product.md` holds the six steps, what each
+The method lives in the base: `${CLAUDE_PLUGIN_ROOT}/engineering/design/product.md` holds the five steps, what each
 one produces, the rules for staying at a step's level and the review rules. What the documents are is in
 `${CLAUDE_PLUGIN_ROOT}/engineering/documents/`: its README has the rules for the text, `brief.md` the brief, and
 `design.md` the design's shape, how it scales, where it lives and what makes it ready for its readers. This skill is
@@ -43,7 +45,7 @@ X, stopped for your review.
   start the next step in the same turn, and never draft ahead "to save time". Answering a step's calls is not a
   go-ahead: apply the answers, commit, say what changed, and stop again, so the owner can read the result. Start
   the next step only when the owner says to go on ("next", "continue", "go on"). The one exception is a short
-  design, chosen at Start by design.md's conditions and said out loud: after its brief is agreed, its five
+  design, chosen at Start by design.md's conditions and said out loud: after its brief is agreed, its four
   remaining sections are one draft and one review.
 - **The brief comes first, in its own file.** Step 1 is the brief, `<name>-brief.md`, in brief.md's shape. It is
   drafted and agreed on its own, and the design file isn't created until the owner says yes to the brief's text,
@@ -61,7 +63,7 @@ X, stopped for your review.
   once they accept it.
 - **The permanent docs get the core only.** docs.md's bars for product.md and decisions.md decide what leaves the
   design doc. Most commitments and nearly every choice stay in it.
-- **No product code.** A spike for step 6 is throwaway, lives outside the repository's source (the scratchpad
+- **No product code.** A spike is throwaway, lives outside the repository's source (the scratchpad
   directory), and only its answer goes into the doc.
 - **Never write to the default branch.** The design goes on its own branch and arrives as a draft pull request.
   With the owner in the session and a clean enough working copy, the branch is checked out in the current working
@@ -103,9 +105,9 @@ X, stopped for your review.
    if it is.
 4. **Scale and place,** by design.md's "Scaling it" and "Where it lives", and docs.md's "More than one
    subproject". Three questions, answered before anything is written, and said in one line each:
-   - **Which kind:** a product design, when what it does for its users is open, or a technical design, when that is
-     settled and the shape of the system is what has to be decided (design.md, "A technical design"). A technical
-     design skips the golden path, workflows and interface, and its loop runs over Behaviours and Parts.
+   - **Which kind:** this skill writes a product design, for when what it does for its users is open. When that
+     is settled and what the system is made of is the question, it is a technical design: say so, suggest
+     `/design-architecture`, and stop.
    - **How much is being designed:** the whole of something (a product, or a subproject of one), a part of it (a
      feature area, a large work item, a new surface), or a part small enough for a short design. Say which steps are
      full, short or cited. A short design needs every condition of "Scaling it", point 5; when one is in doubt, take
@@ -121,9 +123,9 @@ X, stopped for your review.
 
    | What is designed                           | The doc while in progress        | What is permanent, at Finish                                                                              |
    | ------------------------------------------ | -------------------------------- | --------------------------------------------------------------------------------------------------------- |
-   | The product as a whole                     | `docs/dev/work/<name>.md`        | The root docs: product.md, ux.md, architecture.md, decisions.md.                                          |
+   | The product as a whole                     | `docs/dev/work/<name>.md`        | The root docs: product.md, ux.md, and the concepts and rules in architecture.md.                          |
    | A subproject, in full                      | `docs/<sub>/dev/work/<name>.md`  | The subproject's own `docs/<sub>/dev/` docs, created as needed. What all subprojects share goes to root.  |
-   | A subsystem that is a component, in full   | `docs/dev/work/<name>.md`        | Its area in product.md, its mechanisms as sections of architecture.md, its interfaces' jobs in ux.md. No new docs. |
+   | A subsystem that is a component, in full   | `docs/dev/work/<name>.md`        | Its area in product.md, its rules as sections of architecture.md, its interfaces' jobs in ux.md. No new docs. |
    | A feature area, work item or surface       | the `work/` of its level         | Only the core commitments, into that level's product.md. The rest stays in the track's doc until built.   |
    | The same, as a short design                | the `work/` of its level         | The same. Often no commitment is core, and nothing leaves the track's doc.                                |
 
@@ -168,7 +170,7 @@ Step 1. An agreed brief that already exists is read, said to be given, and not r
    offering, and the measures with today's number or when the baseline is taken. For a feature area or a new
    surface it states its value against the product's pitch and links to what the levels above already say.
 2. **Check your own draft** against "Staying at the level": nothing from the golden path down (no commitments,
-   behaviours or parts; a thought of that kind waits for the design's Parked list), and nothing missing:
+   behaviours or components; a thought of that kind waits for the design's Parked list), and nothing missing:
    the measures and the accepted risks are the ones most often dropped. Then do "The read before it's done" as
    someone who wasn't in the conversation.
 3. **Review** only when the owner asks: `/consilium` on the brief, as `/design-brief` says.
@@ -195,7 +197,7 @@ far: the brief.
 ## Workflows
 ## Behaviours
 ## Interface
-## Parts
+## What the system must hold
 
 ## Parked
 
@@ -218,14 +220,13 @@ Each step from the golden path on is one pass of this loop.
 1. **Draft the step** in its section, in the shape product.md gives for it, at its level. For step 5, read the
    base file for the kind of surface first (`design/ux.md`, `cli.md` or `api.md`), or the repository's slice of it.
 2. **Check your own draft** against "Staying at the level": delete or park every statement that answers a lower
-   step's question, every use case built on an actor or pressure nobody stated, every addition that fails
-   the three tests of rule 7, and every limit on what an actor may do that nothing above asks for. Such a limit
+   step's question or says what the system is made of, every use case built on an actor or pressure nobody
+   stated, every addition that fails the three tests of rule 7, and every limit on what an actor may do that nothing above asks for. Such a limit
    becomes a line under Open for now (product.md, step 4), not a rule. Then check the step is whole: every part
-   product.md gives for the step is there, or says "none, because" in a line. Expectations, the measures of how
-   we'll know it worked, the unproven mechanisms and Trust are the ones most
-   often dropped. Check it against the docs of the levels above too, including any doc that defines the contracts
-   between subsystems: a statement that disagrees with one is fixed here or raised as a call.
-3. **Review,** when the scale is a product and the step is 4, 5 or 6, or when the user asks for one: the subagent
+   product.md gives for the step is there, or says "none, because" in a line. Expectations and the measures of how
+   we'll know it worked are the ones most often dropped. Check it against the docs of the levels above too,
+   including any doc that defines the contracts between subsystems: a statement that disagrees with one is fixed here or raised as a call.
+3. **Review,** when the scale is a product and the step is 4 or 5, or when the user asks for one: the subagent
    below. Judge each finding yourself; fix what holds, and keep the rest for the hand-off as declined, with the
    reason.
 4. **Commit** the doc on the branch, staging it by path, with a one-line message ("Design: step 3, workflows").
@@ -242,14 +243,14 @@ Each step from the golden path on is one pass of this loop.
 
 ### The short design
 
-One pass of the same loop over the five sections after the brief, when Start chose it. The brief comes first and is
+One pass of the same loop over the four sections after the brief, when Start chose it. The brief comes first and is
 agreed on its own, as for any design, kept short: a few paragraphs against the product's pitch.
 
 1. **Draft the sections in order,** each at its level and taking the brief and the ones above it as given, each as
    long as it has something to say: the path, only the flows that
    change and the expectations the change moves or adds, the rules with three to five scenarios walked by hand,
-   only the screens or commands touched, each with its wireframe or command lines, and Parts in a line naming the
-   parts and contracts it touches. As short as it can be without dropping a detail
+   only the screens or commands touched, each with its wireframe or command lines, and the closing section in a
+   line naming the components it touches. As short as it can be without dropping a detail
    that matters. A section with nothing new says so in a line and
    cites the doc above.
 2. **Check your own draft** as in the loop, section by section. The level rules bind inside one draft as they do
@@ -258,7 +259,7 @@ agreed on its own, as for any design, kept short: a few paragraphs against the p
    it short means leaving out a rule, a state or a flow; a new actor; a choice costly to reverse; a call whose
    answer changes another section), stop at the section where it did. Keep the sections above it,
    hand those off for review, and go on step by step. Say that the path changed and why.
-4. **No reviewer** unless the user asks for one. Then it gets the whole doc and the levels of all six steps.
+4. **No reviewer** unless the user asks for one. Then it gets the whole doc and the levels of all five steps.
 5. **Commit and hand off:** the whole doc in the reply, what you assumed, the limits left open, and every
    owner's call in one AskUserQuestion, your recommendation first, ordered from the golden path down so an answer
    high up is read before the ones it could change.
@@ -304,13 +305,20 @@ remembering, it becomes a Parked line.
 
 ## 5. Finish
 
-After the owner agrees step 6, Parts, or a short design as a whole:
+After the owner agrees step 5, Interface, or a short design as a whole:
+
+**First, write the closing section,** What the system must hold, as product.md says: the commitments, the
+expectations, the rules, the surfaces, the people and systems it touches, and what it leans on that nobody has seen
+work, each of those checked with a spike or against the neighbour's documentation. It decides nothing new. Say
+whether a technical design comes next, or name the components this design touches and say that none is added.
+Commit it and show it to the owner; a commitment that a check broke goes to them as a call. Then:
+
 
 1. **Place what is permanent,** in the docs Start's table named, by design.md's "Where it lives" and docs.md's
    shapes and bars. Apply the bars yourself, and when in doubt leave it in the track's doc.
    - **A product:** the pitch, the core commitments and the core expectations into product.md; the users, the job of
      each interface, the core flows and what holds across interfaces into ux.md, never the wireframes or a screen's
-     states; the concepts, rules, parts and contracts into architecture.md; and into decisions.md only the choices
+     states; the concepts and rules into architecture.md; and into decisions.md only the choices
      that pass its three tests. A repository with no docs layout yet gets it from docs.md's "Setting up a new
      repository" in the same change.
    - **A subproject:** the same four, in `docs/<sub>/dev/`, each created only if the subproject has something of
@@ -365,16 +373,14 @@ After the owner agrees step 6, Parts, or a short design as a whole:
    Commit the result, so the branch's last commit is clean.
 6. **Check:** the link check from docs.md, and the project's Markdown formatters.
 7. **Pull request:** `git fetch origin`, `git merge origin/<default>`, push, `gh pr create --draft`. The description:
-   what was designed, the value in two lines and how we'll know it worked, the golden path, the parts and the
-   contracts between them, the choices made with their alternatives, the
-   expectations with their numbers, what is out, and every point added
+   what was designed, the value in two lines and how we'll know it worked, the golden path,
+   the choices made with their alternatives, the expectations with their numbers, what is out, and every point added
    to product.md or decisions.md,
    named, so the owner can strike one. Follow the session's attribution rules, and `write-like-human` if available.
 8. **Report:** the PR link, the branch and where it is checked out (the current working copy or the worktree's
    path), and what comes next, in a line with the reason. Don't start it.
-   - **The design is small enough for one person or session to build:** `/implement` for one pull request,
-     `/build-in-pieces` for several, with the design as given.
-   - **It is more than that, and its Parts say the components and the technologies they use:** `/plan-work`, for
-     the work plan.
-   - **It is more than that, and its Parts leave them open,** as a product design usually does: a technical design
-     with `/design` first, then `/plan-work`.
+   - **The system is new or changes shape:** `/design-architecture`, for the technical design, and `/plan-work`
+     after that.
+   - **It adds no component and no contract, and one person or session can build it:** `/implement` for one pull
+     request, `/build-in-pieces` for several, with the design as given.
+   - **It adds none, and building it is more than that:** `/plan-work`, on the architecture that exists.

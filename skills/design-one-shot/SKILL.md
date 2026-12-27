@@ -8,7 +8,9 @@ description: >-
   this researches what exists today, writes the brief with the few calls
   that change the shape and gets the owner's yes to it, then drafts the rest
   of the design in one pass (engineering/documents/design.md) and iterates
-  on the owner's remarks one commit at a time. Not for a product or a
+  on the owner's remarks one commit at a time. Drafts a product design or a
+  technical design this way; for a technical one it first finds how things
+  are built and run here, and shows that before choosing anything. Not for a product or a
   subproject in full, or anything whose value is still open: that is
   /design, step by step. An agreed brief from /design-brief is taken as
   given.
@@ -28,7 +30,9 @@ remarks.
 Read `${CLAUDE_PLUGIN_ROOT}/engineering/design/product.md` and every file of
 `${CLAUDE_PLUGIN_ROOT}/engineering/documents/` that applies (its README, `brief.md`, `design.md`) in full before
 anything else, every time. product.md holds the steps and their levels, which still bind every section; the documents
-hold what the brief and the design are, their shapes and the rules for their text. Read
+hold what the brief and the design are, their shapes and the rules for their text. For a technical design, the
+method is `${CLAUDE_PLUGIN_ROOT}/engineering/design/architecture.md` and the document is `technical-design.md`: read
+those too. Read
 `${CLAUDE_PLUGIN_ROOT}/engineering/discretion.md` too: what you decide on your own, what you call out, what you ask
 first, and how to ask; and `${CLAUDE_PLUGIN_ROOT}/engineering/effort.md` for how a size is judged. Keep the user
 posted with one short line at each move.
@@ -38,7 +42,7 @@ posted with one short line at each move.
 - **The owner's words are the goals and the scope.** Write them down as said, in the session's files or a scratch
   file outside the repository, before anything else. A cause, a number or a goal that the owner didn't state and no
   source shows is asked for, not written.
-- **The brief is agreed before the design is drafted.** One pass means one pass over the five steps after it, never
+- **The brief is agreed before the design is drafted.** One pass means one pass over the steps after it, never
   over the brief too.
 - **Calls go to the owner, in the conversation.** Ask in plain text, numbered, each with your recommendation first.
   Never put a question in a tracker or the doc. When a form is used, the whole question goes in the form's message:
@@ -52,7 +56,12 @@ posted with one short line at each move.
 
 ## 1. Is it this size
 
-It fits when it is a scoped project, as design.md's "Scaling it", point 6, says: the owner has said what it's for and
+Say first which kind it is: a product design, when what it does for its users is what the owner wants written
+down, or a technical design, when that is settled and what the system is made of is the subject. A request for
+both is two documents, the product design first.
+
+It fits when it is a scoped project, as design.md's "Scaling it", point 6, says (technical-design.md's, point 3,
+for a technical design): the owner has said what it's for and
 what's in and out, it is a project or a slice of a larger design whose docs are written down, every call that shapes
 it can be asked in the brief, about six or fewer, and nothing it leans on is unproven. Otherwise say which skill fits,
 and stop: `/design` for a product, a subproject in full or anything whose value is open; `/build-in-pieces` or
@@ -74,6 +83,11 @@ say so, and suggest `/design`.
    outputs, such as required checks, compliance or health systems, events, tags and comments. These are found, not
    imagined. Mark each as kept, changed or retired, and what happens to it in the meantime.
 5. Note what the design will need from outside the repository and whether it exists yet.
+6. **For a technical design, collect its Ground,** as architecture.md's step 2 and `/design-architecture`'s section
+   3 say: for each need, what this codebase and this organization already use, with the source; what the world
+   offers where nothing here fits, researched now and dated; and the owner's preferences, asked once. Show it to
+   the owner with the brief, or before the draft when there is no brief to write. No technology is named in the
+   draft that this didn't look up, and one off the usual way here is a call for the owner, among the brief's.
 
 ## 3. The brief
 
@@ -96,7 +110,8 @@ An agreed brief that already exists is taken as given: read it, say so, and go t
 ## 4. Draft
 
 1. **Write the rest of the design,** `<name>.md` beside the brief, in design.md's shape, every section at its level,
-   with the brief as given. Make the calls the owner didn't, and list them.
+   with the brief as given. A technical design is `<name>-architecture.md`, in technical-design.md's shape, with
+   every technology's source beside it and the migration from what runs today. Make the calls the owner didn't, and list them.
 2. **Make it ready for its readers,** as design.md says, and do "The read before it's done". Check the links and
    the width.
 3. **Commit** ("Design: <name>") and hand off: the path, the calls you made with a number each so the owner can
@@ -133,4 +148,4 @@ The owner asking for the review is the explicit call that skill needs: it can't 
   the work unless the owner names it.
 - **What comes next:** say it in a line, as `/design`'s report does: `/implement` or `/build-in-pieces` when one
   person or session can build it, `/plan-work` for the work plan when it is more, with a technical design first when
-  the design's Parts leave the components and their technologies open. Don't start it.
+  this was a product design whose system is new or changes shape. Don't start it.

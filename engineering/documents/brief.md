@@ -54,6 +54,7 @@ The questions are the same everywhere. The scope they are asked about isn't.
 | Opens | Asked about | What matters most | How we know it worked |
 | --- | --- | --- | --- |
 | [Design](design.md) | A product or a part of one | Who it's for, the problem, what it isn't. The terms the reader needs, defined | One to three measures, each with today's number or when the baseline is taken |
+| [Technical design](technical-design.md), where the product stays as it is | A system or a part of one | What behaviour stays, with the docs that hold it; why the shape has to change; what is fixed | The expectations it must keep or move, with their numbers |
 | [Spec](spec.md) | A change to one product, in one pull request or several | The approach and what is out | What is true once the last piece is in |
 | [Implementation instructions](implementation-instructions.md), with no spec between | One small pull request | The problem as understood, what is in and out, the approach. Often a few paragraphs | What the owner can check |
 | [Plan](plan.md) | An operation, across code, setup and environments | What must keep working meanwhile, the assumptions, what can't be undone | A checkable end state |

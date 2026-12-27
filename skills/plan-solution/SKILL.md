@@ -12,7 +12,8 @@ description: >-
   changes in the code, what has to be set up, what has to be run, in what
   order, with how each step is checked and undone, and what is still unknown.
   Read-only: changes no code and contacts nobody. Not for deciding what a
-  product should be (/design), for the path from a design to the thing
+  product should be (/design) or what a new system is made of
+  (/design-architecture), for the path from a design to the thing
   built, in stages and work items (/plan-work), or for work that fits one
   pull request (/implement).
 argument-hint: "<what to achieve> [constraints]"
@@ -38,8 +39,11 @@ wait or who has to do a step: it says how to find out who really has to be
 involved.
 
 If the request is really about what to build and for whom, say so and
-suggest `/design`. If it fits one pull request, suggest `/implement`. Stop
-in both cases.
+suggest `/design`. If the system being moved to is not designed yet (its
+components, its technologies, how the old one becomes the new), suggest
+`/design-architecture`: its migration section is the idea this plan then
+turns into steps. If it fits one pull request, suggest `/implement`. Stop
+in each case.
 
 ## Rules
 

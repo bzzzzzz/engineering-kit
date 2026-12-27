@@ -30,19 +30,17 @@ they work. The plan puts the design into that team's reality.
 The plan is made of the design's components, so they have to be defined, and right, before the plan starts. Work
 that doesn't exist yet can't be measured or tried, and a plan made around a hole in the design leads nowhere.
 
-1. **The plan builds on a technical design,** agreed: the components, what crosses between them, and the
-   technologies used and how ([documents/design.md](documents/design.md#a-technical-design)). For a shape that fits
+1. **The plan builds on a technical design,** agreed: the components, what crosses between them, the
+   technologies used and how, and how today's system becomes the new one
+   ([documents/technical-design.md](documents/technical-design.md)). For a shape that fits
    in one read, that is a Design section as a [spec](documents/spec.md) has one. A product design alone is not
    enough: it says what the product does for its users, and the components that do it are still to be defined.
    Defining them is design work, done and agreed first.
-2. **It answers these,** or the plan doesn't start:
-   - the components, the job of each, and which are new, changed or removed;
-   - what each component is for: the behaviour or the value it carries, alone or together with others;
-   - what crosses between them: the contracts and the stored data;
-   - the technologies each one uses, and how: where it runs, what it stores in, what it calls;
-   - what exists today, and what of it stays, changes or goes;
-   - which choices are costly to reverse, and which mechanisms nobody has seen work;
-   - what is true when the whole is done, and how that is checked.
+2. **It is ready for a plan,** or the plan doesn't start: it answers every question of
+   [Ready for the work plan](documents/technical-design.md#ready-for-the-work-plan). In short: the components and
+   what each is for, what crosses between them, the technology under each and where that choice comes from, what
+   exists today and how it becomes the new system, what is costly to reverse or unproven, and how the whole is
+   checked when done.
 3. **A hole is filled first, in the design.** A small one is written into it and agreed. A large one goes back to
    the design's own method. The owner hears which it is and why. No part of the design is left for a work item to
    decide later.

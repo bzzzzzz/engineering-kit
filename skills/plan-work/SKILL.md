@@ -13,7 +13,8 @@ description: >-
   first stage, the stages, and for the next stage the work items, each
   defined well enough for a person or an agent who was not in the design to
   own it. Stops for the owner's approval and builds nothing. Not for
-  deciding what to build or what the system is made of (/design), for
+  deciding what to build (/design) or what the system is made of
+  (/design-architecture), for
   working out how one work item is done
   (/plan-solution, /build-in-pieces, /implement), or for cutting up a change
   that is already written (/split-pr).
@@ -36,8 +37,9 @@ How the path, the stages and the work items are worked out is in
 `${CLAUDE_PLUGIN_ROOT}/engineering/planning-work.md`. What a work plan is
 as a document, its shape, how it is agreed and where it lives are in
 `${CLAUDE_PLUGIN_ROOT}/engineering/documents/work-plan.md`, with the rules
-for the text in the README beside it. Read all three in full before
-planning. Read `${CLAUDE_PLUGIN_ROOT}/engineering/discretion.md` for what
+for the text in the README beside it, and what a technical design has
+to say before a plan starts in `technical-design.md` there. Read all
+four in full before planning. Read `${CLAUDE_PLUGIN_ROOT}/engineering/discretion.md` for what
 you decide, call out or ask first, and
 `${CLAUDE_PLUGIN_ROOT}/engineering/effort.md` before giving a size.
 
@@ -76,9 +78,9 @@ several stages, or several work items someone else will take.
 
 Otherwise say which skill fits, and stop:
 
-- What to build is still open, or what it does is settled and its
-  components aren't defined yet: `/design`, as a technical design for the
-  second.
+- What to build is still open: `/design`.
+- What it does is settled and its components aren't defined yet:
+  `/design-architecture`, for the technical design.
 - The work is one work item, and the question is how it is done:
   `/implement` for one pull request, `/build-in-pieces` for several,
   `/plan-solution` when it reaches outside the code.
@@ -86,14 +88,19 @@ Otherwise say which skill fits, and stop:
 
 ## 2. Read what is being built
 
-Find the agreed technical design and its brief: the path the owner gave, the track's
-files in `docs/dev/work/` or wherever the repository keeps them, or the
+Find the agreed technical design and what it starts from, the product
+design or the brief: the path the owner gave, the track's files in
+`docs/dev/work/` (`<track>-architecture.md`, `<track>-design.md`,
+`<track>-brief.md`) or wherever the repository keeps them, or the
 task in its tracker. Read both whole. Then read what exists today as far as
 the design leans on it: the code and the docs for the parts it changes,
 replaces or connects to.
 
-Check the design against planning-work.md's "Before planning". For each of
-its questions, find the place in the design that answers it.
+Check the design against planning-work.md's "Before planning" and
+technical-design.md's "Ready for the work plan". For each of its
+questions, find the place in the design that answers it. A technology
+with no source or no proof that it can be used here is a hole like any
+other.
 
 - **All answered:** go on.
 - **Nothing is written down, and the shape fits in one read:** write it as
@@ -106,7 +113,7 @@ its questions, find the place in the design that answers it.
   put the answer into the design.
 - **A large hole,** a shape that needs a review per level, or a product
   design with no components under it: say so, name what is missing,
-  suggest `/design` for the technical design, and stop.
+  suggest `/design-architecture` for the technical design, and stop.
 - **A question only building can answer:** note it. It becomes the first
   work item.
 

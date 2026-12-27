@@ -8,7 +8,7 @@ are worked out is in [planning-work.md](../planning-work.md).
   the next stage the work items, each something one person or agent can own, and what the design's technologies
   take to obtain for the team that builds it.
 - **It leaves out** what the system is: its components, their contracts and their technologies are its
-  [technical design](design.md#a-technical-design), finished before the plan. It also leaves out how each work item
+  [technical design](technical-design.md), finished before the plan. It also leaves out how each work item
   is done, which is its owner's: a [spec](spec.md), a [plan](plan.md) or the build itself.
 - **Its readers** are the owner, who decides whether this is the route, and then whoever takes a work item, who has
   seen none of the design's making.
@@ -26,7 +26,7 @@ Leave out a section that has nothing in it.
 # <Track>
 
 <What is being built and why, in a few lines, with a link to [the brief](<track>-brief.md) and
-[the design](<track>-design.md).>
+[the technical design](<track>-architecture.md).>
 
 ## Path
 
@@ -94,8 +94,9 @@ Apart from the design: the design says what the thing is and changes rarely, the
 and changes with every work item.
 
 1. **Work tracked in the repository's own files:** the plan is the track's doc, `docs/dev/work/<track>.md`
-   ([docs.md](../docs.md#worktrackmd)), with the design beside it in `<track>-design.md`, or under the plan as
-   its Design section when it is short, and the brief in `<track>-brief.md`. A work item's box is ticked by the change that completes it.
+   ([docs.md](../docs.md#worktrackmd)), with the technical design beside it in
+   `<track>-architecture.md`, or under the plan as its Design section when it is short, the product design in
+   `<track>-design.md` when there is one, and the brief in `<track>-brief.md`. A work item's box is ticked by the change that completes it.
 2. **Work tracked outside the repository:** the plan is on the track's task there, each work item of the next stage
    a task of its own with its lines from the plan, and each later stage one task. No plan file is committed, and
    nothing committed names a task.

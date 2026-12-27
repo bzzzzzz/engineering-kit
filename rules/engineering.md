@@ -30,6 +30,8 @@ index and the files that apply.
   - clear enough to build but more than one pull request: `/build-in-pieces`;
   - understood but reaching outside the code (a migration, an adoption, a rollout): `/plan-solution`;
   - what to build and for whom is still open: `/design`, asked about first when nobody asked for a design;
+  - what it does is settled and what the system is made of is open: `/design-architecture`, which looks up how
+    things are built and run here before it chooses anything;
   - designed, and more than one person or session will build it: `/plan-work`, for the path, the stages and the
     work items;
   - written already and too big to review: `/split-pr`, proposed to the owner first, and only where other

@@ -10,8 +10,8 @@ description: >-
   we'll know it worked, plus a section only for what the partners must agree
   on now, such as a key workflow, an idea or an implementation choice that
   changes the scope. Iterates until the owner agrees to the text. Not the
-  design itself: /design and /design-one-shot write their own brief first,
-  or take an agreed one from here.
+  design itself: /design, /design-architecture and /design-one-shot write
+  their own brief first, or take an agreed one from here.
 argument-hint: "<what it's about, the goals, and who must agree> [path]"
 user-invocable: true
 ---
@@ -38,6 +38,8 @@ each move.
   and how to go on.
 - **`/design`** or **`/design-one-shot`** when the owner wants the design: each writes the brief itself, as its first
   step, and takes one agreed here as given.
+- **`/design-architecture`** when what the system is made of is the question. After a product design it needs no
+  brief of its own; with the product left as it is, it writes one, or takes one agreed here.
 - **`/build-in-pieces`, `/implement`, `/plan-solution`** when what to build is settled: each writes its own brief.
 
 Say which in one line. If it is another skill's, name it and stop.

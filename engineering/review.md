@@ -145,6 +145,23 @@ After the design of the solution:
 3. **The surfaces it touches,** judged against [ux.md](design/ux.md), [cli.md](design/cli.md) and
    [api.md](design/api.md).
 
+### A technical design
+
+After the design of the solution, and with the four kinds of finding above:
+
+1. **The facts.** Whether what it says exists today, and how things are built and run here, was found or assumed:
+   each has a source a reader can open. A technology with no look at what is used here is a finding, however
+   good the technology.
+2. **The choices.** Each technology says where its choice comes from. Each has proof a reader can open that it may
+   be used here and does what is expected of it; "widely used" is not proof. One off the usual way here says what
+   the usual way can't do, by a fact, what the exception costs, and that the owner agreed. One without those is a
+   finding.
+3. **The components.** Each has one job and a promise it carries, and each promise from above has a component.
+   A fact with two writers, or a contract left open, is a finding.
+4. **The migration.** Where something is replaced: how the two live side by side, how data and users move, and
+   the way back. A design that describes only the end is missing a section.
+5. **Walk it** as [architecture.md](design/architecture.md#checking-it) says.
+
 ### A plan
 
 The order of the steps and what each one depends on. How each step is checked and how it is undone. What has to be

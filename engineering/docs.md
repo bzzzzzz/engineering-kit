@@ -32,6 +32,7 @@ docs/
       <track>.md               one track of work: what it is, its progress, its design. Deleted once built.
       <track>-brief.md         the brief the track started from: what, why, the scope, the approach.
       <track>-design.md        the track's design, when it's too long to sit under its progress.
+      <track>-architecture.md  the track's technical design: what the system is made of, when it has one.
 ```
 
 That is the layout of a repository that tracks its work in its own files. One that tracks it elsewhere has no
@@ -551,6 +552,11 @@ still being agreed has only that file, and its tracker line says so.
 What has to exist and Coverage. It is written once the track's design is agreed, so a track that is designed and
 not planned yet has no status section at all. The change that completes a work item ticks its box, and the
 tracker's line names the stage.
+
+**A technical design is a file of its own,** `work/<track>-architecture.md`, in the shape of
+[documents/technical-design.md](documents/technical-design.md), when the track has one: the components, the
+contracts, the technologies and the migration. It has a row in the index, the work plan points at it, and it
+dissolves with the track's doc: what is true of the built system goes to architecture.md.
 
 **A long design gets its own file.** The track's doc is opened for one thing most of the time: which piece is
 next. Once the design under it runs past about three hundred lines, as one made with the method in
