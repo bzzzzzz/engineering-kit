@@ -20,8 +20,8 @@ user-invocable: true
 
 $ARGUMENTS
 
-Some designs are small enough to draft whole: a project with one team behind it, a stage 1 of up to about ten pieces,
-an owner in the session who knows what they want and why. Going step by step costs them a review per level for
+Some designs are small enough to draft whole: a project with one team behind it, a handful of calls that shape it and
+can all be made up front, an owner in the session who knows what they want and why. Going step by step costs them a review per level for
 answers they already have. This skill agrees the brief, drafts the rest at once, and lets the owner shape it by
 remarks.
 
@@ -38,7 +38,7 @@ posted with one short line at each move.
 - **The owner's words are the goals and the scope.** Write them down as said, in the session's files or a scratch
   file outside the repository, before anything else. A cause, a number or a goal that the owner didn't state and no
   source shows is asked for, not written.
-- **The brief is agreed before the design is drafted.** One pass means one pass over the six steps after it, never
+- **The brief is agreed before the design is drafted.** One pass means one pass over the five steps after it, never
   over the brief too.
 - **Calls go to the owner, in the conversation.** Ask in plain text, numbered, each with your recommendation first.
   Never put a question in a tracker or the doc. When a form is used, the whole question goes in the form's message:
@@ -52,17 +52,18 @@ posted with one short line at each move.
 
 ## 1. Is it this size
 
-It fits when it is a scoped project, as design.md's "Scaling it", point 6, says: the owner has said what it's for
-and what's in and out, it is a project or a slice of a larger design whose docs are written down, and its stage 1
-comes to about ten pieces or fewer. Otherwise say which skill fits, and stop: `/design` for a product, a subproject in
-full or anything whose value is open; `/build-in-pieces` or `/implement` when only how to build it is open. If, while
-collecting or drafting, what it's for turns out to be open or stage 1 outgrows about ten pieces, stop, say so, and
-suggest `/design`.
+It fits when it is a scoped project, as design.md's "Scaling it", point 6, says: the owner has said what it's for and
+what's in and out, it is a project or a slice of a larger design whose docs are written down, every call that shapes
+it can be asked in the brief, about six or fewer, and nothing it leans on is unproven. Otherwise say which skill fits,
+and stop: `/design` for a product, a subproject in full or anything whose value is open; `/build-in-pieces` or
+`/implement` when only how to build it is open. If, while collecting or drafting, what it's for turns out to be open,
+a mechanism turns out to need a spike, or a call turns up whose answer would change a section already written, stop,
+say so, and suggest `/design`.
 
 ## 2. Collect
 
 1. Save the owner's goals and scope, as said: the long-term goal, and the short-term one when they give it, since it
-   often decides what's in stage 1. Ask for the short-term goal when the scope can't be cut without it, and for the
+   often decides what's in scope. Ask for the short-term goal when the scope can't be cut without it, and for the
    wider goals, programmes or priority docs the work serves, with their links, when the owner hasn't named them.
 2. Read the repository's instructions, its docs index and any design the request slices or builds on.
 3. Find out what exists today, as facts: the code, the workflows or services it replaces, who and what uses them, how
@@ -71,7 +72,7 @@ suggest `/design`.
 4. When the design replaces something, list what that thing does without anyone calling it out: every trigger,
    branch and mode it handles, every tool or resource it provisions, and every system that reads or requires its
    outputs, such as required checks, compliance or health systems, events, tags and comments. These are found, not
-   imagined. Mark each as kept, changed or retired, with the stage that does it and what happens in the meantime.
+   imagined. Mark each as kept, changed or retired, and what happens to it in the meantime.
 5. Note what the design will need from outside the repository and whether it exists yet.
 
 ## 3. The brief
@@ -86,7 +87,7 @@ An agreed brief that already exists is taken as given: read it, say so, and go t
    in the conversation.
 3. **Commit** ("Design: brief") and hand off: the path, what you found in a few lines, and the calls whose answers
    change the design's shape, about three to six, numbered, each with your recommendation first: a departure from a
-   larger design, what stays the same for users, what's in stage 1 or 2, where something lives. The accepted risks
+   larger design, what stays the same for users, what is in and what waits, where something lives. The accepted risks
    are always among them: the dangers the approach takes on purpose, each with your reading of why it's worth taking,
    for the owner to accept or reject.
 4. **Iterate until the owner says yes to the text,** as brief.md's "How it is agreed" says: apply each answer, commit,
@@ -106,7 +107,7 @@ An agreed brief that already exists is taken as given: read it, say so, and go t
 Each remark of the owner's is one pass: apply it, commit, say what changed. When a remark is a question ("does it
 connect to X?", "where should Y go?"), answer it with your recommendation and the text you'd write, and apply it only
 when the owner says yes. When a remark changes a term, a number or a section's place, carry it through the whole doc:
-references, the concepts, the stages and their dependency line. A remark that changes an answer in the brief changes
+references and the concepts. A remark that changes an answer in the brief changes
 the brief first, and is said as such.
 
 ## 6. Review, when asked
@@ -125,8 +126,11 @@ The owner asking for the review is the explicit call that skill needs: it can't 
 - **Before the pull request,** go through design.md's "Ready for its readers" once more: remarks move sections and
   terms, and the doc has to read on its own again.
 - **Pull request:** merge the default branch, push, and open a draft pull request with the repository's template,
-  every section filled. The description says what was designed, why, the main choices and the stages.
+  every section filled. The description says what was designed, why and the main choices.
 - **Tracking the work:** however the repository tracks its work, in its own files or outside, as `/design`'s Finish
   describes. Propose what you would add first, in plain text, one line per item, and add only what the owner
   confirms. Each item reads on its own and points at the design as it will be once merged; leave out who owns or does
   the work unless the owner names it.
+- **What comes next:** say it in a line, as `/design`'s report does: `/implement` or `/build-in-pieces` when one
+  person or session can build it, `/plan-work` for the work plan when it is more, with a technical design first when
+  the design's Parts leave the components and their technologies open. Don't start it.

@@ -12,8 +12,9 @@ description: >-
   changes in the code, what has to be set up, what has to be run, in what
   order, with how each step is checked and undone, and what is still unknown.
   Read-only: changes no code and contacts nobody. Not for deciding what a
-  product should be (/design) or for work that fits one pull request
-  (/implement).
+  product should be (/design), for the path from a design to the thing
+  built, in stages and work items (/plan-work), or for work that fits one
+  pull request (/implement).
 argument-hint: "<what to achieve> [constraints]"
 user-invocable: true
 ---

@@ -150,6 +150,14 @@ After the design of the solution:
 The order of the steps and what each one depends on. How each step is checked and how it is undone. What has to be
 set up and what has to be run. What is still unknown, and which step finds it out.
 
+### A work plan
+
+Walk it as [planning-work.md](planning-work.md#checking-a-plan) says. Where it first works end to end, and whether
+its last step is a join. Whether each work item grows something that already runs, and could be taken by someone
+who was not in the design without designing anything. Whether what the design's technologies take to obtain was
+found or assumed. A part of the system the plan leaves for a work item to decide is a finding against the design,
+not the plan.
+
 ## Rating
 
 Rate each finding twice, then derive its priority from both ratings.

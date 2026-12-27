@@ -9,7 +9,7 @@ sources, examples and reading on its own still bind them.
 - **They leave out** what the change is for and where its scope ends, which the brief says, and the shape of the
   change, which the [spec](spec.md) says when there is one.
 - **Their reader** is an implementer who starts with no context, may run on a cheaper model, and can't ask anything.
-- **They take as given** the agreed [brief](brief.md), and the spec or the design the change is a piece of.
+- **They take as given** the agreed [brief](brief.md), and the spec, or the design and the work plan, that the change is a part of.
 
 ## The shape
 
@@ -57,7 +57,7 @@ statement as you write it: what requires this, can it be reached, what happens w
    change leaves alone.
 6. **Docs.** Each doc the project keeps current that this change makes
    wrong, by file and section. The piece's box in its track's Progress
-   list gets ticked, or its entry leaves the tracker's Next; the track's
+   list gets ticked, and so does its work item's box in a work plan when the change completes it, or its entry leaves the tracker's Next; the track's
    last piece dissolves the doc as the project's rules say. In a project
    that tracks its work outside the repository, no file holds status: the
    pull request's link goes on the piece's item as a comment, and a

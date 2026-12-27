@@ -102,8 +102,9 @@ you say what changed, and you ask again.
   owner agreed to it by giving the work. Write no new one and ask for no
   review: say in a line what you are taking as the brief, and go on. When
   some answers are missing, ask only for those.
-- **Already agreed:** when the change is a piece of an approved spec or of
-  an agreed design, its entry there, with the brief above it, is its brief.
+- **Already agreed:** when the change is a piece of an approved spec, or a
+  work item of an approved work plan, its entry there, with the brief above
+  it, is its brief.
   A brief the owner agreed earlier for this change is given too.
 - **Nobody in the session,** and a brief had to be written: put it on the
   task the work came from, as a question, and stop there, as brief.md says.
@@ -123,9 +124,10 @@ the owner its path and a few lines on it, and go on. Don't wait for
 approval: the brief was agreed. If the owner asks to review it, stop until
 they have said what to change.
 
-Write no spec when the change is a piece of an approved spec or of an
-agreed design, which is its spec already, and on the short path, where the
-brief says enough.
+Write no spec when the change is a piece of an approved spec, which is its
+spec already, and on the short path, where the brief says enough. A work
+item of a work plan has its design given, and its spec says only how this
+change is built inside it.
 
 **The instructions** are for the implementer, which starts with no context,
 runs on a cheaper model, and can't ask you anything. Everything it would

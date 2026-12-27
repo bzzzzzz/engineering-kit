@@ -4,18 +4,19 @@ description: >-
   Use when the user runs /design, or asks to design, work out or plan a
   product, a feature area, a new surface or the shape of a system before
   building it: "let's design
-  X", "work out the product", "what should the first version be", "plan the
-  stages", "continue the design". Applies the method from the engineering
+  X", "work out the product", "what should the first version be", "continue
+  the design". Applies the method from the engineering
   knowledge base (engineering/design/product.md), one level at a time,
   stopping for the owner's review after each step. It starts with a brief,
   a file of its own that says what, why, in what scope and roughly how
   (engineering/documents/brief.md), and nothing of the design is drafted
   until the owner agrees to its text; an agreed brief that exists is taken
   as given. Then the golden path, workflows, system
-  behaviours, interface by frequency and necessity, parts and contracts, then
-  stages. A small design, one that can be said short without losing what
-  matters, takes a short path after the brief: the remaining six steps in one
-  draft, reviewed once.
+  behaviours, interface by frequency and necessity, then parts and contracts.
+  A small design, one that can be said short without losing what
+  matters, takes a short path after the brief: the remaining five steps in one
+  draft, reviewed once. The order of the work is not designed here: that is
+  /plan-work, once the design is agreed.
   Writes the design into the repository as a draft pull request. Never
   writes product code.
 argument-hint: "<what to design> | continue"
@@ -26,7 +27,7 @@ user-invocable: true
 
 $ARGUMENTS
 
-The method lives in the base: `${CLAUDE_PLUGIN_ROOT}/engineering/design/product.md` holds the seven steps, what each
+The method lives in the base: `${CLAUDE_PLUGIN_ROOT}/engineering/design/product.md` holds the six steps, what each
 one produces, the rules for staying at a step's level and the review rules. What the documents are is in
 `${CLAUDE_PLUGIN_ROOT}/engineering/documents/`: its README has the rules for the text, `brief.md` the brief, and
 `design.md` the design's shape, how it scales, where it lives and what makes it ready for its readers. This skill is
@@ -42,7 +43,7 @@ X, stopped for your review.
   start the next step in the same turn, and never draft ahead "to save time". Answering a step's calls is not a
   go-ahead: apply the answers, commit, say what changed, and stop again, so the owner can read the result. Start
   the next step only when the owner says to go on ("next", "continue", "go on"). The one exception is a short
-  design, chosen at Start by design.md's conditions and said out loud: after its brief is agreed, its six
+  design, chosen at Start by design.md's conditions and said out loud: after its brief is agreed, its five
   remaining sections are one draft and one review.
 - **The brief comes first, in its own file.** Step 1 is the brief, `<name>-brief.md`, in brief.md's shape. It is
   drafted and agreed on its own, and the design file isn't created until the owner says yes to the brief's text,
@@ -80,13 +81,13 @@ X, stopped for your review.
 - **With an outside tracker, the design itself is never an item.** It is interactive work with the owner, and the
   doc's header holds its state. Don't add an item or a comment for it at Start or during the loop. If the design
   was started from an existing item, leave that item as it is until Finish.
-- **New items only after asking.** Stage pieces, stage 2 and Ideas may become items only at Finish, and only the
+- **New items only after asking.** Ideas may become items only at Finish, and only the
   ones the owner confirms after being asked in AskUserQuestion, one line each. Agreeing to the design, or
   answering a step's calls, is not that yes. A session nobody is talking to adds none: it lists them in the pull
   request's description for the owner to add.
 - **The doc reads without the tracker.** Not every reader can open it. Nothing written into the repository names
-  an item by key, title or link, or says that something is tracked there, at any step: not beside a stage's
-  piece, an Out line, an Ideas line or an assumption. When an existing item covers something the design leaves
+  an item by key, title or link, or says that something is tracked there, at any step: not beside an Out line,
+  an Ideas line or an assumption. When an existing item covers something the design leaves
   out, say what is left out in words and nothing more. The item points at the doc, never the doc at the item;
   keys go in the tracker's comments, the hand-off and the pull request's description.
 
@@ -104,7 +105,7 @@ X, stopped for your review.
    subproject". Three questions, answered before anything is written, and said in one line each:
    - **Which kind:** a product design, when what it does for its users is open, or a technical design, when that is
      settled and the shape of the system is what has to be decided (design.md, "A technical design"). A technical
-     design skips the golden path, workflows and interface, and its loop runs over Behaviours, Parts and Stages.
+     design skips the golden path, workflows and interface, and its loop runs over Behaviours and Parts.
    - **How much is being designed:** the whole of something (a product, or a subproject of one), a part of it (a
      feature area, a large work item, a new surface), or a part small enough for a short design. Say which steps are
      full, short or cited. A short design needs every condition of "Scaling it", point 5; when one is in doubt, take
@@ -167,7 +168,7 @@ Step 1. An agreed brief that already exists is read, said to be given, and not r
    offering, and the measures with today's number or when the baseline is taken. For a feature area or a new
    surface it states its value against the product's pitch and links to what the levels above already say.
 2. **Check your own draft** against "Staying at the level": nothing from the golden path down (no commitments,
-   behaviours, parts or stages; a thought of that kind waits for the design's Parked list), and nothing missing:
+   behaviours or parts; a thought of that kind waits for the design's Parked list), and nothing missing:
    the measures and the accepted risks are the ones most often dropped. Then do "The read before it's done" as
    someone who wasn't in the conversation.
 3. **Review** only when the owner asks: `/consilium` on the brief, as `/design-brief` says.
@@ -195,7 +196,6 @@ far: the brief.
 ## Behaviours
 ## Interface
 ## Parts
-## Stages
 
 ## Parked
 
@@ -208,7 +208,7 @@ Outside the scope. Not commitments.
 
 Later steps keep the brief true. A concept the design names goes into the design's Concepts, its states and moves
 staying in Behaviours; an assumption or dependency a step meets goes into the design's list, with how and when it is
-checked or which piece waits for it. Anything that would change an answer in the brief, such as the scope, a measure,
+checked or what waits for it. Anything that would change an answer in the brief, such as the scope, a measure,
 a risk or the approach, is raised as a call first, and the brief is changed only with the owner's yes.
 
 ## 3. The loop
@@ -222,7 +222,7 @@ Each step from the golden path on is one pass of this loop.
    the three tests of rule 7, and every limit on what an actor may do that nothing above asks for. Such a limit
    becomes a line under Open for now (product.md, step 4), not a rule. Then check the step is whole: every part
    product.md gives for the step is there, or says "none, because" in a line. Expectations, the measures of how
-   we'll know it worked, the unproven mechanisms, Trust, and the coverage table of the stages are the ones most
+   we'll know it worked, the unproven mechanisms and Trust are the ones most
    often dropped. Check it against the docs of the levels above too, including any doc that defines the contracts
    between subsystems: a statement that disagrees with one is fixed here or raised as a call.
 3. **Review,** when the scale is a product and the step is 4, 5 or 6, or when the user asks for one: the subagent
@@ -242,15 +242,15 @@ Each step from the golden path on is one pass of this loop.
 
 ### The short design
 
-One pass of the same loop over the six sections after the brief, when Start chose it. The brief comes first and is
+One pass of the same loop over the five sections after the brief, when Start chose it. The brief comes first and is
 agreed on its own, as for any design, kept short: a few paragraphs against the product's pitch.
 
 1. **Draft the sections in order,** each at its level and taking the brief and the ones above it as given, each as
    long as it has something to say: the path, only the flows that
    change and the expectations the change moves or adds, the rules with three to five scenarios walked by hand,
-   only the screens or commands touched, each with its wireframe or command lines, Parts in a line naming the parts
-   and contracts it touches, then the pieces with what done means. As short as it can be without dropping a detail
-   that matters, however many pull requests the pieces come to. A section with nothing new says so in a line and
+   only the screens or commands touched, each with its wireframe or command lines, and Parts in a line naming the
+   parts and contracts it touches. As short as it can be without dropping a detail
+   that matters. A section with nothing new says so in a line and
    cites the doc above.
 2. **Check your own draft** as in the loop, section by section. The level rules bind inside one draft as they do
    across turns: a rule doesn't appear in the path, a schema doesn't appear in a rule.
@@ -258,14 +258,13 @@ agreed on its own, as for any design, kept short: a few paragraphs against the p
    it short means leaving out a rule, a state or a flow; a new actor; a choice costly to reverse; a call whose
    answer changes another section), stop at the section where it did. Keep the sections above it,
    hand those off for review, and go on step by step. Say that the path changed and why.
-4. **No reviewer** unless the user asks for one. Then it gets the whole doc and the levels of all seven steps.
+4. **No reviewer** unless the user asks for one. Then it gets the whole doc and the levels of all six steps.
 5. **Commit and hand off:** the whole doc in the reply, what you assumed, the limits left open, and every
    owner's call in one AskUserQuestion, your recommendation first, ordered from the golden path down so an answer
    high up is read before the ones it could change.
 6. **When the owner answers,** apply the changes from the top section down, commit, say what changed, and stop for
    their review as in the loop. When they say to go on, set the header to agreed, commit, and go to Finish. A short
-   design finishes as a feature does. When the pieces come to one pull request, the report hands the whole doc to
-   `/implement`, and its Stages section is that one piece.
+   design finishes as a feature does.
 
 ## 4. The reviewer
 
@@ -305,7 +304,7 @@ remembering, it becomes a Parked line.
 
 ## 5. Finish
 
-After the owner agrees step 7, or a short design as a whole:
+After the owner agrees step 6, Parts, or a short design as a whole:
 
 1. **Place what is permanent,** in the docs Start's table named, by design.md's "Where it lives" and docs.md's
    shapes and bars. Apply the bars yourself, and when in doubt leave it in the track's doc.
@@ -329,23 +328,21 @@ After the owner agrees step 7, or a short design as a whole:
 2. **In a repository that tracks its work outside the repository,** this replaces the split below. The design stays
    one file, `work/<name>.md`, beside its brief: its header line has no status, each core commitment keeps its number
    and a one-line title beside a pointer to product.md, and the Ideas section is removed once its lines are in the
-   tracker. The Stages section stays as designed, pieces and what done means, with no item keys and no line saying the
-   pieces are tracked. What goes to the tracker, following docs.md's "Work tracked outside the repository": an item
-   for each piece of stage 1, with what done means and where the design is, blocked by the piece it waits for; one for
-   stage 2; one for each Idea. Ask before adding any: list them in one AskUserQuestion, one line each, after the pull
+   tracker. What goes to the tracker, following docs.md's "Work tracked outside the repository": an item
+   for each Idea. The work items come later, with the work plan. Ask before adding any: list them in one AskUserQuestion, one line each, after the pull
    request is up, and add only the ones the owner confirms. A session nobody is talking to adds none and lists them in
    the pull request's description. If the design was started from an existing item, comment on it that the design is
-   agreed and which piece is first. If the tracker can't be reached in this session, leave the Ideas section out all
+   agreed. If the tracker can't be reached in this session, leave the Ideas section out all
    the same and list every item in the pull request's description and the report, ready for the owner to add. Then go
    to step 4 of this list.
 3. **Otherwise split the doc in two,** in docs.md's shapes. Rename the design doc to `work/<track>-design.md` with
    `git mv`: the design's sections as they are, each core commitment kept as its number and a one-line title beside a
    pointer to product.md,
    then Parked and Ideas; its header links to the track's doc and has no status. Then write
-   `work/<track>.md` as the track's doc: a few lines on what it is and why, a Progress list with stage 1's pieces
-   as unticked boxes, each with what done means, stage 2 as the lines under it, and one line linking to the
-   design. Give the design doc its own row in the index, and set the track's line in the tracker to "Stage 1,
-   piece 1 next". A design under about three hundred lines stays in the track's doc, under its Progress. The brief
+   `work/<track>.md` as the track's doc: a few lines on what it is and why, and one line linking to the
+   design. It has no plan yet: the work plan is written into it once this design is merged. Give the design doc
+   its own row in the index, and set the track's line in the tracker to "Designed". A design under about three
+   hundred lines stays in the track's doc, as its Design section. The brief
    stays as it is, with its row in the index, and the track's first paragraph links to it.
 4. **Make it ready for its readers,** by design.md's "Ready for its readers" and the rules for the text: the brief
    still agrees with what the later steps decided, each Open for now line is restated as the default taken now with
@@ -370,8 +367,14 @@ After the owner agrees step 7, or a short design as a whole:
 7. **Pull request:** `git fetch origin`, `git merge origin/<default>`, push, `gh pr create --draft`. The description:
    what was designed, the value in two lines and how we'll know it worked, the golden path, the parts and the
    contracts between them, the choices made with their alternatives, the
-   expectations with their numbers, what is out, stage 1's pieces and when stage 1 is done, and every point added
+   expectations with their numbers, what is out, and every point added
    to product.md or decisions.md,
    named, so the owner can strike one. Follow the session's attribution rules, and `write-like-human` if available.
 8. **Report:** the PR link, the branch and where it is checked out (the current working copy or the worktree's
-   path), and the first piece of stage 1 as the thing to hand to `/implement`. Don't start it.
+   path), and what comes next, in a line with the reason. Don't start it.
+   - **The design is small enough for one person or session to build:** `/implement` for one pull request,
+     `/build-in-pieces` for several, with the design as given.
+   - **It is more than that, and its Parts say the components and the technologies they use:** `/plan-work`, for
+     the work plan.
+   - **It is more than that, and its Parts leave them open,** as a product design usually does: a technical design
+     with `/design` first, then `/plan-work`.

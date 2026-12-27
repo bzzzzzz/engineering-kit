@@ -15,7 +15,8 @@ Go by what the task asks for and by what is still open in it.
 | Building something one implementation loop can carry, also a whole feature with a new concept, screen or command | `/implement`. The default for building |
 | Clear enough to build, in one product, but more than one pull request, and the shape is worth agreeing first | `/build-in-pieces` |
 | Understood, but it reaches outside the code: a migration, an adoption, an upgrade, a rollout | `/plan-solution`. The plan is the result; its first step is not started with it |
-| What to build and for whom is still open, and it is bigger than one stage | `/design`; `/design-one-shot` when it is small and well bounded; `/design-brief` when only the agreement before a design is wanted |
+| A technical design is agreed, and building it is more than one person or session carries in one go | `/plan-work`. The work plan is the result: the path, the stages and the work items. None is started with it |
+| What to build and for whom is still open, or what the system is made of, and it is bigger than one change | `/design`; `/design-one-shot` when it is small and well bounded; `/design-brief` when only the agreement before a design is wanted |
 | A change that is already written and too big to review | `/split-pr` |
 | Somebody else's pull request to read or judge | `/review-pr` |
 
@@ -65,7 +66,7 @@ These hold whichever path was taken, and when no skill was used.
 A run that works a task unattended can't wait for an answer inside itself. The task and its tracker carry the work
 from one run to the next.
 
-12. **A document that waits for an answer ends the run.** A brief, a spec, a plan or a mockup is published where
+12. **A document that waits for an answer ends the run.** A brief, a spec, a plan, a work plan or a mockup is published where
     the owner reviews it, with the request to review it, and the run stops there. Nothing it describes is built in
     the same run, not even the first piece.
 13. **A call that is the owner's is a question of its own,** asked beside the review, with its choices. The

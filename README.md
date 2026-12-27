@@ -16,6 +16,7 @@ the skills that apply it, and a rule that tells every session to consult it.
   | `design-one-shot` | Agrees a brief, then drafts the rest of a small project's design in one go and shapes it by the owner's remarks |
   | `design-brief` | Writes a brief to agree on before designing: what, why, the scope, the approach, the assumptions and risks |
   | `collaborator` | Looks at a design with a fresh view through the eyes of the people it touches (users, operators, managers, stakeholders), shows where the owner's framing steered it, steps back to a simpler shape, and splits what steers the solution now from what can wait |
+  | `plan-work` | Works out the path from an agreed technical design to the thing built: working states connected end to end from the first stage, the stages, and work items someone else can own |
   | `plan-solution` | Plans a migration, an adoption or a rollout that takes several steps, from an agreed brief |
   | `build-in-pieces` | Builds a change that is too big for one pull request, piece by piece, from an agreed brief and a spec |
   | `implement` | Runs one implementation loop: brief, spec, instructions for the implementer, build, review, pull request |

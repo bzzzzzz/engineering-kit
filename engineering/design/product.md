@@ -1,11 +1,12 @@
 # Designing a product
 
-How to work out a product, a feature area or a new surface before building it: seven steps, each deciding one level,
+How to work out a product, a feature area or a new surface before building it: six steps, each deciding one level,
 with a review by the owner between them. Read it when starting a product, designing a feature bigger than one pull
 request, or adding a client. A technical design uses the same steps with some left out
 ([documents/design.md](../documents/design.md#a-technical-design)). What the design doc looks like, how much of one to
 write and where it lives is in [documents/design.md](../documents/design.md), and how each kind of surface should
-behave is in [ux.md](ux.md), [cli.md](cli.md) and [api.md](api.md).
+behave is in [ux.md](ux.md), [cli.md](cli.md) and [api.md](api.md). The order of the work is not part of a design:
+it is worked out afterwards, as [planning-work.md](../planning-work.md) says.
 
 ## Why in steps
 
@@ -13,9 +14,7 @@ behave is in [ux.md](ux.md), [cli.md](cli.md) and [api.md](api.md).
    costs a paragraph; found after the first build, it costs a migration and an API break.
 2. **One level at a time.** A review that mixes the pitch, the rules and the schema settles none of them. Each
    step has one question, and the owner answers that one.
-3. **Detail goes where it will be used soon.** The next stage is planned down to pieces someone can build; the
-   stages after it are an outline, because a detailed plan for work three stages away is stale before it's read.
-4. **Choices are written down when they're made.** The review is the moment the alternatives are known. Rebuilding
+3. **Choices are written down when they're made.** The review is the moment the alternatives are known. Rebuilding
    the reasons later takes longer and loses some.
 
 ## The steps
@@ -30,7 +29,6 @@ Each step decides one level, takes the levels above as given, and leaves the lev
 | 4. Behaviours | Concepts, states, rules, invariants | Parts, schema, endpoints, libraries, performance |
 | 5. Interface | Content, priority and states per screen or command | Look, final copy, components |
 | 6. Parts | The parts and the job of each, which part owns each fact, what crosses between them, who each acts as, what happens when a neighbour fails | Schema, endpoints, libraries, code layout |
-| 7. Stages | The order of the work, what done means, and the way back | Tasks inside a piece |
 
 The owner reviews after each step, and step 1 is agreed before anything else is drafted.
 
@@ -48,8 +46,9 @@ step 2 is started. It answers the brief's questions for a product or a part of o
 2. **What it is not:** the neighbouring products it could be mistaken for, and what it leaves to them.
 3. **The shape of the offering,** where it's decided: who runs it, who pays, which clients.
 4. **How we'll know it worked:** one to three measures of the value arriving, not of the service running: how many
-   use it, the failure or toil it removes, the time it saves. Each with today's number, or "baseline in stage 1"
-   when nobody knows it yet, and the number that would say it worked. They are what stage 1's exit looks at.
+   use it, the failure or toil it removes, the time it saves. Each with today's number, or "baseline in the first
+   stage of the work" when nobody knows it yet, and the number that would say it worked. They are what the check
+   of that stage looks at.
 
 ### 2. Golden path
 
@@ -91,8 +90,8 @@ step 2 is started. It answers the brief's questions for a product or a part of o
 
    Pick what the product is judged on: the speed of the loop flows, how often they fail, how long a recovery
    takes, what may be lost, and what it may cost to run when that is a constraint. A target no flow or commitment
-   needs gets no number: it is a line under Open for now (step 4), "measure it in stage 1". A number nobody knows
-   yet is written "baseline after stage 1", not guessed. How a target is met is a lower level. Mark the core ones,
+   needs gets no number: it is a line under Open for now (step 4), "measure it in the first stage". A number nobody
+   knows yet is written "baseline after the first stage", not guessed. How a target is met is a lower level. Mark the core ones,
    as for commitments.
 
    The table is required: a design without one says "none, because" and why. Two kinds of product always have
@@ -209,40 +208,20 @@ with no service and no store of its own says so in a few lines and stops.
    neighbour's API allows, gets a spike, a throwaway build that answers one question, before the review. The
    answer goes in the doc; the code doesn't ship. That a mechanism can restrict something is not a reason to use
    it that way. Where a spike can't run before the review, for want of access or credentials, the mechanism is
-   checked against its documentation and the doc says so, and the live check becomes the first piece of stage 1,
-   before any piece that leans on it. Every unproven mechanism is listed, with how and when it was or will be
+   checked against its documentation and the doc says so, and the live check becomes the first work item of the
+   work plan, before any that leans on it. Every unproven mechanism is listed, with how and when it was or will be
    checked. An answer that breaks a rule of step 4 reopens that rule, as a question for the owner.
 
-Platforms, schemas, endpoints and libraries stay below, unless a constraint fixes them. They belong to the spec of
-the piece that builds the part.
+Platforms, schemas, endpoints and libraries stay below, unless a constraint fixes them. They belong to the
+technical design, or to the spec of the change that builds the part.
 
-### 7. Stages
+### After the design
 
-1. **Stage 1 is the golden path end to end,** thin: every step of it works, on the real stack, deployed the way
-   it will be. It is planned in pieces of one reviewable pull request each, in order, each with what done means
-   and which commitments it covers. Checks, deployment and measuring the expectations of step 3 are pieces of
-   stage 1, not a last stage. Where the product has a common case and a rarer one, the path stage 1 builds is the
-   common one, or the doc says why not.
-2. **Coverage:** a table with a row for each step of the golden path, each core commitment and each core
-   expectation, naming the stage-1 piece that delivers it, or "stage 2" with the reason it can wait. A row with
-   neither is a gap.
-3. **Stage 1 is done when** real users have worked on it for a stated time, each expectation of step 3 and each
-   measure of how we'll know it worked has a measured number, and the Open-for-now list has been read against what
-   happened. This is the stage's last piece, not a line under it; the pieces' own "done" lines don't add up to it.
-4. **The way back:** for each stage, how its users go back to what they had if it goes wrong, and what can stop
-   or undo the product's own actions while it runs. Something stage 1's users depend on gets its stop in stage 1.
-5. **Detection and escape before enforcement.** A piece that makes something required or blocking, or that acts
-   on other people's work without asking, comes after the alerts that would show it failing and the way to stop
-   or override it.
-6. **Switch-over,** when the brief names what exists today: while both run, which one does what and how they
-   don't step on each other; how existing users and their data move over; and when the old one retires. Each is a
-   piece or a stage-2 line, never left to the end.
-7. **Waits on other work:** a piece built in another subsystem, or one that waits for work outside this design,
-   names that work and what the piece needs from it in the doc, not only in a tracker. Who does it isn't the doc's.
-   Where a plan above this design orders the subsystems, the stage says which of its stages it serves and that it
-   gives what that stage expects of it.
-8. **Stage 2** is the rest of the first set: areas in order, a line or two each, no pieces.
-9. **Ideas** is the list of what's left, one line each, in no order. Nothing here is a commitment.
+A design ends with Parts. The order of the work, its stages and who takes what are a work plan
+([planning-work.md](../planning-work.md)), written once the design is agreed. A work plan is made of the system's
+components and the technologies they use, so it needs them defined: where this design's Parts leave them open, as a
+product design usually does, a [technical design](../documents/design.md#a-technical-design) comes between the two.
+A design small enough for one person or session to build needs no work plan: it is built from the design.
 
 ## Staying at the level
 
@@ -260,9 +239,9 @@ For whoever writes a step and whoever reviews it, human or agent. A reviewer's b
    is kept, replaced or retired. A product being redesigned has its current docs there, and where the design
    departs from them it says so.
 5. **Assumptions and dependencies are listed apart from constraints.** The brief holds the ones known at the start,
-   and the design has a list that every step adds to as it meets one: most are found in Parts and Stages. An
+   and the design has a list that every step adds to as it meets one: most are found in Parts. An
    assumption could be wrong: it says how and when it will be checked. A dependency is work outside this design: it
-   says what, and which piece waits for it. Neither is a constraint, and neither is left in the hand-off only. One
+   says what, and what waits for it. Neither is a constraint, and neither is left in the hand-off only. One
    that changes an answer in the brief goes to the owner first.
 6. **Use cases come from the doc.** A scenario uses only actors and concepts already written down. An edge case
    counts only if it is a recovery flow or breaks an invariant.

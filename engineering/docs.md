@@ -149,13 +149,14 @@ CLAUDE.md says so, in the tracker's own terms, and `docs/dev/work/` then holds d
    with its brief beside it in `<name>-brief.md`. No Progress list, no Open questions, no Ideas, and no
    `work/README.md`. The design stays in one file however long it is, since no status shares the file with it. A
    spec is the exception: it stays on its task with its pieces
-   ([documents/spec.md](documents/spec.md#where-it-lives)).
+   ([documents/spec.md](documents/spec.md#where-it-lives)). A work plan is on the tracker as well, with its work
+   items ([documents/work-plan.md](documents/work-plan.md#where-it-lives)).
 3. **Where the tracker can't be reached,** work in such a repository still writes no plan or status into it. A
    follow-up, an idea or an open question is named in the reply and in the pull request's description, so the
    owner can add it.
 4. **The repository reads without the tracker.** Not every reader of the code can open it, so nothing committed
    depends on it. No doc, code comment, test or commit message names an item by key, title or link, or says that
-   something is tracked there. A design states its stages, what it leaves out and what comes later in its own
+   something is tracked there. A design states what it leaves out and what comes later in its own
    words, and stops there: "Out: tag colours", never "Out: tag colours (#123)". The pointer goes one way, from
    the item to the doc and the pull request. CLAUDE.md and the index say where plans live, once each, and a pull
    request's description may name the items it serves.
@@ -545,10 +546,16 @@ the tracker, and the file is deleted with its index row and its tracker line.
 row in the index, changes only with the owner's yes, and is deleted with the track's doc. A track whose brief is
 still being agreed has only that file, and its tracker line says so.
 
+**A track with a work plan** has the plan's sections in place of Progress, in the shape of
+[documents/work-plan.md](documents/work-plan.md): Path, Stages with a box for each work item of the stage in hand,
+What has to exist and Coverage. It is written once the track's design is agreed, so a track that is designed and
+not planned yet has no status section at all. The change that completes a work item ticks its box, and the
+tracker's line names the stage.
+
 **A long design gets its own file.** The track's doc is opened for one thing most of the time: which piece is
 next. Once the design under it runs past about three hundred lines, as one made with the method in
 [design/product.md](design/product.md) does, it moves to `work/<track>-design.md`: the design's sections as they
-are, with its Parked list and its Ideas. The track's doc keeps what it is, Progress and Open questions, and its
+are, with its Parked list and its Ideas. The track's doc keeps what it is, Progress or the work plan, and Open questions, and its
 Design section becomes one line linking to the design. The tracker links to the track's doc only, the index has a
 row for each file, and both are deleted together. A short design stays in the one file.
 

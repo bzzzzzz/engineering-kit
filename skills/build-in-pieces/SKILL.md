@@ -68,8 +68,9 @@ change to the spec waits for a yes, or the last piece is in.
 
 Look at the request and the code far enough to size it. A session that
 starts with "continue", or on work that already has an approved spec, goes
-to [step 7](#7-between-pieces). Work that `/design` already cut into pieces
-has its spec: build those pieces with `/implement`.
+to [step 7](#7-between-pieces). A work item of an approved work plan
+(`/plan-work`) that takes several pull requests belongs here: its lines in
+the plan and the design it names are given, and they are its brief.
 
 It belongs here when all of this holds:
 
