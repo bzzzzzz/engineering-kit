@@ -26,6 +26,7 @@ the skills that apply it, and a rule that tells every session to consult it.
   | `split-pr` | Rebuilds a change that is too big to review as a set of small pull requests |
   | `docs-layout` | Sets up, audits or restructures a repository's docs |
   | `eli5` | Explains something in about half a page |
+  | `write-a-document` | Writes a document others will read later: confirms its purpose and readers, collects what it rests on, asks for what is missing in one round, and agrees a rough outline before the full text |
   | `write-like-human` | Writes text for people: concise, warm, free of AI-sounding phrasing |
 
   The skills are written for Claude Code and name its tools (asking the user, worktrees, subagents). Copilot CLI

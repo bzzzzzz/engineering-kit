@@ -4,8 +4,10 @@ How to write a piece of information so its readers get what they came for: decid
 first, serving readers who know different amounts, putting the answer first, setting the stage, explaining by one
 method, and what comes after the explanation. Read it before writing or rewriting an entry, a document or a page
 that others will read later. Where a piece goes and whether it is worth writing is in
-[information.md](information.md), and how the sentences should sound is in
-[write-like-human](../skills/write-like-human/SKILL.md).
+[information.md](information.md), how the sentences should sound is in
+[write-like-human](../skills/write-like-human/SKILL.md), and the procedure for writing a document with its
+owner, from the questions to the outline to the text, is in
+[write-a-document](../skills/write-a-document/SKILL.md).
 
 ## Purpose and readers come first
 
@@ -28,6 +30,10 @@ a reader should be able to do or know after reading it, and who that reader is.
    finds obvious, and says almost nothing about why. An explanation does the opposite.
 3. **A place may fix the purpose for you:** entries of one kind in a library share a form, and a new one
    follows it.
+4. **Where the purpose or the readers can't be told, ask.** The request, what came with it and the place the
+   piece goes into usually say both. Where they don't, or where they allow two readings that give different
+   pieces, ask whoever wants the piece before writing it. A piece written for a guessed reader is rewritten
+   once the real one is known.
 
 ## Readers who know different amounts
 
@@ -96,6 +102,12 @@ and the purpose:
    whole still has one.
 4. **Parts of one level are of one kind and in an order the reader can guess:** by importance, by sequence, or
    by the order they are met in.
+5. **The method says what the piece needs, and what is missing is found before writing.** Taking apart needs
+   every part and what it does, in order needs every step, cause and effect needs the cause, a record of a
+   choice needs what it was made instead of. Check that each is known. Look for what isn't in the sources
+   within reach, and ask for what they don't hold ([discretion.md](discretion.md#facts)). A gap is never
+   written around or filled with a guess: an explanation built on incomplete information reads as whole, and
+   its reader can't tell which part to doubt.
 
 ### 4. The rest
 
